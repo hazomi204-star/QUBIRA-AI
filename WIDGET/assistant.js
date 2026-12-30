@@ -45,8 +45,8 @@ const brand=/\bqubera\b|\bqubira(?:-ai)?\b|qubera\.us\.ci|كيوبيرا|كيو�
 const domainTerms=/\b(?:login|log in|sign in|register|account|reset(?: my)? password|password reset|upload|convert|compress|merge|split|pdf|dashboard|developer|api|sql|worker|runtime|file|storage|verification|profile|settings|privacy|license|licenses|terms)\b|تسجيل الدخول|تسجيل|حساب|استعادة كلمة المرور|رفع الملفات|رفع ملف|تحويل الملفات|ضغط الملفات|دمج الملفات|تقسيم الملفات|ملفات|مستندات|لوحة التحكم|المطورين|قاعدة البيانات|قواعد البيانات|التحقق|الملف الشخصي|الإعدادات|سياسة الخصوصية|الخصوصية|التراخيص|الإسناد/i;
 function inQuberaScope(q){
  const v=String(q||'').trim();if(!v)return 'ambiguous';
- if(/^(?:مرحبا|مرحباً|اهلا|أهلاً|السلام عليكم(?: ورحمة الله وبركاته)?|وعليكم السلام|صباح الخير|مساء الخير|hi|hello|hey(?: there)?|good morning|good evening)(?:\s+(?:يا\s+(?:مساعد|كيوبيرا)|كيف\s+حالك|كيفك))?[\s!.؟،]*$/i.test(v))return 'greeting';
- if(/^(?:من\s+أنت|من\s+انت|مين\s+أنت|مين\s+انت|ما\s+اسمك|اسمك\s+ايه|من\s+طورك|مين\s+طورك|من\s+مطورك|مطورك|من\s+صنعك|من\s+صممك|من\s+أنشأك|مين\s+عملك|هل\s+أنت\s+(?:ذكاء\s+اصطناعي|روبوت)|كيف\s+حالك|كيفك|عامل\s+ايه|كيف\s+تعمل|شكرا|شكراً|متشكر|يعطيك\s+العافية|ماذا\s+تستطيع\s+أن\s+تفعل|ماذا\s+تستطيع|ماذا\s+تفعل|ماذا\s+يمكنني\s+أن\s+أسألك|who\s+are\s+you|what(?:'s| is)\s+your\s+name|who\s+(?:made|built|developed)\s+you|how\s+are\s+you|how\s+do\s+you\s+work|are\s+you\s+an?\s+(?:ai|bot)|what\s+are\s+you|what\s+can\s+you\s+do|what\s+can\s+i\s+ask|what\s+do\s+you\s+do)(?:\s+(?:يا\s+(?:مساعد|كيوبيرا)|لك|جزيلا|جداً|assistant|QUBERA))?[\s?!؟.،]*$/i.test(v))return 'conversation';
+ if(/^(?:مرحبا|مرحباً|اهلا|أهلاً|اهلا وسهلا|أهلاً وسهلاً|يا هلا|هلا|السلام عليكم(?: ورحمة الله وبركاته)?|وعليكم السلام|صباح الخير|صباح النور|مساء الخير|مساء النور|hi|hello|hey(?: there)?|good morning|good evening)(?:\s+(?:يا\s+(?:مساعد|كيوبيرا)|كيف\s+حالك|كيفك))?[\s!.؟،]*$/i.test(v))return 'greeting';
+ if(/^(?:من\s+أنت|من\s+انت|أنت\s+مين|انت\s+مين|مين\s+أنت|مين\s+انت|ما\s+اسمك|اسمك\s+ايه|من\s+(?:الذي\s+)?طورك|مين\s+طورك|من\s+مطورك|مطورك|من\s+صنعك|مين\s+صنعك|من\s+صممك|من\s+أنشأك|مين\s+عملك|من\s+الشركة\s+المطورة|ما\s+وظيفتك|ما\s+دورك|شو\s+بتعمل|شو\s+بتقدر\s+تعمل|هل\s+أنت\s+(?:ذكاء\s+اصطناعي|روبوت|بشري|حقيقي)|هل\s+انت\s+(?:ذكاء\s+اصطناعي|روبوت|بشري|حقيقي)|كيف\s+حالك|كيفك|شلونك|شو\s+أخبارك|عامل\s+ايه|كيف\s+تعمل|كيف\s+بشتغل|شكرا|شكراً|متشكر|يعطيك\s+العافية|ماذا\s+تستطيع\s+أن\s+تفعل|ماذا\s+تستطيع|ماذا\s+تفعل|ماذا\s+يمكنني\s+أن\s+أسألك|who\s+are\s+you|what(?:'s| is)\s+your\s+name|who\s+(?:made|built|developed)\s+you|how\s+are\s+you|how\s+do\s+you\s+work|are\s+you\s+an?\s+(?:ai|bot|human)|what\s+are\s+you|what\s+can\s+you\s+do|what\s+can\s+i\s+ask|what\s+do\s+you\s+do)(?:\s+(?:يا\s+(?:مساعد|كيوبيرا)|لك|جزيلا|جداً|assistant|QUBERA))?[\s?!؟.،]*$/i.test(v))return 'conversation';
  if(brand.test(v))return 'in_scope';
  const path=location.pathname.toLowerCase();
  const knownPage=/^\/(?:$|(?:tools|dashboard|reset-password|verify|sql|runtime|docs|licenses)(?:\/.*)?|login\/?$|register\/?$|profile\/?$|settings\/?$|forgot-password\/?$|status\/?$|about\/?$|privacy\/?)$/i.test(path);
@@ -56,20 +56,21 @@ function inQuberaScope(q){
  return 'out_of_scope';
 }
 function conversationReply(q){
- if(/من\s+طورك|مين\s+طورك|من\s+مطورك|مطورك|من\s+صنعك|من\s+صممك|من\s+أنشأك|مين\s+عملك|who\s+(?:made|built|developed)\s+you/i.test(q))
-  return 'تم إعداد QUBERA AI ليكون مساعداً لزوار منصة QUBERA. لا تعرض صفحات المنصة التي فحصتها اسماً موثقاً لمطوّر فردي أو فريق محدد؛ ويمكنك الاطلاع على مستودع تطوير المساعد هنا: https://github.com/hazomi204-star/QUBIRA-AI';
- if(/من\s+أنت|من\s+انت|مين\s+أنت|مين\s+انت|ما\s+اسمك|اسمك\s+ايه|who\s+are\s+you|what(?:'s| is)\s+your\s+name|what\s+are\s+you/i.test(q))
-  return 'أنا QUBERA AI، المساعد الإرشادي داخل منصة QUBERA. أساعدك على فهم خدمات المنصة، الوصول إلى الأدوات، استخدام الحساب، وشرح الصفحات وحل مشكلات الاستخدام اعتماداً على المعلومات المتاحة.';
- if(/كيف\s+تعمل|how\s+do\s+you\s+work/i.test(q))
-  return 'أعمل حالياً بنظام استرجاع معلومات موثقة من قاعدة معرفة QUBERA: أبحث عن المعلومات الأقرب لسؤالك ثم أعرض ما تدعمه المصادر. نسخة المساعد الحالية ليست متصلة بعد بنموذج محادثة توليدي.';
- if(/كيف\s+حالك|كيفك|عامل\s+ايه|how\s+are\s+you/i.test(q))
+ if(/طورك|مطورك|صنعك|صممك|أنشأك|الشركة\s+المطورة|who\s+(?:made|built|developed)\s+you/i.test(q))
+  return 'تم إعداد QUBERA AI ليكون مساعداً لزوار منصة QUBERA. لا تعرض الصفحات التي فحصتها اسماً موثقاً لمطوّر فردي أو فريق محدد؛ ويمكنك الاطلاع على مستودع تطوير المساعد هنا: https://github.com/hazomi204-star/QUBIRA-AI';
+ if(/من\s+أنت|من\s+انت|أنت\s+مين|انت\s+مين|مين\s+أنت|مين\s+انت|ما\s+اسمك|اسمك\s+ايه|هل\s+أنت\s+(?:ذكاء\s+اصطناعي|روبوت|بشري|حقيقي)|هل\s+انت\s+(?:ذكاء\s+اصطناعي|روبوت|بشري|حقيقي)|who\s+are\s+you|what(?:'s| is)\s+your\s+name|what\s+are\s+you|are\s+you\s+an?\s+(?:ai|bot|human)/i.test(q))
+  return 'أنا QUBERA AI، المساعد الإرشادي داخل منصة QUBERA. أنا برنامج ذكاء اصطناعي للمساعدة في فهم خدمات المنصة والوصول إلى أدواتها، ولست إنساناً.';
+ if(/كيف\s+تعمل|كيف\s+بشتغل|how\s+do\s+you\s+work/i.test(q))
+  return 'أعمل حالياً بنظام استرجاع معلومات موثقة من قاعدة معرفة QUBERA: أبحث عن المعلومات الأقرب لسؤالك ثم أعرض ما تدعمه المصادر. هذه النسخة لا تستخدم حالياً نموذج محادثة توليدياً.';
+ if(/كيف\s+حالك|كيفك|شلونك|شو\s+أخبارك|عامل\s+ايه|how\s+are\s+you/i.test(q))
   return 'بخير، شكراً لسؤالك! أنا جاهز لمساعدتك في استخدام QUBERA 😊';
  if(/شكرا|شكراً|متشكر|يعطيك\s+العافية|thanks|thank you/i.test(q))
   return 'على الرحب والسعة! يسعدني مساعدتك في QUBERA.';
- if(/ماذا\s+تستطيع|ماذا\s+تفعل|ماذا\s+يمكنني\s+أن\s+أسألك|what\s+can\s+you\s+do|what\s+can\s+i\s+ask|what\s+do\s+you\s+do/i.test(q))
-  return 'يمكنك سؤالي عن خدمات QUBERA، أدوات الملفات، مختبر SQL، الحساب وتسجيل الدخول، التحقق والحماية، التوثيق، وبيئة التشغيل. كما أجيب عن التحية والأسئلة البسيطة عن هويتي.';
+ if(/ماذا\s+تستطيع|ماذا\s+تفعل|ماذا\s+يمكنني\s+أن\s+أسألك|شو\s+بتعمل|شو\s+بتقدر\s+تعمل|ما\s+وظيفتك|ما\s+دورك|what\s+can\s+you\s+do|what\s+can\s+i\s+ask|what\s+do\s+you\s+do/i.test(q))
+  return 'أساعدك في فهم خدمات QUBERA، واستخدام أدوات الملفات وPDF، ومختبر SQL، والحساب وتسجيل الدخول، والتحقق والحماية، والتوثيق وواجهات API. ويمكنك أيضاً سؤالي عن أي صفحة أو ميزة داخل المنصة.';
  return 'أهلاً بك! أنا هنا لمساعدتك في QUBERA. اسألني عن أي خدمة أو صفحة داخل المنصة.';
 }
+
 function open(){panel.hidden=false;launch.setAttribute('aria-expanded','true');input.focus()}
 function close(){panel.hidden=true;launch.setAttribute('aria-expanded','false')}
 launch.onclick=()=>panel.hidden?open():close();$('.qb-close').onclick=close;
