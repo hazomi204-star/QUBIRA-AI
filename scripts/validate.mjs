@@ -56,6 +56,19 @@ for (const library of libraryRegistry.libraries ?? []) {
   if (library.status === "integrated_and_tested" && !library.integration_commit) errors.push(`Integrated library missing integration_commit: ${library.id}`);
   if (library.status !== "integrated_and_tested" && library.integration_commit) errors.push(`Non-integrated library has integration_commit: ${library.id}`);
 }
+const agentTeam = readJson("BRAIN/agent-team.json");
+if (agentTeam.agents?.length !== 100) errors.push("Agent team must define exactly 100 specialist agents");
+const agentIds = new Set();
+for (const agent of agentTeam.agents ?? []) {
+  if (!agent.id || agentIds.has(agent.id)) errors.push(`Missing or duplicate agent id: ${agent.id}`);
+  agentIds.add(agent.id);
+  if (!agent.department || !Array.isArray(agent.tasks) || !agent.tasks.length) errors.push(`Incomplete agent definition: ${agent.id}`);
+  if (agent.autonomous_execution !== false) errors.push(`Agent execution must remain disabled until a runner is deployed: ${agent.id}`);
+}
+if (agentTeam.departments?.length !== 10) errors.push("Agent team must define exactly 10 departments");
+const identity = readJson("KNOWLEDGE/identity/qubera-ai.json");
+if (identity.identity?.developer_name_ar !== "حازم العمري") errors.push("QUBIRA AI developer identity is missing or incorrect");
+if (!index.records?.some(item => item.record_id === identity.record_id && item.path === "KNOWLEDGE/identity/qubera-ai.json")) errors.push("QUBIRA AI identity record is not indexed");
 const datasetCatalog = readJson("DATASETS/catalog.json");
 if (datasetCatalog.schema_version !== "1.0.0") errors.push("Unsupported dataset catalog schema_version");
 for (const track of datasetCatalog.dataset_tracks ?? []) {
