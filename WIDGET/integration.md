@@ -50,3 +50,10 @@
 
 - Latest GitHub Actions run for commit `14d5823319215593cb910faec0a326863e8e0aef` completed successfully: JSON/source validation, widget JavaScript syntax check, and retrieval/scope tests all passed.
 - The standalone widget is still review-branch code, not the live widget. The active Worker deployment has not been changed.
+
+## Generative model adapter (not enabled)
+- Proposed provider/model: Cloudflare Workers AI, `@cf/zai-org/glm-4.7-flash`.
+- Server-side adapter: `ENGINE/workers-ai.js`; it refuses out-of-scope requests before inference, retrieves source-grounded QUBERA records, caps prompts/completions, sets `store: false`, and returns citations.
+- Automated tests: `ENGINE/workers-ai.test.mjs`.
+- The Worker currently has no `AI` binding. The adapter is not live and no paid inference request has been made.
+- A Worker version upload cannot proceed safely until the existing static assets binding is preserved with the correct asset upload manifest/JWT.
