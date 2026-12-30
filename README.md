@@ -54,3 +54,8 @@ Large knowledge corpora should use object storage and retrieval indexing. Do not
 ### NERVE reasoning and model selection
 
 The NERVE runtime now combines direct retrieval, bounded one-hop associative activation, evidence-ranked decision support, and an approval-gated action plan. `ENGINE/model-router.js` defaults to `@cf/zai-org/glm-4.7-flash`; a stronger catalogued model can be selected only through an explicit `QUBIRA_AI_MODEL` configuration. No paid model is silently selected. The model receives a compact decision plan and is instructed not to expose hidden reasoning or perform external mutations.
+
+
+### Worker runtime
+
+`WORKER/index.js` exposes a bounded `/assistant/chat` endpoint that combines the indexed knowledge corpus, NERVE retrieval and associative memory, evidence-ranked decisions, and the configured Workers AI binding. The preview config declares the `AI` and `RATE_LIMITER` bindings. The route fails closed if rate limiting is missing, limits request size, checks browser origins, and never executes external actions. Deploy only after confirming the account's rate-limit namespace is unused and reviewing model costs; the current Cloudflare preview Worker remains unchanged until a reviewed preview deployment is explicitly approved.
