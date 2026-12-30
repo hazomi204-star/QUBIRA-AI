@@ -71,3 +71,9 @@ test("handles natural conversational variations",()=>{
    assert.equal(classifyQuberaScope(q),expected,q);
  }
 });
+
+test("recognizes QUBERA privacy, licensing and API documentation questions",()=>{
+ assert.equal(classifyQuberaScope("ما سياسة الخصوصية؟","/privacy"),"in_scope");
+ assert.equal(classifyQuberaScope("ما التراخيص؟","/licenses"),"in_scope");
+ assert.equal(classifyQuberaScope("كيف أستخدم مستكشف API؟","/runtime/api"),"in_scope");
+});
