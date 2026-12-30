@@ -64,3 +64,10 @@ test("recognizes Word and PDF requests with proper word boundaries",()=>{
  assert.equal(classifyQuberaScope("ساعدني على تحويل Word إلى PDF","/tools/"),"in_scope");
  assert.equal(classifyQuberaScope("كيف أحول ملف وورد إلى بي دي اف؟","/"),"in_scope");
 });
+
+test("handles natural conversational variations",()=>{
+ for (const q of ["السلام عليكم ورحمة الله وبركاته","شكراً لك","شكرا جزيلا","كيف حالك يا مساعد","من طورك يا مساعد","كيف تعمل؟","ماذا تفعل؟"]) {
+   const expected = q.startsWith("السلام") ? "greeting" : "conversation";
+   assert.equal(classifyQuberaScope(q),expected,q);
+ }
+});
