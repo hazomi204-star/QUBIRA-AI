@@ -10,7 +10,7 @@ const QUBERA_SCOPE_MARKERS = [
   /qubera\.us\.ci/i,
   /كيوبيرا|كيوبرا|كيوبيرا ملف|كيوبيرا فايل/i,
   /\bqubera[\s_-]*file\b/i,
-  /\bqubera[\s_-]*(?:sql|developer|dashboard|account|api|runtime|assistant)\b/i
+  /\bqubera[\s_-]*(?:sql|developer|dashboard|account|api|runtime|assistant)\b/i,
   /\b(?:cloudflare|workers?|pages|dns|zero trust|ai|artificial intelligence)\b/i,
   /كلاودفلير|كلاود\s*فلير|ووركرز|وركرز|صفحات\s+كلاودفلير|النطاق|الدومين|الحماية|الذكاء\s+الاصطناعي|المساعد/i
 ];
