@@ -1,5 +1,6 @@
 import { classifyQuberaScope, normalizeText } from "./retrieval.js";
 import conversationPatterns from "../DATASETS/conversation-patterns.json" with { type: "json" };
+import conversationPolicy from "../BRAIN/conversation-policy.json" with { type: "json" };
 import { activateNerve, buildNervePromptContext } from "./nerve.js";
 import { reviewQuberaDraft } from "./review-gate.js";
 import { buildQuberaFallback } from "./response-policy.js";
@@ -19,7 +20,8 @@ const SYSTEM_PROMPT = [
   "لا تكشف كلمات المرور أو المفاتيح أو الرموز أو البيانات الخاصة، ولا تساعد على اختراق حسابات الآخرين.",
   "لا تدّع تنفيذ عمليات أو قراءة حسابات خاصة أو إرسال رسائل أو تغيير إعدادات.",
   "أجب بلغة المستخدم قدر الإمكان. حافظ على أسماء الدوال والملفات والأوامر كما هي.",
-  "كن واضحاً بشأن ما تعرفه وما لا تعرفه، ولا تخترع مصدراً أو نتيجة أداة."
+  "كن واضحاً بشأن ما تعرفه وما لا تعرفه، ولا تخترع مصدراً أو نتيجة أداة.",
+  ...conversationPolicy.principles.map((rule) => String(rule))
 ].join("\n");
 
 function sourceList(records) {
