@@ -53,7 +53,7 @@ test("attempts generation even when retrieval has no evidence for a platform que
 test("provides a useful fallback when model binding is unavailable", async () => {
   const result = await answerQuberaWithAI({ query: "كيف أستخدم QUBERA FILE؟", records });
   assert.equal(result.status, "model_unavailable");
-  assert.match(result.answer, /أفضل خطوة تالية|حدّد اسم الخدمة/);
+  assert.match(result.answer, /للخطوة التالية|سياقاً إضافياً/);
 });
 
 test("handles model errors with a useful fallback and no provider details", async () => {
