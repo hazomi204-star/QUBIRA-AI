@@ -16,7 +16,7 @@ const QUBERA_ROUTE_INTENTS = /\b(?:login|sign in|register|account|reset(?: my)? 
 
 const QUBERA_GREETING = /^(?:مرحبا|مرحباً|اهلا|أهلاً|السلام عليكم|وعليكم السلام|صباح الخير|مساء الخير|hi|hello|hey|good morning|good evening)[\s!.؟،]*$/i;
 const QUBERA_SMALLTALK = /^(?:من\s+أنت|من\s+انت|مين\s+أنت|مين\s+انت|ما\s+اسمك|اسمك\s+ايه|من\s+طورك|من\s+صنعك|من\s+صممك|من\s+أنشأك|مين\s+عملك|هل\s+أنت\s+(?:ذكاء\s+اصطناعي|روبوت)|كيف\s+حالك|كيفك|عامل\s+ايه|شكرا|شكراً|متشكر|يعطيك\s+العافية|ماذا\s+تستطيع\s+أن\s+تفعل|ماذا\s+يمكنني\s+أن\s+أسألك|who\s+are\s+you|what(?:'s| is)\s+your\s+name|who\s+(?:made|built|developed)\s+you|how\s+are\s+you|are\s+you\s+an?\s+(?:ai|bot)|what\s+are\s+you|what\s+can\s+you\s+do|what\s+can\s+i\s+ask)[\s?!؟.،]*$/i;
-const QUBERA_OVERVIEW = /ماذا\s+(?:يقدم|تقدم|يوفر)\s+(?:الموقع|المنصة|كيوبيرا)|ما\s+(?:هي|هى)\s+(?:خدمات|مميزات)\s+(?:الموقع|المنصة)|ما\s+هي\s+كيوبيرا|ما\s+الذي\s+تقدمه\s+(?:كيوبيرا|المنصة)|عرفني\s+على\s+(?:كيوبيرا|المنصة)|what\s+(?:does|do)\s+(?:this\s+)?(?:site|platform|qubera)\s+offer|what\s+is\s+(?:this\s+)?(?:site|platform|qubera)|what\s+does\s+qubera\s+do/i;
+const QUBERA_OVERVIEW = /ماذا\s+(?:يقدم|تقدم|يوفر)\s+(?:الموقع|المنصة|كيوبيرا)|ما\s+(?:(?:هي|هى)\s+)?(?:خدمات|مميزات|مزايا)\s+(?:الموقع|المنصة|كيوبيرا)|ما\s+هي\s+كيوبيرا|ما\s+الذي\s+تقدمه\s+(?:كيوبيرا|المنصة)|عرفني\s+على\s+(?:كيوبيرا|المنصة)|what\s+(?:does|do)\s+(?:this\s+)?(?:site|platform|qubera)\s+offer|what\s+is\s+(?:this\s+)?(?:site|platform|qubera)|what\s+does\s+qubera\s+do/i;
 const QUBERA_FILE_TASK = /\b(?:word|docx|pdf|convert|conversion)\b|وورد|بي\s*دي\s*اف|تحويل\s+(?:ملف|مستند|وورد)/i;
 
 export function classifyQuberaScope(query, pathname = "/") {
