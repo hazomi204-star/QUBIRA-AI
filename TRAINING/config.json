@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "supervised fine-tuning data preparation",
+  "status": "dataset_preparation_only",
+  "format": "jsonl_chat_messages",
+  "language": "ar",
+  "base_model": null,
+  "training_backend": null,
+  "examples_file": "TRAINING/sft-seed.jsonl",
+  "evaluation_split_required": true,
+  "safety_requirements": [
+    "remove secrets and personal data",
+    "deduplicate near-identical samples",
+    "verify every factual answer against current first-party sources",
+    "split train validation and test by topic",
+    "evaluate Arabic and English separately",
+    "run prompt-injection and secret-leakage tests"
+  ],
+  "training_requirements": [
+    "select a compatible open-weight model and license",
+    "confirm hardware and memory requirements",
+    "configure tokenizer and chat template",
+    "run a small pilot before full fine-tuning",
+    "save checkpoints and training metrics",
+    "compare against baseline before deployment"
+  ],
+  "note": "This configuration prepares a reviewed dataset. It does not start training, change model weights, or enable inference."
+}
