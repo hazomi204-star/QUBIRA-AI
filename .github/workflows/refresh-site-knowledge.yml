@@ -1,0 +1,30 @@
+name: Refresh QUBERA site knowledge
+on:
+  workflow_dispatch:
+    inputs:
+      max_pages:
+        description: Maximum public pages to crawl (1–80)
+        required: false
+        default: "80"
+permissions:
+  contents: read
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run crawler tests
+        run: node --test scripts/ingest-site.test.mjs
+      - name: Crawl public QUBERA pages
+        run: node scripts/ingest-site.mjs KNOWLEDGE/site/crawled-pages.json
+        env:
+          MAX_PAGES: ${{ inputs.max_pages }}
+      - name: Upload knowledge corpus
+        uses: actions/upload-artifact@v4
+        with:
+          name: qubera-site-knowledge
+          path: KNOWLEDGE/site/crawled-pages.json
+          retention-days: 14
