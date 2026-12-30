@@ -18,3 +18,7 @@ jobs:
           node-version: 20
       - name: Validate JSON and source references
         run: node scripts/validate.mjs
+      - name: Check widget JavaScript syntax
+        run: node --check WIDGET/assistant.js
+      - name: Run retrieval and scope tests
+        run: node --test ENGINE/retrieval.test.mjs
