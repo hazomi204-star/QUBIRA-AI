@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "index_id": "qubira-ai-knowledge-index",
+  "updated_at": "2026-12-30T09:35:00Z",
+  "records": [
+    {
+      "record_id": "qubira.platform.infrastructure.snapshot.2026-12-30",
+      "path": "KNOWLEDGE/platform/overview.json",
+      "record_type": "platform_infrastructure_snapshot",
+      "status": "observed",
+      "source_ids": [
+        "github-qubira-ai-repository",
+        "github-qubira-ai-readme",
+        "cloudflare-nova-worker-observation-2026-12-30"
+      ]
+    }
+  ]
+}
