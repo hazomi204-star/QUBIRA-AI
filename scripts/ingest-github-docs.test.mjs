@@ -30,6 +30,8 @@ test("ingests only markdown docs from license-verified allowlisted repos", async
   assert.equal(result.records[0].instructions_allowed, false);
   assert.equal(result.records[0].commit_sha, sha);
   assert.equal(result.records[0].license, "MIT");
+  assert.equal(result.records[0].license_scope, "repository_code_only");
+  assert.equal(result.records[0].dataset_terms_status, "not_applicable");
   assert.ok(result.records.every(record => record.quality_status === "pending_review"));
 });
 
