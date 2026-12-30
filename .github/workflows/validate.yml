@@ -22,7 +22,7 @@ jobs:
         run: node --check WIDGET/assistant.js
       - name: Check NERVE capability registry syntax
         run: node --check ENGINE/capability-registry.js
-      - name: Check assistant engine JavaScript syntax
+      - name: Check assistant and Worker JavaScript syntax
         run: |
           node --check ENGINE/retrieval.js
           node --check ENGINE/workers-ai.js
@@ -38,9 +38,7 @@ jobs:
           node --check ENGINE/model-router.js
           node --check WORKER/index.js
           node --check WORKER/http.js
-          node --check ENGINE/model-router.js
-          node --test ENGINE/model-router.test.mjs
-          node --test ENGINE/agent-orchestrator.test.mjs ENGINE/agent-runner.test.mjs ENGINE/reasoning-engine.test.mjs ENGINE/associative-memory.test.mjs
-          node --check ENGINE/agent-orchestrator.js
+      - name: Build Worker without deploying
+        run: npx --yes wrangler@4.36.0 deploy --dry-run --outdir=/tmp/qubira-worker-dry-run
       - name: Run all engine tests
-        run: node --test ENGINE/*.test.mjs scripts/*.test.mjs
+        run: node --test ENGINE/*.test.mjs WORKER/*.test.mjs scripts/*.test.mjs
