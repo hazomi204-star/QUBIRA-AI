@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "qubira-ai-source-registry",
+  "updated_at": "2026-12-30T09:35:00Z",
+  "sources": [
+    {
+      "source_id": "github-qubira-ai-repository",
+      "source_type": "first_party_repository_metadata",
+      "title": "QUBIRA-AI GitHub repository",
+      "url": "https://github.com/hazomi204-star/QUBIRA-AI",
+      "owner_scope": "hazomi204-star/QUBIRA-AI",
+      "trust_level": "high",
+      "access_mode": "authorized_read",
+      "observed_at": "2026-12-30T09:30:00Z",
+      "notes": "Repository metadata and default-branch contents inspected through connected GitHub integration."
+    },
+    {
+      "source_id": "github-qubira-ai-readme",
+      "source_type": "first_party_repository_file",
+      "title": "QUBIRA-AI README",
+      "url": "https://github.com/hazomi204-star/QUBIRA-AI/blob/main/README.md",
+      "owner_scope": "hazomi204-star/QUBIRA-AI",
+      "trust_level": "high",
+      "access_mode": "authorized_read",
+      "observed_at": "2026-12-30T09:30:00Z",
+      "notes": "Initial README contained only the heading '# QUBIRA-AI'."
+    },
+    {
+      "source_id": "cloudflare-nova-worker-observation-2026-12-30",
+      "source_type": "authorized_cloudflare_api_observation",
+      "title": "Read-only architecture observation for Worker nova",
+      "url": "https://dash.cloudflare.com/",
+      "owner_scope": "Connected Cloudflare account; Worker nova",
+      "trust_level": "high",
+      "access_mode": "authorized_read_only",
+      "observed_at": "2026-12-30T09:31:11Z",
+      "notes": "Authenticated Cloudflare API architecture inspection. Public hostnames and binding names are summarized; account identifiers and secrets are excluded. Snapshot only."
+    },
+    {
+      "source_id": "cloudflare-workers-platform-limits",
+      "source_type": "official_vendor_documentation",
+      "title": "Cloudflare Workers platform limits",
+      "url": "https://developers.cloudflare.com/workers/platform/limits/",
+      "owner_scope": "Cloudflare Workers documentation",
+      "trust_level": "high",
+      "access_mode": "public",
+      "observed_at": "2026-12-30T09:32:00Z",
+      "notes": "Official documentation consulted for invocation duration and long-running workload design."
+    },
+    {
+      "source_id": "cloudflare-d1-migrations",
+      "source_type": "official_vendor_documentation",
+      "title": "Cloudflare D1 migrations",
+      "url": "https://developers.cloudflare.com/d1/reference/migrations/",
+      "owner_scope": "Cloudflare D1 documentation",
+      "trust_level": "high",
+      "access_mode": "public",
+      "observed_at": "2026-12-30T09:32:00Z",
+      "notes": "Official guidance for versioning database schema changes."
+    }
+  ]
+}
