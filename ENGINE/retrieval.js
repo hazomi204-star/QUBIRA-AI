@@ -12,18 +12,14 @@ const QUBERA_SCOPE_MARKERS = [
   /\bqubera[\s_-]*file\b/i,
   /\bqubera[\s_-]*(?:sql|developer|dashboard|account|api|runtime|assistant)\b/i
 ];
+const QUBERA_ROUTE_INTENTS = /\b(?:login|sign in|register|account|upload|convert|compress|merge|split|pdf|dashboard|developer|api|sql|worker|runtime|file|storage|verification|profile|settings)\b|تسجيل الدخول|تسجيل|حساب|استعادة كلمة المرور|رفع الملفات|رفع ملف|تحويل الملفات|ضغط الملفات|دمج الملفات|تقسيم الملفات|ملفات|مستندات|لوحة التحكم|المطورين|قاعدة البيانات|قواعد البيانات|التحقق|الملف الشخصي|الإعدادات/i;
 
-/**
- * Conservative scope gate. It only grants in-scope status when the message
- * explicitly identifies QUBERA or one of its first-party services.
- * "ambiguous" is reserved for empty/unclear input; everything else is out.
- */
-export function classifyQuberaScope(query) {
+export function classifyQuberaScope(query, pathname = "/") {
   const value = String(query ?? "").trim();
   if (!value) return "ambiguous";
-  return QUBERA_SCOPE_MARKERS.some((marker) => marker.test(value))
-    ? "in_scope"
-    : "out_of_scope";
+  if (QUBERA_SCOPE_MARKERS.some((marker) => marker.test(value))) return "in_scope";
+  const knownRoute = /^\/(?:tools(?:\/|$)|login\/?$|register\/?$|dashboard(?:\/|$)|profile\/?$|settings\/?$|forgot-password\/?$|reset-password(?:\/|$)|verify(?:\/|$)|sql(?:\/|$)|runtime(?:\/|$)|docs(?:\/|$)|status\/?$|about\/?$|privacy\/?)$/i.test(String(pathname));
+  return knownRoute && QUBERA_ROUTE_INTENTS.test(value) ? "in_scope" : "out_of_scope";
 }
 
 export function tokenize(value) {
