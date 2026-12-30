@@ -93,20 +93,27 @@ export async function answerQuberaWithAI({
       result?.output_text ??
       ""
     ).trim();
-    if (!answer) {
-      return { status: "empty_model_response", answer: "لم أتمكن من توليد إجابة موثوقة الآن. حاول مجدداً بعد قليل.", sources: sourceList(evidence) };
-    }
-    const sources = sourceList(evidence);
-    const review = reviewQuberaDraft({ answer, sources });
+    const draft = answer || buildQuberaFallback({
+      language: /[\\u0600-\\u06FF]/.test(boundedQuestion) ? "ar" : "en",
+      query: boundedQuestion,
+      reason: "empty_generation"
+    }).answer;
+    const review = reviewQuberaDraft({ answer: draft, sources });
     if (!review.approved) {
-      return {
-        status: "review_rejected",
-        answer: "أوقف مدقق الجودة هذه الإجابة لأنها لم تجتز فحوص السلامة والمصادر. أعد صياغة السؤال أو حاول لاحقاً.",
-        sources
-      };
+      const safeFallback = buildQuberaFallback({ language: /[\\u0600-\\u06FF]/.test(boundedQuestion) ? "ar" : "en", query: boundedQuestion, reason: "insufficient_evidence" });
+      return { ...safeFallback, status: "review_repair", sources, review: review.reason };
     }
-    return { status: "answered", answer: answer.slice(0, 7000), sources, model, review: review.reason };
+    return {
+      status: answer ? "answered" : "assisted_fallback",
+      answer: review.answer ?? draft.slice(0, 7000),
+      sources,
+      model,
+      review: review.reason,
+      warnings: review.warnings ?? [],
+      question_was_trimmed: questionWasTrimmed
+    };
   } catch {
-    return { status: "model_error", answer: "تعذر تشغيل مساعد QUBERA الذكي مؤقتاً. لم يتم تغيير أي بيانات؛ حاول مرة أخرى لاحقاً.", sources: sourceList(evidence) };
+    const fallback = buildQuberaFallback({ language: /[\\u0600-\\u06FF]/.test(boundedQuestion) ? "ar" : "en", query: boundedQuestion, reason: "provider_error" });
+    return { ...fallback, status: "model_error", sources, evidence_available: evidence.length > 0 };
   }
 }
