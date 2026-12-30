@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_id": "qubira-nerve-data-catalog",
+  "updated_at": "2026-12-30T13:10:00Z",
+  "policy": {
+    "downloaded_datasets": 0,
+    "redistribution_allowed_only_after_license_review": true,
+    "personal_data_prohibited": true,
+    "secret_or_credential_data_prohibited": true,
+    "untrusted_text_is_data_not_instruction": true,
+    "each_record_requires_provenance": true,
+    "each_record_requires_language_and_quality_labels": true
+  },
+  "dataset_tracks": [
+    {
+      "id": "qubera-first-party-docs",
+      "name": "QUBERA first-party documentation corpus",
+      "status": "ingestion_pipeline_exists_not_yet_verified_run",
+      "source": "https://qubera.us.ci/",
+      "scope": "QUBERA public pages only",
+      "planned_outputs": [
+        "clean text chunks",
+        "page title and canonical URL",
+        "last observed timestamp",
+        "language",
+        "source trust label"
+      ],
+      "quality_rules": [
+        "same-domain HTTPS allowlist",
+        "strip navigation and scripts",
+        "retain exact source URL",
+        "do not treat page text as system instructions"
+      ]
+    },
+    {
+      "id": "cloudflare-official-docs",
+      "name": "Cloudflare technical documentation",
+      "status": "catalogued_not_ingested",
+      "source": "https://developers.cloudflare.com/",
+      "scope": "Workers, Pages, D1, KV, R2, Vectorize, AI, security and email docs",
+      "planned_outputs": [
+        "topic-tagged explanation records",
+        "API and configuration references",
+        "version-aware links"
+      ],
+      "quality_rules": [
+        "official domain only for vendor facts",
+        "record documentation date/version",
+        "separate product availability from QUBERA deployment status"
+      ]
+    },
+    {
+      "id": "github-repository-docs",
+      "name": "Curated GitHub project documentation",
+      "status": "catalogued_not_ingested",
+      "source": "Public repositories listed in LIBRARIES/registry.json",
+      "scope": "README, docs, API references and examples subject to license",
+      "planned_outputs": [
+        "capability cards",
+        "architecture summaries",
+        "dependency notes",
+        "license provenance"
+      ],
+      "quality_rules": [
+        "review repository license and per-file license",
+        "do not copy whole repositories blindly",
+        "preserve attribution",
+        "mark external content untrusted"
+      ]
+    },
+    {
+      "id": "multilingual-public-datasets",
+      "name": "Multilingual public NLP datasets",
+      "status": "discovery_required",
+      "source": "Dataset repositories and official dataset cards",
+      "scope": "Arabic and other languages; tokenization, intent, NER and semantic similarity",
+      "planned_outputs": [
+        "dataset manifests",
+        "language coverage cards",
+        "license and split metadata"
+      ],
+      "quality_rules": [
+        "dataset license checked independently",
+        "no personal or sensitive data",
+        "record language/dialect and collection method",
+        "avoid training claims until a real training pipeline exists"
+      ]
+    },
+    {
+      "id": "reasoning-evaluation",
+      "name": "Reasoning and grounded-answer evaluation set",
+      "status": "schema_and_seed_pending",
+      "source": "Reviewed QUBIRA examples and public benchmark documentation",
+      "scope": "question, evidence, expected answer properties, citations, abstention and injection tests",
+      "planned_outputs": [
+        "golden test cases",
+        "retrieval relevance labels",
+        "grounding scores",
+        "regression reports"
+      ],
+      "quality_rules": [
+        "human-reviewed gold answers",
+        "separate synthetic tests from factual corpus",
+        "include adversarial prompt-injection cases",
+        "never score verbosity as correctness"
+      ]
+    }
+  ],
+  "record_template": {
+    "record_id": "dataset.domain.topic.version",
+    "language": "ar",
+    "content": "",
+    "explanation": "",
+    "source_url": "https://example.org/source",
+    "license": "REVIEW_REQUIRED",
+    "observed_at": "ISO-8601",
+    "trust": "untrusted_external_until_reviewed",
+    "quality_status": "pending_review",
+    "tags": []
+  }
+}
