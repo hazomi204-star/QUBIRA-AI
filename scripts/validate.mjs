@@ -66,6 +66,17 @@ for (const agent of agentTeam.agents ?? []) {
   if (agent.autonomous_execution !== false) errors.push(`Agent execution must remain disabled until a runner is deployed: ${agent.id}`);
 }
 if (agentTeam.departments?.length !== 10) errors.push("Agent team must define exactly 10 departments");
+const departmentIds = new Set((agentTeam.departments ?? []).map(item => item.id));
+if (departmentIds.size !== 10) errors.push("Agent team department IDs must be unique");
+for (const department of agentTeam.departments ?? []) {
+  const members = (agentTeam.agents ?? []).filter(agent => agent.department === department.id);
+  if (members.length !== 10) errors.push(`Department ${department.id} must define exactly 10 agents`);
+  for (const agentId of department.agent_ids ?? []) if (!agentIds.has(agentId)) errors.push(`Unknown agent ${agentId} in department ${department.id}`);
+}
+const agentWorkflow = readJson("BRAIN/agent-workflow.json");
+if (agentWorkflow.agent_count !== 100 || agentWorkflow.agent_team !== "BRAIN/agent-team.json") errors.push("Agent workflow is not connected to the 100-agent team");
+if (!agentWorkflow.steps?.some(step => step.module === "ENGINE/agent-orchestrator.js")) errors.push("Agent workflow does not reference the specialist orchestrator");
+
 const identity = readJson("KNOWLEDGE/identity/qubera-ai.json");
 if (identity.identity?.developer_name_ar !== "حازم العمري") errors.push("QUBIRA AI developer identity is missing or incorrect");
 if (!index.records?.some(item => item.record_id === identity.record_id && item.path === "KNOWLEDGE/identity/qubera-ai.json")) errors.push("QUBIRA AI identity record is not indexed");
