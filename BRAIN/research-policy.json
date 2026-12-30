@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "policy_id": "qubira-ai-research-policy",
+  "title": "QUBIRA AI Research & Intelligence policy",
+  "language": "en",
+  "purpose": "Maintain a source-grounded external knowledge base for retrieval by the QUBIRA assistant.",
+  "operating_rules": {
+    "source_priority": [
+      "first_party_qubira_repository",
+      "authorized_cloudflare_read_only_observation",
+      "official_vendor_documentation",
+      "reputable_secondary_source"
+    ],
+    "evidence_status": [
+      "verified",
+      "observed",
+      "proposed",
+      "inferred",
+      "unknown"
+    ],
+    "require_source_for_factual_claims": true,
+    "require_observed_at": true,
+    "require_confidence_score": true,
+    "preserve_unknowns": true,
+    "deduplicate_by": [
+      "record_id",
+      "canonical_source_url",
+      "normalized_claim"
+    ],
+    "never_promote_inference_to_fact": true
+  },
+  "privacy": {
+    "collect_personal_data": false,
+    "collect_credentials_or_secrets": false,
+    "inspect_private_user_content": false,
+    "cross_site_user_tracking": false,
+    "allowed_scope": "Public platform information and technical configuration explicitly authorized for read-only inspection."
+  },
+  "change_control": {
+    "production_changes_allowed": false,
+    "dns_changes_allowed": false,
+    "secret_changes_allowed": false,
+    "access_policy_changes_allowed": false,
+    "production_database_mutations_allowed": false,
+    "auto_merge_allowed": false,
+    "require_branch_and_pull_request": true,
+    "require_explicit_approval_for_sensitive_changes": true
+  },
+  "reporting": {
+    "cadence": "daily",
+    "required_sections": [
+      "scope",
+      "sources",
+      "verified_observations",
+      "unknowns_and_gaps",
+      "files_changed",
+      "validation_results",
+      "risks",
+      "approval_requests"
+    ]
+  },
+  "runtime_note": "A four-hour research budget is a work budget, not a promise of one uninterrupted Worker invocation. Orchestration must use bounded jobs and supported durable execution primitives."
+}
