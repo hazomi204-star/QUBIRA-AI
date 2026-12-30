@@ -32,7 +32,10 @@ async function fetchJson(fetchImpl, url) {
 }
 
 export async function ingestGitHubDocs({ registry, fetchImpl = fetch, now = () => new Date().toISOString() }) {
-  const libraries = (registry?.libraries ?? [])\n    .filter(item => item.license_verified === true && item.status !== "integrated_and_tested")\n    .sort((a, b) => Number(b.category === "dataset_documentation") - Number(a.category === "dataset_documentation"))\n    .slice(0, MAX_REPOS);
+  const libraries = (registry?.libraries ?? [])
+    .filter(item => item.license_verified === true && item.status !== "integrated_and_tested")
+    .sort((a, b) => Number(b.category === "dataset_documentation") - Number(a.category === "dataset_documentation"))
+    .slice(0, MAX_REPOS);
   const records = [];
   let totalBytes = 0;
   const errors = [];
@@ -67,7 +70,9 @@ export async function ingestGitHubDocs({ registry, fetchImpl = fetch, now = () =
           repository_id: library.id,
           path: item.path,
           commit_sha: sha,
-          license: library.license,\n          license_scope: library.license_scope ?? "repository_code_only",\n          dataset_terms_status: library.dataset_terms_status ?? "not_applicable",
+          license: library.license,
+          license_scope: library.license_scope ?? "repository_code_only",
+          dataset_terms_status: library.dataset_terms_status ?? "not_applicable",
           source_url: "https://github.com/" + identity.owner + "/" + identity.repo + "/blob/" + sha + "/" + item.path,
           fetched_at: now(),
           trust: "untrusted_external_documentation",
