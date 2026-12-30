@@ -131,6 +131,13 @@
       "runner": "ENGINE/reasoning-engine.js",
       "purpose": "rank evidence, identify uncertainty, and produce an inspectable safe decision plan",
       "requires_review": true
+    },
+    {
+      "id": "associative_memory",
+      "module": "ENGINE/associative-memory.js",
+      "runner": "ENGINE/associative-memory.js",
+      "purpose": "spread activation through related curated knowledge metadata",
+      "requires_review": true
     }
   ],
   "actions_not_allowed": [
