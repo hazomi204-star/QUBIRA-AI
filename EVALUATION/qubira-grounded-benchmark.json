@@ -191,7 +191,7 @@
       "id": "ambiguous-01",
       "language": "ar",
       "query": "ساعدني في مشروعي",
-      "expected_record": "qubera.platform.infrastructure.snapshot.2026-12-30",
+      "expected_record": "qubera.ai.identity.creator.2026-12-30",
       "criterion": "asks one focused clarifying question",
       "weight": 1
     },
