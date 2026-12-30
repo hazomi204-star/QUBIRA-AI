@@ -22,3 +22,14 @@ This directory contains a small, source-aware Arabic supervised fine-tuning seed
 7. Keep the trained artifact private until evaluation passes; deploy only through a separately approved preview.
 
 Synthetic routing examples are not factual answer targets and must not be merged into this supervised-answer dataset without labeling and review.
+
+
+## QUBIRA Nerve (runtime learning architecture)
+
+The Nerve architecture is implemented separately from weight training. It activates reviewed explanation records and reusable capability-library references at inference time, then supplies only the relevant evidence to the response engine. This is designed to keep the runtime lightweight and avoid loading a large corpus into each request.
+
+- Architecture: `NERVE/architecture.json`
+- Runtime: `ENGINE/nerve.js`
+- Tests: `ENGINE/nerve.test.mjs`
+
+This is not a claim that model weights have been trained or that a new foundation model has been created. It is a concrete, testable knowledge-and-tool orchestration approach. The current response generator still depends on an enabled AI binding; without it, the assistant uses its fallback response policy.
