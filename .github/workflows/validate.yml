@@ -28,4 +28,4 @@ jobs:
           node --check ENGINE/web-search.js
           node --check ENGINE/assistant-tools.js
       - name: Run all engine tests
-        run: node --test ENGINE/*.test.mjs
+        run: node --test ENGINE/*.test.mjs scripts/*.test.mjs
