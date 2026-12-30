@@ -20,7 +20,14 @@
     "cloudflare-vectorize-docs",
     "cloudflare-workers-secrets-docs",
     "cloudflare-email-service-docs",
-    "github-qubira-ai-repository"
+    "github-qubira-ai-repository",
+    "qubera-about-page",
+    "qubera-tools-page",
+    "qubera-sql-page",
+    "qubera-verify-page",
+    "qubera-runtime-page",
+    "qubera-docs-page",
+    "qubera-status-page"
   ],
   "tags": [
     "qubira",
@@ -49,7 +56,7 @@
           "كيوبيرا",
           "المنصة"
         ],
-        "answer": "QUBERA Technology Group presents a unified technology platform for files, data, AI, cloud and security services.",
+        "answer": "QUBERA Technology Group هي منصة تقنية عربية موحّدة تجمع أدوات الملفات والإنتاجية والبيانات والذكاء الاصطناعي والسحابة والحماية. تعرض الصفحة الرئيسية ستة منتجات بحالات مختلفة؛ لذلك نفرّق دائماً بين المتاح وقيد الدمج وقيد التطوير والمخطط.",
         "source_ids": [
           "qubera-live-site"
         ]
@@ -74,7 +81,7 @@
           "صوت",
           "tools"
         ],
-        "answer": "QUBERA FILE is served under /tools and is based on the OpenFile application, rebranded as QUBERA FILE by the deployed Worker. It is the platform area for file-related tools; availability of a specific DOCX/Word-to-PDF conversion flow must be confirmed in the live tools interface and is not asserted by this record.",
+        "answer": "QUBERA FILE هو مركز أدوات الملفات على المسار /tools/. يذكر توثيق المنصة 590 أداة ضمن 28 تصنيفاً للـPDF والصور والفيديو والصوت وأدوات المطورين. لكن آخر فحص مباشر لصفحة /tools/ أظهر أن التطبيق لم يكتمل تحميله؛ لذلك لا أؤكد عمل أداة بعينها أو تحويل Word إلى PDF قبل اختبارها من داخل الصفحة.",
         "source_ids": [
           "cloudflare-nova-worker-runtime"
         ]
@@ -92,7 +99,7 @@
           "تسجيل الدخول",
           "كلمة المرور"
         ],
-        "answer": "The Worker source contains account, session and profile handlers. Do not expose account records in the public assistant; account actions must remain in the signed-in site workflow.",
+        "answer": "تتضمن المنصة صفحات تسجيل الدخول وإنشاء الحساب والملف الشخصي والإعدادات. استخدم صفحات الحساب الرسمية لإدارة بياناتك؛ لا يستطيع المساعد العام عرض بيانات حسابك الخاصة أو تنفيذ تغييرات نيابة عنك.",
         "source_ids": [
           "cloudflare-nova-worker-runtime"
         ]
@@ -109,7 +116,7 @@
           "كلاودفلير",
           "ووركر"
         ],
-        "answer": "The custom domain qubera.us.ci is served by a Cloudflare Worker named nova. The Worker handles website and backend request routing.",
+        "answer": "النطاق qubera.us.ci مرتبط بعامل Cloudflare باسم nova، ويتولى العامل توجيه طلبات الموقع والواجهات الخلفية. هذه معلومة بنيوية من فحص الإعدادات وليست ضماناً بأن كل خدمة فرعية تعمل حالياً.",
         "source_ids": [
           "cloudflare-nova-worker-runtime"
         ]
@@ -125,7 +132,7 @@
           "قاعدة البيانات",
           "sql"
         ],
-        "answer": "The inspected Worker configuration has a D1 binding named DB. Database tables and user records were not read.",
+        "answer": "إعدادات العامل التي فُحصت تتضمن ربط قاعدة Cloudflare D1 باسم DB. لم تُقرأ جداول المستخدمين أو بياناتهم؛ وحالة الاتصال الحالية يجب التحقق منها من صفحة حالة النظام.",
         "source_ids": [
           "cloudflare-nova-worker-runtime",
           "cloudflare-d1-docs"
@@ -141,7 +148,7 @@
           "key value",
           "تخزين"
         ],
-        "answer": "The inspected Worker configuration has a KV binding named KV. KV values were not read or copied into the knowledge base.",
+        "answer": "إعدادات العامل التي فُحصت تتضمن مخزن Cloudflare KV باسم KV. لم تُقرأ قيم المخزن أو تُنسخ إلى قاعدة معرفة المساعد.",
         "source_ids": [
           "cloudflare-nova-worker-runtime",
           "cloudflare-kv-docs"
@@ -159,7 +166,7 @@
           "verification",
           "رمز تحقق"
         ],
-        "answer": "The Worker source contains an optional email delivery code path, but the inspected binding list did not show an email sending binding. Delivery must not be described as working until tested.",
+        "answer": "يحتوي مصدر العامل على مسارات اختيارية لإرسال البريد ورموز التحقق، لكن فحص الإعدادات لم يؤكد وجود ربط إرسال بريد فعال. لذلك لا أقول إن رسائل التحقق أو الاسترداد تصل فعلياً قبل اختبار التسليم.",
         "source_ids": [
           "cloudflare-nova-worker-runtime",
           "cloudflare-email-service-docs"
@@ -179,7 +186,7 @@
           "model",
           "نموذج"
         ],
-        "answer": "The inspected Worker configuration did not show an AI binding or a model chat endpoint. The staged assistant is retrieval-only and does not claim to be connected to a generative model.",
+        "answer": "تظهر QUBERA AI في الصفحة الرئيسية بحالة قيد الدمج. كما أن نسخة المساعد الحالية تعمل باسترجاع معلومات موثقة ولا يوجد في آخر فحص ربط نموذج توليدي فعّال؛ لذلك لا أدّعي أن الدردشة الحالية متصلة بـGemini أو Grok أو نموذج آخر.",
         "source_ids": [
           "cloudflare-nova-worker-runtime",
           "cloudflare-workers-docs"
@@ -197,7 +204,7 @@
           "استرجاع",
           "rag"
         ],
-        "answer": "QUBIRA-AI is an external, source-grounded knowledge base. It is not part of model weights and does not train a foundation model.",
+        "answer": "مستودع QUBIRA-AI يحفظ قاعدة معرفة خارجية موثقة وسياسات المساعد واختباراته. هذه الملفات ليست أوزان نموذج لغوي ولا تعني أن نموذجاً أساسياً قد جرى تدريبه أو تغييره.",
         "source_ids": [
           "github-qubira-ai-repository"
         ]
@@ -215,7 +222,7 @@
           "vectorize",
           "ai search"
         ],
-        "answer": "For multi-gigabyte knowledge, store source files in R2, keep metadata and versions in D1, chunk and index approved text, and retrieve only relevant chunks using AI Search or Vectorize. Do not bundle gigabytes into a web page or Worker script.",
+        "answer": "هذه خطة مقترحة لتوسيع قاعدة المعرفة: تخزين الملفات الأصلية في R2، والبيانات الوصفية والإصدارات في D1، ثم تقسيم النصوص وفهرستها واسترجاع المقاطع ذات الصلة عبر AI Search أو Vectorize. هذه بنية مقترحة وليست خدمة تخزين ضخمة مفعّلة حالياً.",
         "source_ids": [
           "cloudflare-r2-docs",
           "cloudflare-ai-search-docs",
@@ -235,7 +242,7 @@
           "token",
           "password"
         ],
-        "answer": "Provider keys and tokens belong in Worker secrets, never in public JavaScript, HTML or GitHub files.",
+        "answer": "يجب حفظ مفاتيح المزودين والرموز السرية في أسرار Worker على الخادم فقط، وعدم وضعها في JavaScript أو HTML العام أو مستودع GitHub. لا ترسل كلمة مرورك أو مفتاح API إلى المساعد.",
         "source_ids": [
           "cloudflare-workers-secrets-docs"
         ]
@@ -252,7 +259,7 @@
           "إصدار",
           "version"
         ],
-        "answer": "An uploaded Worker version is not the same as an active production deployment. Test the version before shifting live traffic.",
+        "answer": "رفع إصدار جديد من Worker لا يعني أنه أصبح الإصدار النشط على النطاق. يجب اختبار الإصدار أولاً ثم نشره بشكل منفصل، والتحقق من الاستجابة الحية بعد النشر.",
         "source_ids": [
           "cloudflare-workers-docs"
         ]
@@ -269,7 +276,7 @@
           "تتبع",
           "chat history"
         ],
-        "answer": "The initial widget is designed to search a fixed public knowledge catalog in the browser. It does not send the question to an external model or store a chat history.",
+        "answer": "نسخة المساعد الأولية مصممة للبحث في كتالوج معرفة عام داخل المتصفح، من دون إرسال السؤال إلى نموذج خارجي أو حفظ سجل محادثات. هذه هي آلية النسخة الحالية كما يصفها تصميم المشروع، وليست بديلاً عن سياسة الخصوصية المنشورة.",
         "source_ids": [
           "github-qubira-ai-repository"
         ]
@@ -287,7 +294,7 @@
           "error",
           "bug"
         ],
-        "answer": "Ask for the page name, the action taken and the visible error. Never ask for passwords, verification codes or API keys.",
+        "answer": "للمساعدة في مشكلة، اذكر اسم الصفحة، والخطوة التي نفذتها، ورسالة الخطأ الظاهرة. لا ترسل كلمة المرور أو رمز التحقق أو مفاتيح API أو ملفات خاصة.",
         "source_ids": [
           "github-qubira-ai-repository"
         ]
@@ -303,7 +310,7 @@
           "مستودع",
           "جيت هاب"
         ],
-        "answer": "QUBIRA-AI is the dedicated knowledge and assistant policy repository. NOVA is a separate project and should not be conflated with QUBIRA-AI.",
+        "answer": "مستودع QUBIRA-AI مخصص لقاعدة معرفة مساعد QUBERA وسياساته واختباراته. مستودع NOVA مشروع منفصل، ولا ينبغي الخلط بين المشروعين.",
         "source_ids": [
           "github-qubira-ai-repository",
           "github-nova-repository"
@@ -320,7 +327,7 @@
           "مختبر البيانات",
           "قواعد البيانات"
         ],
-        "answer": "The site navigation exposes a SQL lab at /sql, examples at /sql/examples, and saved workspaces for signed-in users. The Worker source lists workspace save, fork and public read-only share API routes. Actual query execution and persistence should be smoke-tested before being described as fully operational.",
+        "answer": "مختبر SQL متاح على /sql ويشغّل SQLite داخل المتصفح عبر WebAssembly. يمكنك فتح ملفات .db و.sql، وتجربة أمثلة جاهزة، وتشغيل الاستعلامات، ثم حفظ المشروع في حسابك أو مشاركته. بحسب وصف الصفحة، تبقى بيانات الاستعلام محلياً ما لم تحفظها صراحة في حسابك.",
         "source_ids": [
           "cloudflare-nova-worker-runtime"
         ]
@@ -338,7 +345,7 @@
           "captcha",
           "challenge"
         ],
-        "answer": "The site exposes a verification and protection section at /verify, with demo and documentation pages. The Worker source includes challenge, redeem and server-to-server siteverify API routes. Do not claim protection strength or production readiness without security testing.",
+        "answer": "صفحة التحقق والحماية /verify تعرض نظام CAPTCHA بإثبات العمل: ينفذ متصفح الزائر تحدياً حسابياً، ثم يتحقق خادم موقعك من الرمز عبر /api/verify/siteverify. تتضمن الصفحة إنشاء Site Key وودجت ووثائق وتجربة. لا أصفه بأنه حماية مكتملة أو أقوى من البدائل قبل اختبار أمني مستقل.",
         "source_ids": [
           "cloudflare-nova-worker-runtime"
         ]
@@ -355,7 +362,7 @@
           "واجهات برمجة التطبيقات",
           "docs"
         ],
-        "answer": "The site navigation includes a developer center at /runtime, API documentation at /runtime/api, and general documentation at /docs. API token creation and revocation are represented in the Worker source and require an authenticated session.",
+        "answer": "مركز المطورين متاح عبر /runtime، ومرجع API عبر /runtime/api، والتوثيق العام عبر /docs. تتناول الصفحات بيئة التشغيل وواجهات التكامل وآلية استخدام الخدمات. إنشاء رموز API وإدارتها يتطلب تسجيل الدخول.",
         "source_ids": [
           "cloudflare-nova-worker-runtime"
         ]
@@ -371,7 +378,7 @@
           "حالة الخدمات",
           "uptime"
         ],
-        "answer": "A public service status page is linked at /status. Its existence in the navigation does not by itself prove that every service has live monitoring or an uptime SLA.",
+        "answer": "صفحة /status مخصصة لعرض حالة النظام وفحوصات حية عند فتح الصفحة، وتشمل المنصة وقاعدة البيانات وقياسات الاستجابة. وجود الصفحة لا يثبت وحده توافر كل خدمة أو وجود اتفاقية زمن تشغيل.",
         "source_ids": [
           "cloudflare-nova-worker-runtime"
         ]
@@ -386,7 +393,7 @@
           "عن كيوبيرا",
           "عن المنصة"
         ],
-        "answer": "The site navigation includes an About page at /about.",
+        "answer": "يمكنك معرفة خلفية المنصة ومبادئها من صفحة «عن QUBERA» على /about. تذكر الصفحة أن المشروع يجمع بوابة الأدوات ومختبر SQLite ونظام التحقق وبيئة تشغيل workerd.",
         "source_ids": [
           "cloudflare-nova-worker-runtime"
         ]
@@ -401,7 +408,7 @@
           "سياسة الخصوصية",
           "بيانات"
         ],
-        "answer": "The site navigation includes a privacy page at /privacy. Visitors should consult the current published policy for legal details; this knowledge record is not a substitute for that policy.",
+        "answer": "صفحة سياسة الخصوصية موجودة على /privacy. ارجع إلى النص المنشور هناك لمعرفة التفاصيل القانونية الحالية؛ لا أستبدل السياسة القانونية بتلخيص المساعد.",
         "source_ids": [
           "cloudflare-nova-worker-runtime"
         ]
@@ -417,7 +424,7 @@
           "التراخيص",
           "open source"
         ],
-        "answer": "The site navigation includes a licenses page at /licenses. Third-party component licensing should be reviewed against the current shipped dependency and asset inventory.",
+        "answer": "صفحة /licenses تعرض التراخيص وإشعارات مكونات الطرف الثالث. راجعها لمعرفة الإسناد وشروط استخدام المكونات المفتوحة المصدر.",
         "source_ids": [
           "cloudflare-nova-worker-runtime"
         ]
@@ -435,7 +442,7 @@
           "الملف الشخصي",
           "الإعدادات"
         ],
-        "answer": "Signed-in navigation includes /dashboard, /profile and /settings. These are account areas; the public assistant should link to them but must not retrieve or display private user data.",
+        "answer": "بعد تسجيل الدخول، تتضمن المنصة صفحات لوحة العمل /dashboard والملف الشخصي /profile والإعدادات /settings. هذه مناطق خاصة بالحساب؛ يمكنني إرشادك إليها لكن لا أعرض بياناتها الخاصة.",
         "source_ids": [
           "cloudflare-nova-worker-runtime"
         ]
@@ -452,7 +459,7 @@
           "أمان الحساب",
           "الجلسات"
         ],
-        "answer": "The Worker source includes routes for changing the account password, listing and revoking sessions, and requesting or confirming additional step-up verification. These actions must remain behind the site's session and authorization checks.",
+        "answer": "يتضمن مصدر العامل مسارات لتغيير كلمة المرور، وإدارة الجلسات، وإلغاء الجلسات، وطلب تحقق إضافي. نفّذ هذه العمليات من صفحات الحساب المحمية فقط، ولا تشارك رموز التحقق مع أي شخص.",
         "source_ids": [
           "cloudflare-nova-worker-runtime"
         ]
@@ -468,7 +475,7 @@
           "تأكيد البريد",
           "استعادة كلمة المرور"
         ],
-        "answer": "The Worker source includes endpoints for requesting and confirming email verification and password-reset codes. This confirms code paths exist, not that outbound email delivery is currently working.",
+        "answer": "يتضمن مصدر العامل نقاط API لطلب وتأكيد رموز توثيق البريد واستعادة كلمة المرور. وجود هذه المسارات لا يثبت أن خدمة إرسال البريد تعمل حالياً؛ يلزم اختبار وصول الرسائل فعلياً.",
         "source_ids": [
           "cloudflare-nova-worker-runtime",
           "cloudflare-email-service-docs"
@@ -485,7 +492,7 @@
           "رموز api",
           "مفاتيح api"
         ],
-        "answer": "The account API includes listing, creating and revoking personal API tokens. The source indicates newly created token secrets are shown once. Visitors should never paste tokens into the public assistant.",
+        "answer": "تتضمن واجهات الحساب إمكانية عرض رموز API الشخصية وإنشائها وإلغائها. قد يُعرض السر الجديد مرة واحدة فقط؛ احتفظ به بأمان ولا تلصقه في المحادثة أو في صفحات عامة.",
         "source_ids": [
           "cloudflare-nova-worker-runtime"
         ]
@@ -503,7 +510,7 @@
           "users",
           "audit"
         ],
-        "answer": "The Worker source lists administrator routes for platform statistics, user management, audit records and the outbound email log. These are privileged endpoints and must never be surfaced as public assistant actions.",
+        "answer": "يحتوي مصدر العامل على مسارات إدارية لإحصاءات المنصة وإدارة المستخدمين وسجلات التدقيق والبريد الصادر. هذه الوظائف للمسؤولين المصرح لهم فقط وليست أدوات عامة للمساعد.",
         "source_ids": [
           "cloudflare-nova-worker-runtime"
         ]
@@ -519,7 +526,7 @@
           "مشاركة مشروع",
           "رابط مشاركة"
         ],
-        "answer": "The Worker source lists a public read-only endpoint for shared SQL projects. Do not infer that every project is public; sharing must be explicitly enabled by its owner.",
+        "answer": "يدعم مصدر العامل نقطة قراءة عامة للمشاريع التي يفعّل مالكها المشاركة. لا يعني ذلك أن كل المشاريع عامة؛ لا يصبح المشروع قابلاً للمشاركة إلا عند تفعيل المالك لهذه الميزة.",
         "source_ids": [
           "cloudflare-nova-worker-runtime"
         ]
@@ -535,7 +542,7 @@
           "فحص الصحة",
           "api health"
         ],
-        "answer": "The Worker source includes a GET /api/health route. A route definition is not a live health result; use a fresh health check to report current availability.",
+        "answer": "يتضمن العامل مسار GET /api/health لفحص صحة الخدمة. وجود المسار في الكود لا يثبت أن الخدمة سليمة الآن؛ يلزم طلب حي حديث قبل إعطاء حالة تشغيل.",
         "source_ids": [
           "cloudflare-nova-worker-runtime"
         ]
@@ -550,11 +557,79 @@
           "حالة بيئة التشغيل",
           "runtime"
         ],
-        "answer": "The Worker source includes a GET /api/runtime/status route and a /runtime developer page. Its current response should be checked before reporting runtime status or database connectivity.",
+        "answer": "يتضمن العامل مسار GET /api/runtime/status وصفحة /runtime لعرض معلومات بيئة التشغيل. افحص الاستجابة الحالية قبل تأكيد حالة قاعدة البيانات أو زمن الاستجابة.",
         "source_ids": [
           "cloudflare-nova-worker-runtime"
         ]
+      },
+      {
+        "id": "qubira.platform-overview",
+        "title": "نظرة عامة على منتجات QUBERA",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "ماذا تقدم المنصة",
+          "ما هي كيوبيرا",
+          "ما هي QUBERA",
+          "خدمات الموقع",
+          "مميزات المنصة",
+          "منتجات كيوبيرا",
+          "what does qubera do",
+          "what does this site offer"
+        ],
+        "answer": "QUBERA منصة عربية موحّدة تجمع أدوات الملفات والإنتاجية والبيانات والحماية. أبرز المساحات التي أمكن التحقق من صفحاتها: QUBERA FILE للأدوات، مختبر SQL لتشغيل SQLite داخل المتصفح، صفحة التحقق والحماية، مركز المطورين وبيئة التشغيل، والتوثيق وحالة النظام. وتعرض الصفحة الرئيسية أيضاً QUBERA DATABASE وQUBERA AI بحالة قيد الدمج، وQUBERA SHIELD قيد التطوير، وQUBERA API كمخطط؛ أما QUBERA CLOUD فهي بوابة إدارة لموارد Cloudflare. تختلف حالة كل منتج، لذلك لا أعدّ جميع البطاقات خدمات مكتملة.",
+        "source_ids": [
+          "qubera-live-site",
+          "qubera-about-page",
+          "qubera-docs-page"
+        ]
+      },
+      {
+        "id": "qubira.identity",
+        "title": "هوية مساعد QUBERA AI",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "من أنت",
+          "من انت",
+          "مين انت",
+          "ما اسمك",
+          "من طورك",
+          "من صنعك",
+          "من صممك",
+          "who are you",
+          "who developed you",
+          "who made you",
+          "what can you do"
+        ],
+        "answer": "أنا QUBERA AI، المساعد الإرشادي داخل منصة QUBERA. أساعد الزوار على فهم خدمات المنصة والتنقل بين صفحاتها واستخدام أدواتها وحساباتهم. تم إعداد المساعد ضمن مشروع QUBIRA-AI؛ ولا تذكر الصفحات التي فُحصت اسم مطوّر فردي أو فريق محدد.",
+        "source_ids": [
+          "github-qubira-ai-repository",
+          "qubera-live-site"
+        ]
+      },
+      {
+        "id": "qubira.conversation",
+        "title": "المحادثة والترحيب",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "مرحبا",
+          "أهلا",
+          "السلام عليكم",
+          "كيف حالك",
+          "شكرا",
+          "hello",
+          "hi",
+          "how are you",
+          "thank you"
+        ],
+        "answer": "يرحّب مساعد QUBERA بالزائر ويجيب عن أسئلة التعارف والشكر باختصار، ثم يوجّه الحديث إلى خدمات المنصة. تبقى الأسئلة المعرفية العامة الخارجة عن QUBERA خارج نطاق المساعد.",
+        "source_ids": [
+          "qubera-live-site"
+        ]
       }
     ]
-  }
+  },
+  "updated_at": "2026-12-30T10:50:00Z"
 }
