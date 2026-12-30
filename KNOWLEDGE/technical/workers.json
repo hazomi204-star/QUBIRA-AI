@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "qubera.technical.workers.2026-12-30",
+  "record_type": "technical_explanation",
+  "title": "Cloudflare Workers: execution and architecture",
+  "status": "observed",
+  "summary": "Workers are server-side JavaScript/TypeScript isolates used for request handling, APIs, authentication and edge logic. A Worker can read request method/path, validate input, call bound services and return a Response. Keep secrets in Worker ",
+  "owner_scope": "QUBERA platform support and QUBIRA-AI technical knowledge",
+  "confidence": 0.9,
+  "observed_at": "2026-12-30T14:00:00Z",
+  "source_ids": [
+    "cloudflare-workers-docs"
+  ],
+  "tags": [
+    "qubera",
+    "technical",
+    "playbook",
+    "workers"
+  ],
+  "keywords": [
+    "workers",
+    "worker",
+    "ووركر",
+    "ووركرز",
+    "عامل",
+    "edge",
+    "runtime",
+    "isolate",
+    "api",
+    "request",
+    "response",
+    "serverless",
+    "نشر",
+    "deploy",
+    "route",
+    "routes",
+    "binding",
+    "bindings",
+    "متغيرات",
+    "secrets",
+    "اسرار",
+    "مفاتيح"
+  ],
+  "answer": "Workers are server-side JavaScript/TypeScript isolates used for request handling, APIs, authentication and edge logic. A Worker can read request method/path, validate input, call bound services and return a Response. Keep secrets in Worker secrets, validate every input, set timeouts and avoid blocking work. A binding in configuration proves intended connectivity, not that every route or operation has been tested. For QUBERA, inspect the deployed Worker version, routes, bindings and runtime logs before diagnosing production behaviour.",
+  "details": {
+    "explanation": "Workers are server-side JavaScript/TypeScript isolates used for request handling, APIs, authentication and edge logic. A Worker can read request method/path, validate input, call bound services and return a Response. Keep secrets in Worker secrets, validate every input, set timeouts and avoid blocking work. A binding in configuration proves intended connectivity, not that every route or operation has been tested. For QUBERA, inspect the deployed Worker version, routes, bindings and runtime logs before diagnosing production behaviour.",
+    "diagnostic_questions": [
+      "ما المسار أو الخدمة المعنية؟",
+      "هل المشكلة في preview أم production؟",
+      "ما رمز HTTP ورسالة الخطأ بعد إزالة الأسرار؟"
+    ],
+    "safety": "Do not expose credentials or private account data.",
+    "evidence_boundary": "General technical guidance; verify current QUBERA deployment state independently."
+  }
+}
