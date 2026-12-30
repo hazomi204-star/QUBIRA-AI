@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "qubera.technical.deploy.2026-12-30",
+  "record_type": "technical_explanation",
+  "title": "Deployment and incident diagnosis",
+  "status": "observed",
+  "summary": "Separate source commit, build result, uploaded Worker script, deployed version and production traffic. A CI pass means the tested repository checks passed; it does not prove a Cloudflare deployment. For an outage, capture status code, reque",
+  "owner_scope": "QUBERA platform support and QUBIRA-AI technical knowledge",
+  "confidence": 0.9,
+  "observed_at": "2026-12-30T14:00:00Z",
+  "source_ids": [
+    "cloudflare-workers-docs"
+  ],
+  "tags": [
+    "qubera",
+    "technical",
+    "playbook",
+    "deploy"
+  ],
+  "keywords": [
+    "deploy",
+    "deployment",
+    "نشر",
+    "release",
+    "build",
+    "github",
+    "actions",
+    "ci",
+    "cd",
+    "worker",
+    "version",
+    "preview",
+    "production",
+    "rollback",
+    "health",
+    "500",
+    "error",
+    "logs",
+    "تشخيص"
+  ],
+  "answer": "Separate source commit, build result, uploaded Worker script, deployed version and production traffic. A CI pass means the tested repository checks passed; it does not prove a Cloudflare deployment. For an outage, capture status code, request path, timestamp, deployment version and sanitized logs; compare preview with production; inspect bindings and recent changes; reproduce with a health endpoint; then roll back only with authorization and a verified known-good version.",
+  "details": {
+    "explanation": "Separate source commit, build result, uploaded Worker script, deployed version and production traffic. A CI pass means the tested repository checks passed; it does not prove a Cloudflare deployment. For an outage, capture status code, request path, timestamp, deployment version and sanitized logs; compare preview with production; inspect bindings and recent changes; reproduce with a health endpoint; then roll back only with authorization and a verified known-good version.",
+    "diagnostic_questions": [
+      "ما المسار أو الخدمة المعنية؟",
+      "هل المشكلة في preview أم production؟",
+      "ما رمز HTTP ورسالة الخطأ بعد إزالة الأسرار؟"
+    ],
+    "safety": "Do not expose credentials or private account data.",
+    "evidence_boundary": "General technical guidance; verify current QUBERA deployment state independently."
+  }
+}
