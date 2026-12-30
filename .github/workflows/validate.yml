@@ -32,5 +32,7 @@ jobs:
           node --check ENGINE/review-gate.js
           node --check ENGINE/nerve.js
           node --check ENGINE/agent-orchestrator.js
+          node --test ENGINE/agent-orchestrator.test.mjs
+          node --check ENGINE/agent-orchestrator.js
       - name: Run all engine tests
         run: node --test ENGINE/*.test.mjs scripts/*.test.mjs
