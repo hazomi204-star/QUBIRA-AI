@@ -11,14 +11,14 @@ const records = [{
 }];
 
 test("answers general questions instead of enforcing a QUBERA-only gate", async () => {
-  let called = false;
+  let payload;
   const result = await answerQuberaWithAI({
-    AI: { run: async () => { called = true; return { response: "wrong" }; } },
+    AI: { run: async (model, input) => { payload = { model, input }; return { response: "على شاطئ البحر يهمس الموج..." }; } },
     query: "اكتب قصيدة عن البحر", pathname: "/", records
   });
-  assert.equal(result.status, "out_of_scope");
-  assert.match(result.answer, /مساعد منصة QUBERA/);
-  assert.equal(called, false);
+  assert.equal(result.status, "answered");
+  assert.match(payload.input.messages[0].content, /الأسئلة العامة/);
+  assert.match(payload.input.messages[1].content, /general_no_platform_retrieval/);
 });
 
 test("uses retrieved QUBERA evidence for in-scope requests", async () => {
@@ -29,7 +29,7 @@ test("uses retrieved QUBERA evidence for in-scope requests", async () => {
   });
   assert.equal(result.status, "answered");
   assert.equal(payload.model, QUBERA_AI_MODEL);
-  assert.match(payload.input.messages[0].content, /اختصاصك الوحيد هو QUBERA/);
+  assert.match(payload.input.messages[0].content, /الحقائق الخاصة بها/);
   assert.match(payload.input.messages[1].content, /افتح QUBERA FILE/);
   assert.equal(payload.input.store, false);
   assert.equal(result.sources[0].url, "https://qubera.us.ci/tools/");
@@ -40,7 +40,7 @@ test("uses retrieved QUBERA evidence for in-scope requests", async () => {
   assert.equal(payload.input.messages[1].content.includes("decision_plan"), true);
 });
 
-test("attempts generation even when retrieval has no evidence", async () => {
+test("attempts generation even when retrieval has no evidence for a platform question", async () => {
   let called = false;
   const result = await answerQuberaWithAI({
     AI: { run: async () => { called = true; return { response: "لا توجد أدلة موثقة كافية، لكن يمكن فحص صفحة الخدمة ورسالة الخطأ." }; } },
@@ -81,11 +81,11 @@ test("answers greetings from the authored local pattern dataset without a model 
 test("does not inject QUBERA records into unrelated general questions", async () => {
   let payload;
   const result = await answerQuberaWithAI({
-    AI: { run: async (model,input) => { payload=input; return { response: "العاصمة هي طوكيو." }; } },
+    AI: { run: async (model, input) => { payload = input; return { response: "العاصمة هي طوكيو." }; } },
     query: "ما عاصمة اليابان؟", records
   });
   assert.equal(result.status, "answered");
-  assert.match(payload.messages[0].content, /الإجابة عن الأسئلة العامة/);
+  assert.match(payload.messages[0].content, /الأسئلة العامة/);
   assert.match(payload.messages[1].content, /general_no_platform_retrieval/);
   assert.doesNotMatch(payload.messages[1].content, /أدوات الملفات داخل الموقع/);
 });
