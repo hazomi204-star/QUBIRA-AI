@@ -14,15 +14,19 @@ const QUBERA_SCOPE_MARKERS = [
 ];
 const QUBERA_ROUTE_INTENTS = /\b(?:login|sign in|register|account|reset(?: my)? password|password reset|upload|convert|compress|merge|split|pdf|dashboard|developer|api|sql|worker|runtime|file|storage|verification|profile|settings)\b|تسجيل الدخول|تسجيل|(?:كيف\s+)?(?:أسجل|اسجل|سجل|أدخل|ادخل)\s+الدخول|حساب|استعادة كلمة المرور|رفع الملفات|رفع ملف|تحويل الملفات|ضغط الملفات|دمج الملفات|تقسيم الملفات|ملفات|مستندات|لوحة التحكم|المطورين|قاعدة البيانات|قواعد البيانات|التحقق|الملف الشخصي|الإعدادات/i;
 
+const QUBERA_GREETING = /^(?:مرحبا|مرحباً|اهلا|أهلاً|السلام عليكم|وعليكم السلام|صباح الخير|مساء الخير|hi|hello|hey|good morning|good evening)[\s!.؟،]*$/i;
+const QUBERA_SMALLTALK = /^(?:من\s+أنت|من\s+انت|مين\s+أنت|مين\s+انت|ما\s+اسمك|اسمك\s+ايه|من\s+طورك|من\s+صنعك|من\s+صممك|من\s+أنشأك|مين\s+عملك|هل\s+أنت\s+(?:ذكاء\s+اصطناعي|روبوت)|كيف\s+حالك|كيفك|عامل\s+ايه|شكرا|شكراً|متشكر|يعطيك\s+العافية|ماذا\s+تستطيع\s+أن\s+تفعل|ماذا\s+يمكنني\s+أن\s+أسألك|who\s+are\s+you|what(?:'s| is)\s+your\s+name|who\s+(?:made|built|developed)\s+you|how\s+are\s+you|are\s+you\s+an?\s+(?:ai|bot)|what\s+are\s+you|what\s+can\s+you\s+do|what\s+can\s+i\s+ask)[\s?!؟.،]*$/i;
+const QUBERA_OVERVIEW = /ماذا\s+(?:يقدم|تقدم|يوفر)\s+(?:الموقع|المنصة|كيوبيرا)|ما\s+(?:هي|هى)\s+(?:خدمات|مميزات)\s+(?:الموقع|المنصة)|ما\s+هي\s+كيوبيرا|ما\s+الذي\s+تقدمه\s+(?:كيوبيرا|المنصة)|عرفني\s+على\s+(?:كيوبيرا|المنصة)|what\s+(?:does|do)\s+(?:this\s+)?(?:site|platform|qubera)\s+offer|what\s+is\s+(?:this\s+)?(?:site|platform|qubera)|what\s+does\s+qubera\s+do/i;
+const QUBERA_FILE_TASK = /\b(?:word|docx|pdf|convert|conversion)\b|وورد|بي\s*دي\s*اف|تحويل\s+(?:ملف|مستند|وورد)/i;
+
 export function classifyQuberaScope(query, pathname = "/") {
   const value = String(query ?? "").trim();
   if (!value) return "ambiguous";
-  if (/^(?:مرحبا|مرحباً|اهلا|أهلاً|السلام عليكم|صباح الخير|مساء الخير|hi|hello|hey|good morning|good evening)[!.؟\\s]*$/i.test(value)) return "greeting";
+  if (QUBERA_GREETING.test(value)) return "greeting";
+  if (QUBERA_SMALLTALK.test(value)) return "conversation";
   if (QUBERA_SCOPE_MARKERS.some((marker) => marker.test(value))) return "in_scope";
   const knownRoute = /^\/(?:$|tools(?:\/|$)|login\/?$|register\/?$|dashboard(?:\/|$)|profile\/?$|settings\/?$|forgot-password\/?$|reset-password(?:\/|$)|verify(?:\/|$)|sql(?:\/|$)|runtime(?:\/|$)|docs(?:\/|$)|status\/?$|about\/?$|privacy\/?)$/i.test(String(pathname));
-  const overview = /ماذا\\s+(?:يقدم|تقدم|يوفر)\\s+(?:الموقع|المنصة|كيوبيرا)|ما\\s+(?:هي|هى)\\s+(?:خدمات|مميزات)\\s+(?:الموقع|المنصة)|what\\s+(?:does|do)\\s+(?:this\\s+)?(?:site|platform)\\s+offer|what\\s+is\\s+qubera/i.test(value);
-  const fileTask = /\\b(?:word|docx|pdf|convert|conversion)\\b|وورد|بي\\s*دي\\s*اف|تحويل\\s+(?:ملف|مستند|وورد)/i.test(value);
-  return knownRoute && (QUBERA_ROUTE_INTENTS.test(value) || overview || fileTask) ? "in_scope" : "out_of_scope";
+  return knownRoute && (QUBERA_ROUTE_INTENTS.test(value) || QUBERA_OVERVIEW.test(value) || QUBERA_FILE_TASK.test(value)) ? "in_scope" : "out_of_scope";
 }
 
 export function tokenize(value) {
