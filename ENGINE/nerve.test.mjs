@@ -19,6 +19,8 @@ test("activates grounded explanation and library records without changing weight
   assert.equal(result.trained_weights_changed, false);
   assert.equal(result.activated_count, 1);
   assert.equal(result.activated[0].library_refs[0], "workers-deploy");
+  assert.equal(result.activated[0].capability_resolution.capabilities[0].id, "workers-deploy");
+  assert.equal(result.activated[0].capability_resolution.capabilities[0].executable, false);
   assert.deepEqual(result.query_terms, ["كيف", "أنشر", "Workers؟"]);
   assert.match(buildNervePromptContext(result), /شرح يوضح/);
 });
