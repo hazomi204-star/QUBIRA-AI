@@ -59,3 +59,13 @@ The NERVE runtime now combines direct retrieval, bounded one-hop associative act
 ### Worker runtime
 
 `WORKER/index.js` exposes a bounded `/assistant/chat` endpoint that combines the indexed knowledge corpus, NERVE retrieval and associative memory, evidence-ranked decisions, and the configured Workers AI binding. The preview config declares the `AI` and `RATE_LIMITER` bindings. The route fails closed if rate limiting is missing, limits request size, checks browser origins, and never executes external actions. Deploy only after confirming the account's rate-limit namespace is unused and reviewing model costs; the current Cloudflare preview Worker remains unchanged until a reviewed preview deployment is explicitly approved.
+
+
+## General conversation and open research expansion
+
+- `BRAIN/conversation-policy.json` defines general-purpose safe conversation, evidence handling, language matching and approval-gated tool behavior.
+- `DATASETS/conversation-patterns.json` contains original QUBIRA-authored Arabic and English seed examples, including greetings such as "هلا" and "مرحبا", thanks, identity, clarification, general questions and tool planning. These are runtime examples and regression seeds, not foundation-model training data.
+- `DATASETS/catalog.json` now tracks OpenAssistant, Natural Instructions, ToolBench, DialoGLUE, DialogStudio and an instruction-dataset discovery index. Entries are catalog records only; no external training datasets have been downloaded.
+- `LIBRARIES/registry.json` now catalogs Transformers.js and ONNX Runtime Web as optional inference research, plus MiniSearch pending license verification. None is claimed to be integrated.
+- The response engine allows safe general questions. QUBERA-specific claims remain grounded in QUBERA evidence; general questions do not receive unrelated QUBERA retrieval snippets.
+- Repository code licenses do not automatically grant rights to every linked dataset, model weight, API or derived artifact. Review upstream dataset/model terms before ingestion, redistribution or commercial use.
