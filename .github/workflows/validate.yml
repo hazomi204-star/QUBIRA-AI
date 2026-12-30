@@ -34,7 +34,8 @@ jobs:
           node --check ENGINE/agent-orchestrator.js
           node --check ENGINE/agent-runner.js
           node --check ENGINE/reasoning-engine.js
-          node --test ENGINE/agent-orchestrator.test.mjs ENGINE/agent-runner.test.mjs ENGINE/reasoning-engine.test.mjs
+          node --check ENGINE/associative-memory.js
+          node --test ENGINE/agent-orchestrator.test.mjs ENGINE/agent-runner.test.mjs ENGINE/reasoning-engine.test.mjs ENGINE/associative-memory.test.mjs
           node --check ENGINE/agent-orchestrator.js
       - name: Run all engine tests
         run: node --test ENGINE/*.test.mjs scripts/*.test.mjs
