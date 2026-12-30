@@ -66,3 +66,13 @@
 - The monitor starts when the widget script is loaded and records errors that happen afterward. A manual scan reports the current page state; it is not a continuous remote uptime monitor.
 - Regression tests now cover Arabic homepage login and account-recovery intent so these requests are not incorrectly rejected as out of scope.
 - The current changes are on the review branch only. The live Worker still needs an asset-preserving version upload and isolated preview before deployment.
+
+
+## Isolated live preview
+- Preview Worker: `qubera-assistant-preview` (separate from production Worker `nova`).
+- Test URL: https://qubera-assistant-preview.qubera.workers.dev/
+- Health URL: https://qubera-assistant-preview.qubera.workers.dev/health
+- The preview serves the review-branch widget and 26 public knowledge records. Privileged admin, personal API-token and account-security records are excluded.
+- This preview has no production domain route, no production D1/KV bindings, and no AI binding. It is retrieval-only and isolated from the production Worker.
+- Live smoke check: landing page returned the QUBERA preview page; `/health` returned `ok: true`; `/assistant/knowledge.json` returned 26 records; `/assistant/widget.js` returned the widget script.
+- Production Worker `nova` was not changed. The main-site integration still requires a separate asset-preserving upload and staged validation.
