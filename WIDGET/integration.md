@@ -47,3 +47,6 @@
 - A Cloudflare Worker version upload was attempted but rejected by Cloudflare because the preserved static-assets binding requires its assets upload manifest/JWT. No Worker version was created by that attempt and no production deployment was changed.
 - The staged version 25 remains unchanged; the production deployment is still on Worker version 23.
 - The widget implementation is not yet live. Preserve the existing static asset bundle before attempting the next Worker version upload.
+
+- Latest GitHub Actions run for commit `14d5823319215593cb910faec0a326863e8e0aef` completed successfully: JSON/source validation, widget JavaScript syntax check, and retrieval/scope tests all passed.
+- The standalone widget is still review-branch code, not the live widget. The active Worker deployment has not been changed.
