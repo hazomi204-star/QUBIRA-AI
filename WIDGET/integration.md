@@ -57,3 +57,12 @@
 - Automated tests: `ENGINE/workers-ai.test.mjs`.
 - The Worker currently has no `AI` binding. The adapter is not live and no paid inference request has been made.
 - A Worker version upload cannot proceed safely until the existing static assets binding is preserved with the correct asset upload manifest/JWT.
+
+
+## Floating launcher and instant diagnostics
+- The assistant launcher is a fixed circular button at the bottom-right of the page; the chat panel opens on click and closes with its close button or Escape. It is not rendered as an always-open chat window.
+- The widget includes a **فحص** action in the panel header. It checks recorded JavaScript errors, unhandled Promise rejections, failed assistant knowledge requests, broken images, and stylesheet load failures.
+- Diagnostic history is kept only in the current page memory (up to 40 recent events). The report is shown locally inside the widget; it is not transmitted to a third party and query strings are removed from resource URLs.
+- The monitor starts when the widget script is loaded and records errors that happen afterward. A manual scan reports the current page state; it is not a continuous remote uptime monitor.
+- Regression tests now cover Arabic homepage login and account-recovery intent so these requests are not incorrectly rejected as out of scope.
+- The current changes are on the review branch only. The live Worker still needs an asset-preserving version upload and isolated preview before deployment.
