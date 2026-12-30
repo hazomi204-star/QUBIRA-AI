@@ -20,7 +20,12 @@ jobs:
         run: node scripts/validate.mjs
       - name: Check widget JavaScript syntax
         run: node --check WIDGET/assistant.js
-      - name: Run retrieval and scope tests
-        run: node --test ENGINE/retrieval.test.mjs
-      - name: Run Workers AI adapter tests
-        run: node --test ENGINE/workers-ai.test.mjs
+      - name: Check assistant engine JavaScript syntax
+        run: |
+          node --check ENGINE/retrieval.js
+          node --check ENGINE/workers-ai.js
+          node --check ENGINE/session-token.js
+          node --check ENGINE/web-search.js
+          node --check ENGINE/assistant-tools.js
+      - name: Run all engine tests
+        run: node --test ENGINE/*.test.mjs
