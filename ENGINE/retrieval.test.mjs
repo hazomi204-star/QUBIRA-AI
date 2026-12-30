@@ -19,20 +19,20 @@ test("allows explicit QUBERA platform requests",()=>{
  assert.equal(classifyQuberaScope("مشكلة في حساب كيوبيرا"),"in_scope");
  assert.equal(classifyQuberaScope("هل يعمل qubera.us.ci؟"),"in_scope");
 });
-test("rejects unrelated general requests",()=>{
- assert.equal(classifyQuberaScope("ما عاصمة اليابان؟"),"out_of_scope");
- assert.equal(classifyQuberaScope("اكتب قصيدة عن البحر"),"out_of_scope");
+test("allows general knowledge and creative requests",()=>{
+ assert.equal(classifyQuberaScope("ما عاصمة اليابان؟"),"general");
+ assert.equal(classifyQuberaScope("اكتب قصيدة عن البحر"),"general");
 });
 test("marks empty input ambiguous",()=>assert.equal(classifyQuberaScope("  "),"ambiguous"));
 test("allows platform intents on known QUBERA routes",()=>{
  assert.equal(classifyQuberaScope("كيف أرفع ملف؟","/tools/"),"in_scope");
  assert.equal(classifyQuberaScope("How do I reset my password?","/forgot-password"),"in_scope");
 });
-test("rejects unrelated prompts even on homepage",()=>{
- assert.equal(classifyQuberaScope("اكتب قصيدة عن البحر","/"),"out_of_scope");
- assert.equal(classifyQuberaScope("What is the weather?","/"),"out_of_scope");
+test("allows unrelated general prompts on the homepage",()=>{
+ assert.equal(classifyQuberaScope("اكتب قصيدة عن البحر","/"),"general");
+ assert.equal(classifyQuberaScope("What is the weather?","/"),"general");
 });
-test("does not grant scope from a random route",()=>assert.equal(classifyQuberaScope("كيف أرفع ملف؟","/random"),"out_of_scope"));
+test("keeps general support available from any route",()=>assert.equal(classifyQuberaScope("كيف أرفع ملف؟","/random"),"general"));
 test("allows account support from QUBERA homepage",()=>{
  assert.equal(classifyQuberaScope("How do I reset my password?","/"),"in_scope");
  assert.equal(classifyQuberaScope("كيف أسجل الدخول؟","/"),"in_scope");
