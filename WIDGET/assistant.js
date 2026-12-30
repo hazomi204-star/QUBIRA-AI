@@ -45,8 +45,8 @@ const brand=/\bqubera\b|\bqubira(?:-ai)?\b|qubera\.us\.ci|كيوبيرا|كيو�
 const domainTerms=/\b(?:login|log in|sign in|register|account|reset(?: my)? password|password reset|upload|convert|compress|merge|split|pdf|dashboard|developer|api|sql|worker|runtime|file|storage|verification|profile|settings)\b|تسجيل الدخول|تسجيل|حساب|استعادة كلمة المرور|رفع الملفات|رفع ملف|تحويل الملفات|ضغط الملفات|دمج الملفات|تقسيم الملفات|ملفات|مستندات|لوحة التحكم|المطورين|قاعدة البيانات|قواعد البيانات|التحقق|الملف الشخصي|الإعدادات/i;
 function inQuberaScope(q){
  const v=String(q||'').trim();if(!v)return 'ambiguous';
- if(/^(?:مرحبا|مرحباً|اهلا|أهلاً|السلام عليكم(?: ورحمة الله وبركاته)?|وعليكم السلام|صباح الخير|مساء الخير|hi|hello|hey|good morning|good evening)[\s!.؟،]*$/i.test(v))return 'greeting';
- if(/^(?:من\s+أنت|من\s+انت|مين\s+أنت|مين\s+انت|ما\s+اسمك|اسمك\s+ايه|من\s+طورك|من\s+صنعك|من\s+صممك|من\s+أنشأك|مين\s+عملك|هل\s+أنت\s+(?:ذكاء\s+اصطناعي|روبوت)|كيف\s+حالك|كيفك|عامل\s+ايه|شكرا|شكراً|متشكر|يعطيك\s+العافية|ماذا\s+تستطيع\s+أن\s+تفعل|ماذا\s+يمكنني\s+أن\s+أسألك|who\s+are\s+you|what(?:'s| is)\s+your\s+name|who\s+(?:made|built|developed)\s+you|how\s+are\s+you|are\s+you\s+an?\s+(?:ai|bot)|what\s+are\s+you|what\s+can\s+you\s+do|what\s+can\s+i\s+ask)[\s?!؟.،]*$/i.test(v))return 'conversation';
+ if(/^(?:مرحبا|مرحباً|اهلا|أهلاً|السلام عليكم(?: ورحمة الله وبركاته)?|وعليكم السلام|صباح الخير|مساء الخير|hi|hello|hey(?: there)?|good morning|good evening)(?:\s+(?:يا\s+(?:مساعد|كيوبيرا)|كيف\s+حالك|كيفك))?[\s!.؟،]*$/i.test(v))return 'greeting';
+ if(/^(?:من\s+أنت|من\s+انت|مين\s+أنت|مين\s+انت|ما\s+اسمك|اسمك\s+ايه|من\s+طورك|مين\s+طورك|من\s+مطورك|مطورك|من\s+صنعك|من\s+صممك|من\s+أنشأك|مين\s+عملك|هل\s+أنت\s+(?:ذكاء\s+اصطناعي|روبوت)|كيف\s+حالك|كيفك|عامل\s+ايه|كيف\s+تعمل|شكرا|شكراً|متشكر|يعطيك\s+العافية|ماذا\s+تستطيع\s+أن\s+تفعل|ماذا\s+تستطيع|ماذا\s+تفعل|ماذا\s+يمكنني\s+أن\s+أسألك|who\s+are\s+you|what(?:'s| is)\s+your\s+name|who\s+(?:made|built|developed)\s+you|how\s+are\s+you|how\s+do\s+you\s+work|are\s+you\s+an?\s+(?:ai|bot)|what\s+are\s+you|what\s+can\s+you\s+do|what\s+can\s+i\s+ask|what\s+do\s+you\s+do)(?:\s+(?:يا\s+(?:مساعد|كيوبيرا)|لك|جزيلا|جداً|assistant|QUBERA))?[\s?!؟.،]*$/i.test(v))return 'conversation';
  if(brand.test(v))return 'in_scope';
  const path=location.pathname.toLowerCase();
  const knownPage=/^\/(?:$|tools(?:\/|$)|login\/?$|register\/?$|dashboard(?:\/|$)|profile\/?$|settings\/?$|forgot-password\/?$|reset-password(?:\/|$)|verify(?:\/|$)|sql(?:\/|$)|runtime(?:\/|$)|docs(?:\/|$)|status\/?$|about\/?$|privacy\/?)$/.test(path);
@@ -56,15 +56,17 @@ function inQuberaScope(q){
  return 'out_of_scope';
 }
 function conversationReply(q){
- if(/من\s+طورك|من\s+صنعك|من\s+صممك|من\s+أنشأك|مين\s+عملك|who\s+(?:made|built|developed)\s+you/i.test(q))
+ if(/من\s+طورك|مين\s+طورك|من\s+مطورك|مطورك|من\s+صنعك|من\s+صممك|من\s+أنشأك|مين\s+عملك|who\s+(?:made|built|developed)\s+you/i.test(q))
   return 'تم إعداد QUBERA AI ليكون مساعداً لزوار منصة QUBERA. لا تعرض صفحات المنصة التي فحصتها اسماً موثقاً لمطوّر فردي أو فريق محدد؛ ويمكنك الاطلاع على مستودع تطوير المساعد هنا: https://github.com/hazomi204-star/QUBIRA-AI';
  if(/من\s+أنت|من\s+انت|مين\s+أنت|مين\s+انت|ما\s+اسمك|اسمك\s+ايه|who\s+are\s+you|what(?:'s| is)\s+your\s+name|what\s+are\s+you/i.test(q))
   return 'أنا QUBERA AI، المساعد الإرشادي داخل منصة QUBERA. أساعدك على فهم خدمات المنصة، الوصول إلى الأدوات، استخدام الحساب، وشرح الصفحات وحل مشكلات الاستخدام اعتماداً على المعلومات المتاحة.';
+ if(/كيف\s+تعمل|how\s+do\s+you\s+work/i.test(q))
+  return 'أعمل حالياً بنظام استرجاع معلومات موثقة من قاعدة معرفة QUBERA: أبحث عن المعلومات الأقرب لسؤالك ثم أعرض ما تدعمه المصادر. نسخة المساعد الحالية ليست متصلة بعد بنموذج محادثة توليدي.';
  if(/كيف\s+حالك|كيفك|عامل\s+ايه|how\s+are\s+you/i.test(q))
   return 'بخير، شكراً لسؤالك! أنا جاهز لمساعدتك في استخدام QUBERA 😊';
  if(/شكرا|شكراً|متشكر|يعطيك\s+العافية|thanks|thank you/i.test(q))
   return 'على الرحب والسعة! يسعدني مساعدتك في QUBERA.';
- if(/ماذا\s+تستطيع|ماذا\s+يمكنني\s+أن\s+أسألك|what\s+can\s+you\s+do|what\s+can\s+i\s+ask/i.test(q))
+ if(/ماذا\s+تستطيع|ماذا\s+تفعل|ماذا\s+يمكنني\s+أن\s+أسألك|what\s+can\s+you\s+do|what\s+can\s+i\s+ask|what\s+do\s+you\s+do/i.test(q))
   return 'يمكنك سؤالي عن خدمات QUBERA، أدوات الملفات، مختبر SQL، الحساب وتسجيل الدخول، التحقق والحماية، التوثيق، وبيئة التشغيل. كما أجيب عن التحية والأسئلة البسيطة عن هويتي.';
  return 'أهلاً بك! أنا هنا لمساعدتك في QUBERA. اسألني عن أي خدمة أو صفحة داخل المنصة.';
 }
