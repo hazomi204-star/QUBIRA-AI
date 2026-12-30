@@ -48,7 +48,10 @@ function inQuberaScope(q){
  if(brand.test(v))return 'in_scope';
  const path=location.pathname.toLowerCase();
  const knownPage=/^\/(?:$|tools(?:\/|$)|login\/?$|register\/?$|dashboard(?:\/|$)|profile\/?$|settings\/?$|forgot-password\/?$|reset-password(?:\/|$)|verify(?:\/|$)|sql(?:\/|$)|runtime(?:\/|$)|docs(?:\/|$)|status\/?$|about\/?$|privacy\/?$)/.test(path);
- if(knownPage&&domainTerms.test(v))return 'in_scope';
+ if(/^(?:مرحبا|مرحباً|اهلا|أهلاً|السلام عليكم|صباح الخير|مساء الخير|hi|hello|hey|good morning|good evening)[!.؟\\s]*$/i.test(v))return 'greeting';
+ const overview=/ماذا\\s+(?:يقدم|تقدم|يوفر)\\s+(?:الموقع|المنصة|كيوبيرا)|ما\\s+(?:هي|هى)\\s+(?:خدمات|مميزات)\\s+(?:الموقع|المنصة)|what\\s+(?:does|do)\\s+(?:this\\s+)?(?:site|platform)\\s+offer|what\\s+is\\s+qubera/i.test(v);
+ const fileTask=/\\b(?:word|docx|pdf|convert|conversion)\\b|وورد|بي\\s*دي\\s*اف|تحويل\\s+(?:ملف|مستند|وورد)/i.test(v);
+ if(knownPage&&(domainTerms.test(v)||overview||fileTask))return 'in_scope';
  return 'out_of_scope';
 }
 function open(){panel.hidden=false;launch.setAttribute('aria-expanded','true');input.focus()}
@@ -70,7 +73,9 @@ function rank(records,q){
 async function ask(q){
  q=String(q||'').trim();if(!q)return;
  msgs.querySelector('.qb-welcome')?.remove();bubble(q,'user');input.value='';
- if(inQuberaScope(q)!=='in_scope'){bubble(/[\u0600-\u06FF]/.test(q)?OUT_AR:OUT_EN,'assistant');return}
+ const scope=inQuberaScope(q);
+ if(scope==='greeting'){bubble('مرحباً بك في QUBERA! 👋 كيف أستطيع مساعدتك في استخدام المنصة أو إحدى خدماتها؟','assistant');return}
+ if(scope!=='in_scope'){bubble(/[\u0600-\u06FF]/.test(q)?OUT_AR:OUT_EN,'assistant');return}
  const wait=bubble('أتحقق من معرفة QUBERA الموثقة...','assistant');
  let payload;try{payload=await load()}catch(e){wait.remove();bubble('تعذر الوصول إلى قاعدة معرفة QUBERA الآن. حاول مجدداً بعد قليل؛ لن أخمّن إجابة غير موثقة.','assistant');return}
  wait.remove();const ranked=rank(payload.records,q);
