@@ -18,7 +18,7 @@ export function classifyQuberaScope(query, pathname = "/") {
   const value = String(query ?? "").trim();
   if (!value) return "ambiguous";
   if (QUBERA_SCOPE_MARKERS.some((marker) => marker.test(value))) return "in_scope";
-  const knownRoute = /^\/(?:tools(?:\/|$)|login\/?$|register\/?$|dashboard(?:\/|$)|profile\/?$|settings\/?$|forgot-password\/?$|reset-password(?:\/|$)|verify(?:\/|$)|sql(?:\/|$)|runtime(?:\/|$)|docs(?:\/|$)|status\/?$|about\/?$|privacy\/?)$/i.test(String(pathname));
+  const knownRoute = /^\/(?:$|tools(?:\/|$)|login\/?$|register\/?$|dashboard(?:\/|$)|profile\/?$|settings\/?$|forgot-password\/?$|reset-password(?:\/|$)|verify(?:\/|$)|sql(?:\/|$)|runtime(?:\/|$)|docs(?:\/|$)|status\/?$|about\/?$|privacy\/?)$/i.test(String(pathname));
   return knownRoute && QUBERA_ROUTE_INTENTS.test(value) ? "in_scope" : "out_of_scope";
 }
 
