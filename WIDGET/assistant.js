@@ -50,7 +50,7 @@ function inQuberaScope(q){
  if(brand.test(v))return 'in_scope';
  const path=location.pathname.toLowerCase();
  const knownPage=/^\/(?:$|tools(?:\/|$)|login\/?$|register\/?$|dashboard(?:\/|$)|profile\/?$|settings\/?$|forgot-password\/?$|reset-password(?:\/|$)|verify(?:\/|$)|sql(?:\/|$)|runtime(?:\/|$)|docs(?:\/|$)|status\/?$|about\/?$|privacy\/?)$/.test(path);
- const overview=/ماذا\s+(?:يقدم|تقدم|يوفر)\s+(?:الموقع|المنصة|كيوبيرا)|ما\s+(?:هي|هى)\s+(?:خدمات|مميزات)\s+(?:الموقع|المنصة)|ما\s+هي\s+كيوبيرا|ما\s+الذي\s+تقدمه\s+(?:كيوبيرا|المنصة)|عرفني\s+على\s+(?:كيوبيرا|المنصة)|what\s+(?:does|do)\s+(?:this\s+)?(?:site|platform|qubera)\s+offer|what\s+is\s+(?:this\s+)?(?:site|platform|qubera)|what\s+does\s+qubera\s+do/i.test(v);
+ const overview=/ماذا\s+(?:يقدم|تقدم|يوفر)\s+(?:الموقع|المنصة|كيوبيرا)|ما\s+(?:(?:هي|هى)\s+)?(?:خدمات|مميزات|مزايا)\s+(?:الموقع|المنصة|كيوبيرا)|ما\s+هي\s+كيوبيرا|ما\s+الذي\s+تقدمه\s+(?:كيوبيرا|المنصة)|عرفني\s+على\s+(?:كيوبيرا|المنصة)|what\s+(?:does|do)\s+(?:this\s+)?(?:site|platform|qubera)\s+offer|what\s+is\s+(?:this\s+)?(?:site|platform|qubera)|what\s+does\s+qubera\s+do/i.test(v);
  const fileTask=/\b(?:word|docx|pdf|convert|conversion)\b|وورد|بي\s*دي\s*اف|تحويل\s+(?:ملف|مستند|وورد)/i.test(v);
  if(knownPage&&(domainTerms.test(v)||overview||fileTask))return 'in_scope';
  return 'out_of_scope';
