@@ -22,3 +22,5 @@ jobs:
         run: node --check WIDGET/assistant.js
       - name: Run retrieval and scope tests
         run: node --test ENGINE/retrieval.test.mjs
+      - name: Run Workers AI adapter tests
+        run: node --test ENGINE/workers-ai.test.mjs
