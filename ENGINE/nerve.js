@@ -25,7 +25,7 @@ export function activateNerve(records, query, context = "/", options = {}) {
     engine: "QUBIRA_NERVE",
     mode: "runtime_knowledge_activation",
     trained_weights_changed: false,
-    query_terms: String(query ?? "").trim().split(/\\s+/).filter(Boolean).slice(0, 32),
+    query_terms: String(query ?? "").trim().split(/\s+/).filter(Boolean).slice(0, 32),
     activated_count: activated.length,
     activated,
     evidence_state: activated.length ? "matched" : "no_match"
