@@ -5,12 +5,12 @@ export function normalizeText(value) {
     .replace(/[^\p{L}\p{N}\s./_-]/gu, " ").replace(/\s+/g, " ").trim();
 }
 const QUBERA_SCOPE_MARKERS = [
-  /\\bqubera\\b/i,
-  /\\bqubira(?:-ai)?\\b/i,
-  /qubera\\.us\\.ci/i,
-  /كيوبيرا|كيوبيرا|كيوبرا|كيوبيرا ملف|كيوبيرا فايل/i,
-  /\\bqubera[\\s_-]*file\\b/i,
-  /\\bqubera[\\s_-]*(?:sql|developer|dashboard|account|api|runtime|assistant)\\b/i
+  /\bqubera\b/i,
+  /\bqubira(?:-ai)?\b/i,
+  /qubera\.us\.ci/i,
+  /كيوبيرا|كيوبرا|كيوبيرا ملف|كيوبيرا فايل/i,
+  /\bqubera[\s_-]*file\b/i,
+  /\bqubera[\s_-]*(?:sql|developer|dashboard|account|api|runtime|assistant)\b/i
 ];
 
 /**
