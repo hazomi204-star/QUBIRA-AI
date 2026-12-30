@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "qubera.technical.kv-r2.2026-12-30",
+  "record_type": "technical_explanation",
+  "title": "KV and R2 storage selection",
+  "status": "observed",
+  "summary": "Workers KV is suited to globally distributed key-value configuration and cache-like data where eventual consistency is acceptable. R2 is object storage for files and large binary objects. D1 is for relational records and transactions. Choos",
+  "owner_scope": "QUBERA platform support and QUBIRA-AI technical knowledge",
+  "confidence": 0.9,
+  "observed_at": "2026-12-30T14:00:00Z",
+  "source_ids": [
+    "cloudflare-kv-docs",
+    "cloudflare-r2-docs"
+  ],
+  "tags": [
+    "qubera",
+    "technical",
+    "playbook",
+    "kv-r2"
+  ],
+  "keywords": [
+    "kv",
+    "key",
+    "value",
+    "مخزن",
+    "مفاتيح",
+    "cache",
+    "تخزين",
+    "r2",
+    "object",
+    "storage",
+    "ملفات",
+    "كائنات",
+    "d1",
+    "database",
+    "اختيار",
+    "تخزين"
+  ],
+  "answer": "Workers KV is suited to globally distributed key-value configuration and cache-like data where eventual consistency is acceptable. R2 is object storage for files and large binary objects. D1 is for relational records and transactions. Choose by access pattern: relational query → D1; object/file → R2; simple key lookup/cache → KV. Never put secrets in public objects or assume a binding is provisioned because a code sample references it.",
+  "details": {
+    "explanation": "Workers KV is suited to globally distributed key-value configuration and cache-like data where eventual consistency is acceptable. R2 is object storage for files and large binary objects. D1 is for relational records and transactions. Choose by access pattern: relational query → D1; object/file → R2; simple key lookup/cache → KV. Never put secrets in public objects or assume a binding is provisioned because a code sample references it.",
+    "diagnostic_questions": [
+      "ما المسار أو الخدمة المعنية؟",
+      "هل المشكلة في preview أم production؟",
+      "ما رمز HTTP ورسالة الخطأ بعد إزالة الأسرار؟"
+    ],
+    "safety": "Do not expose credentials or private account data.",
+    "evidence_boundary": "General technical guidance; verify current QUBERA deployment state independently."
+  }
+}
