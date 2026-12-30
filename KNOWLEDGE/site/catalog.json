@@ -1,0 +1,304 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "qubira.site.knowledge.catalog.2026-12-30",
+  "record_type": "site_knowledge_catalog",
+  "title": "QUBERA public site and services knowledge catalog",
+  "status": "observed",
+  "summary": "A starter set of source-grounded QUBERA website facts and support answers. It is not a complete service inventory and does not claim a generative model is connected.",
+  "owner_scope": "QUBERA public website; Cloudflare Worker nova; QUBIRA-AI knowledge project",
+  "confidence": 0.94,
+  "observed_at": "2026-12-30T09:39:27.738Z",
+  "source_ids": [
+    "qubera-live-site",
+    "cloudflare-nova-worker-runtime",
+    "github-nova-repository",
+    "cloudflare-workers-docs",
+    "cloudflare-d1-docs",
+    "cloudflare-kv-docs",
+    "cloudflare-r2-docs",
+    "cloudflare-ai-search-docs",
+    "cloudflare-vectorize-docs",
+    "cloudflare-workers-secrets-docs",
+    "cloudflare-email-service-docs",
+    "github-qubira-ai-repository"
+  ],
+  "tags": [
+    "qubira",
+    "qubera",
+    "website",
+    "services",
+    "assistant",
+    "retrieval"
+  ],
+  "details": {
+    "evidence_note": "Refresh live observations before operational decisions.",
+    "entries": [
+      {
+        "id": "qubira.about",
+        "title": "QUBERA Technology Group",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "qubira",
+          "qubera",
+          "technology group",
+          "كيوبيرا",
+          "المنصة"
+        ],
+        "answer": "QUBERA Technology Group presents a unified technology platform for files, data, AI, cloud and security services.",
+        "source_ids": [
+          "qubera-live-site"
+        ]
+      },
+      {
+        "id": "qubira.file",
+        "title": "QUBERA FILE",
+        "status": "observed",
+        "confidence": 0.99,
+        "keywords": [
+          "file",
+          "ملفات",
+          "pdf",
+          "صور",
+          "فيديو",
+          "صوت",
+          "tools"
+        ],
+        "answer": "QUBERA FILE is served under /tools and is based on the OpenFile application, rebranded as QUBERA FILE by the deployed Worker.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.accounts",
+        "title": "Accounts and profile",
+        "status": "observed",
+        "confidence": 0.88,
+        "keywords": [
+          "account",
+          "login",
+          "profile",
+          "حساب",
+          "تسجيل الدخول",
+          "كلمة المرور"
+        ],
+        "answer": "The Worker source contains account, session and profile handlers. Do not expose account records in the public assistant; account actions must remain in the signed-in site workflow.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.worker",
+        "title": "Cloudflare Worker",
+        "status": "observed",
+        "confidence": 0.99,
+        "keywords": [
+          "cloudflare",
+          "worker",
+          "workers",
+          "كلاودفلير",
+          "ووركر"
+        ],
+        "answer": "The custom domain qubera.us.ci is served by a Cloudflare Worker named nova. The Worker handles website and backend request routing.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.d1",
+        "title": "D1 database binding",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "d1",
+          "database",
+          "قاعدة البيانات",
+          "sql"
+        ],
+        "answer": "The inspected Worker configuration has a D1 binding named DB. Database tables and user records were not read.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime",
+          "cloudflare-d1-docs"
+        ]
+      },
+      {
+        "id": "qubira.kv",
+        "title": "KV binding",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "kv",
+          "key value",
+          "تخزين"
+        ],
+        "answer": "The inspected Worker configuration has a KV binding named KV. KV values were not read or copied into the knowledge base.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime",
+          "cloudflare-kv-docs"
+        ]
+      },
+      {
+        "id": "qubira.email",
+        "title": "Email delivery",
+        "status": "observed",
+        "confidence": 0.91,
+        "keywords": [
+          "email",
+          "بريد",
+          "smtp",
+          "verification",
+          "رمز تحقق"
+        ],
+        "answer": "The Worker source contains an optional email delivery code path, but the inspected binding list did not show an email sending binding. Delivery must not be described as working until tested.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime",
+          "cloudflare-email-service-docs"
+        ]
+      },
+      {
+        "id": "qubira.ai",
+        "title": "AI provider status",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "ai",
+          "ذكاء اصطناعي",
+          "gemini",
+          "grok",
+          "openai",
+          "model",
+          "نموذج"
+        ],
+        "answer": "The inspected Worker configuration did not show an AI binding or a model chat endpoint. The staged assistant is retrieval-only and does not claim to be connected to a generative model.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime",
+          "cloudflare-workers-docs"
+        ]
+      },
+      {
+        "id": "qubira.knowledge",
+        "title": "External knowledge base",
+        "status": "verified",
+        "confidence": 0.99,
+        "keywords": [
+          "knowledge base",
+          "قاعدة المعرفة",
+          "retrieval",
+          "استرجاع",
+          "rag"
+        ],
+        "answer": "QUBIRA-AI is an external, source-grounded knowledge base. It is not part of model weights and does not train a foundation model.",
+        "source_ids": [
+          "github-qubira-ai-repository"
+        ]
+      },
+      {
+        "id": "qubira.big-corpus",
+        "title": "Large knowledge storage",
+        "status": "proposed",
+        "confidence": 0.98,
+        "keywords": [
+          "3gb",
+          "3 جيجا",
+          "large corpus",
+          "r2",
+          "vectorize",
+          "ai search"
+        ],
+        "answer": "For multi-gigabyte knowledge, store source files in R2, keep metadata and versions in D1, chunk and index approved text, and retrieve only relevant chunks using AI Search or Vectorize. Do not bundle gigabytes into a web page or Worker script.",
+        "source_ids": [
+          "cloudflare-r2-docs",
+          "cloudflare-ai-search-docs",
+          "cloudflare-vectorize-docs"
+        ]
+      },
+      {
+        "id": "qubira.secrets",
+        "title": "Secret handling",
+        "status": "verified",
+        "confidence": 0.99,
+        "keywords": [
+          "secret",
+          "api key",
+          "مفتاح",
+          "مفاتيح",
+          "token",
+          "password"
+        ],
+        "answer": "Provider keys and tokens belong in Worker secrets, never in public JavaScript, HTML or GitHub files.",
+        "source_ids": [
+          "cloudflare-workers-secrets-docs"
+        ]
+      },
+      {
+        "id": "qubira.deploy",
+        "title": "Version and deployment",
+        "status": "verified",
+        "confidence": 0.99,
+        "keywords": [
+          "deploy",
+          "deployment",
+          "نشر",
+          "إصدار",
+          "version"
+        ],
+        "answer": "An uploaded Worker version is not the same as an active production deployment. Test the version before shifting live traffic.",
+        "source_ids": [
+          "cloudflare-workers-docs"
+        ]
+      },
+      {
+        "id": "qubira.privacy",
+        "title": "Assistant privacy",
+        "status": "proposed",
+        "confidence": 0.99,
+        "keywords": [
+          "privacy",
+          "خصوصية",
+          "tracking",
+          "تتبع",
+          "chat history"
+        ],
+        "answer": "The initial widget is designed to search a fixed public knowledge catalog in the browser. It does not send the question to an external model or store a chat history.",
+        "source_ids": [
+          "github-qubira-ai-repository"
+        ]
+      },
+      {
+        "id": "qubira.support",
+        "title": "Support and troubleshooting",
+        "status": "proposed",
+        "confidence": 0.99,
+        "keywords": [
+          "support",
+          "دعم",
+          "مشكلة",
+          "خطأ",
+          "error",
+          "bug"
+        ],
+        "answer": "Ask for the page name, the action taken and the visible error. Never ask for passwords, verification codes or API keys.",
+        "source_ids": [
+          "github-qubira-ai-repository"
+        ]
+      },
+      {
+        "id": "qubira.github",
+        "title": "GitHub repositories",
+        "status": "verified",
+        "confidence": 0.99,
+        "keywords": [
+          "github",
+          "repository",
+          "مستودع",
+          "جيت هاب"
+        ],
+        "answer": "QUBIRA-AI is the dedicated knowledge and assistant policy repository. NOVA is a separate project and should not be conflated with QUBIRA-AI.",
+        "source_ids": [
+          "github-qubira-ai-repository",
+          "github-nova-repository"
+        ]
+      }
+    ]
+  }
+}
