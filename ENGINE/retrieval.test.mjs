@@ -20,3 +20,15 @@ test("rejects unrelated general requests",()=>{
  assert.equal(classifyQuberaScope("اكتب قصيدة عن البحر"),"out_of_scope");
 });
 test("marks empty input ambiguous",()=>assert.equal(classifyQuberaScope("  "),"ambiguous"));
+
+test("allows platform intents on known QUBERA routes",()=>{
+ assert.equal(classifyQuberaScope("كيف أرفع ملف؟","/tools/"),"in_scope");
+ assert.equal(classifyQuberaScope("How do I reset my password?","/forgot-password"),"in_scope");
+});
+test("rejects unrelated prompts even on the homepage",()=>{
+ assert.equal(classifyQuberaScope("اكتب قصيدة عن البحر","/"),"out_of_scope");
+ assert.equal(classifyQuberaScope("What is the weather?","/"),"out_of_scope");
+});
+test("does not grant scope from a random route",()=>{
+ assert.equal(classifyQuberaScope("كيف أرفع ملف؟","/random"),"out_of_scope");
+});
