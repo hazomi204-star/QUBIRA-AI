@@ -64,15 +64,10 @@ export async function answerQuberaWithAI({
       sources: record.sources,
     }));
 
-  if (!evidence.length) {
-    return {
-      status: "not_documented",
-      answer: "هذا السؤال يتعلق بـQUBERA، لكن قاعدة المعرفة الحالية لا تحتوي على أدلة كافية للإجابة بدقة.",
-      sources: [],
-    };
-  }
+  const sources = sourceList(evidence);
   if (!AI || typeof AI.run !== "function") {
-    return { status: "model_unavailable", answer: "خدمة الذكاء الاصطناعي غير مفعّلة حالياً. يمكنني استخدام المعرفة الموثقة عند تفعيل النموذج.", sources: sourceList(evidence) };
+    const fallback = buildQuberaFallback({ language: /[\\u0600-\\u06FF]/.test(boundedQuestion) ? "ar" : "en", query: boundedQuestion, reason: "model_unavailable" });
+    return { ...fallback, status: "model_unavailable", sources, evidence_available: evidence.length > 0 };
   }
 
   const userContent = JSON.stringify({
