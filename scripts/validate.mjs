@@ -46,7 +46,23 @@ function walkJson(dir) {
     }
   }
 }
-for (const dir of ["BRAIN","MANIFEST","SOURCES","KNOWLEDGE"]) walkJson(dir);
+const libraryRegistry = readJson("LIBRARIES/registry.json");
+if (libraryRegistry.schema_version !== "1.0.0") errors.push("Unsupported library registry schema_version");
+const libraryIds = new Set();
+for (const library of libraryRegistry.libraries ?? []) {
+  if (!library.id || libraryIds.has(library.id)) errors.push(`Missing or duplicate library id: ${library.id}`);
+  libraryIds.add(library.id);
+  if (!String(library.repository ?? "").startsWith("https://")) errors.push(`Invalid repository URL: ${library.id}`);
+  if (library.status === "integrated_and_tested" && !library.integration_commit) errors.push(`Integrated library missing integration_commit: ${library.id}`);
+  if (library.status !== "integrated_and_tested" && library.integration_commit) errors.push(`Non-integrated library has integration_commit: ${library.id}`);
+}
+const datasetCatalog = readJson("DATASETS/catalog.json");
+if (datasetCatalog.schema_version !== "1.0.0") errors.push("Unsupported dataset catalog schema_version");
+for (const track of datasetCatalog.dataset_tracks ?? []) {
+  if (!track.id || !track.name || !track.source) errors.push(`Incomplete dataset track: ${track.id}`);
+  if (track.status === "ingested_and_verified" && !track.ingestion_commit) errors.push(`Verified dataset track missing ingestion_commit: ${track.id}`);
+}
+for (const dir of ["BRAIN","MANIFEST","SOURCES","KNOWLEDGE","LIBRARIES","DATASETS"]) walkJson(dir);
 if (errors.length) {
   console.error("QUBIRA-AI validation FAILED");
   for (const error of errors) console.error(`- ${error}`);
