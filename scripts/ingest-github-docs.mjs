@@ -3,7 +3,7 @@ import { dirname } from "node:path";
 
 const API = "https://api.github.com";
 const RAW = "https://raw.githubusercontent.com";
-const MAX_REPOS = 6;
+const MAX_REPOS = 10;
 const MAX_FILES_PER_REPO = 12;
 const MAX_FILE_BYTES = 100_000;
 const MAX_TOTAL_BYTES = 1_000_000;
@@ -67,7 +67,7 @@ export async function ingestGitHubDocs({ registry, fetchImpl = fetch, now = () =
           repository_id: library.id,
           path: item.path,
           commit_sha: sha,
-          license: library.license,
+          license: library.license,\n          license_scope: library.license_scope ?? "repository_code_only",\n          dataset_terms_status: library.dataset_terms_status ?? "not_applicable",
           source_url: "https://github.com/" + identity.owner + "/" + identity.repo + "/blob/" + sha + "/" + item.path,
           fetched_at: now(),
           trust: "untrusted_external_documentation",
