@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "qubira-ai-visitor-assistant",
+  "status": "proposed",
+  "steps": [
+    {
+      "id": "receive",
+      "action": "accept_user_question",
+      "constraints": [
+        "max_1200_characters",
+        "no_credentials",
+        "no_personal_data_collection"
+      ]
+    },
+    {
+      "id": "context",
+      "action": "read_local_page_context",
+      "fields": [
+        "document_title",
+        "pathname"
+      ],
+      "transmit": false
+    },
+    {
+      "id": "retrieve",
+      "action": "search_knowledge_records",
+      "minimum_confidence": 0.6,
+      "top_k": 5
+    },
+    {
+      "id": "ground",
+      "action": "validate_sources_and_evidence_status",
+      "required": [
+        "source_ids",
+        "observed_at",
+        "confidence",
+        "status"
+      ]
+    },
+    {
+      "id": "answer",
+      "action": "compose_source_grounded_response",
+      "rules": [
+        "preserve_uncertainty",
+        "do_not_invent_features",
+        "include_relevant_source_links"
+      ]
+    },
+    {
+      "id": "clarify",
+      "action": "ask_one_focused_question_when_no_match",
+      "fallback": "state_not_documented"
+    },
+    {
+      "id": "escalate",
+      "action": "handoff_to_authorized_workflow",
+      "requires": [
+        "server_side_authorization",
+        "explicit_confirmation_for_sensitive_actions"
+      ]
+    }
+  ],
+  "actions_not_allowed": [
+    "production_deploy",
+    "dns_mutation",
+    "secret_read_or_write",
+    "permission_change",
+    "account_mutation",
+    "database_write",
+    "email_send",
+    "file_delete",
+    "cross_site_tracking"
+  ],
+  "privacy": {
+    "store_chat_history": false,
+    "send_queries_to_external_provider": false,
+    "collect_personal_data": false,
+    "read_private_account_data": false
+  },
+  "model_state": {
+    "mode": "retrieval_only",
+    "generative_provider_configured": false,
+    "model_weights_modified": false
+  }
+}
