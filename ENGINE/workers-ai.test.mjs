@@ -3,25 +3,21 @@ import assert from "node:assert/strict";
 import { answerQuberaWithAI, QUBERA_AI_MODEL } from "./workers-ai.js";
 
 const records = [{
-  id: "file-help",
-  title: "QUBERA FILE",
-  keywords: ["QUBERA", "ملفات", "رفع ملف", "upload"],
+  id: "file-help", title: "QUBERA FILE", keywords: ["QUBERA", "ملفات", "رفع ملف", "upload"],
   summary: "أدوات الملفات في QUBERA.",
   answer: "افتح QUBERA FILE من /tools/ ثم اختر الأداة المناسبة.",
-  status: "observed",
-  confidence: 0.9,
+  status: "observed", confidence: 0.9,
   sources: [["QUBERA FILE", "https://qubera.us.ci/tools/"]]
 }];
 
-test("blocks unrelated requests before calling the model", async () => {
+test("redirects unrelated requests helpfully without pretending to answer them", async () => {
   let called = false;
   const result = await answerQuberaWithAI({
     AI: { run: async () => { called = true; return { response: "wrong" }; } },
-    query: "اكتب قصيدة عن البحر",
-    pathname: "/",
-    records
+    query: "اكتب قصيدة عن البحر", pathname: "/", records
   });
   assert.equal(result.status, "out_of_scope");
+  assert.match(result.answer, /مساعد منصة QUBERA/);
   assert.equal(called, false);
 });
 
@@ -29,9 +25,7 @@ test("uses retrieved QUBERA evidence for in-scope requests", async () => {
   let payload;
   const result = await answerQuberaWithAI({
     AI: { run: async (model, input) => { payload = { model, input }; return { response: "افتح QUBERA FILE من صفحة الأدوات." }; } },
-    query: "كيف أرفع ملف في QUBERA FILE؟",
-    pathname: "/",
-    records
+    query: "كيف أرفع ملف في QUBERA FILE؟", pathname: "/", records
   });
   assert.equal(result.status, "answered");
   assert.equal(payload.model, QUBERA_AI_MODEL);
@@ -41,23 +35,28 @@ test("uses retrieved QUBERA evidence for in-scope requests", async () => {
   assert.equal(result.sources[0].url, "https://qubera.us.ci/tools/");
 });
 
-test("does not hallucinate when no platform evidence is retrieved", async () => {
+test("attempts generation even when retrieval has no evidence", async () => {
   let called = false;
   const result = await answerQuberaWithAI({
-    AI: { run: async () => { called = true; return { response: "invented" }; } },
-    query: "كيف تعمل ميزة QUBERA غير الموجودة؟",
-    records: []
+    AI: { run: async () => { called = true; return { response: "لا توجد أدلة موثقة كافية، لكن يمكن فحص صفحة الخدمة ورسالة الخطأ." }; } },
+    query: "كيف تعمل ميزة QUBERA غير الموجودة؟", records: []
   });
-  assert.equal(result.status, "not_documented");
-  assert.equal(called, false);
+  assert.equal(called, true);
+  assert.equal(result.status, "answered");
 });
 
-test("handles model errors safely", async () => {
+test("provides a useful fallback when model binding is unavailable", async () => {
+  const result = await answerQuberaWithAI({ query: "كيف أستخدم QUBERA FILE؟", records });
+  assert.equal(result.status, "model_unavailable");
+  assert.match(result.answer, /أفضل خطوة تالية|حدّد اسم الخدمة/);
+});
+
+test("handles model errors with a useful fallback and no provider details", async () => {
   const result = await answerQuberaWithAI({
     AI: { run: async () => { throw new Error("private provider details"); } },
-    query: "كيف أستخدم QUBERA FILE؟",
-    records
+    query: "كيف أستخدم QUBERA FILE؟", records
   });
   assert.equal(result.status, "model_error");
   assert.doesNotMatch(result.answer, /private provider details/);
+  assert.match(result.answer, /لم أتمكن|تعذر|خطأ/);
 });
