@@ -79,6 +79,7 @@ if (!agentWorkflow.steps?.some(step => step.module === "ENGINE/agent-orchestrato
 if (!agentWorkflow.steps?.some(step => step.runner === "ENGINE/agent-runner.js")) errors.push("Agent workflow does not reference the bounded task runner");
 if (!agentWorkflow.steps?.some(step => step.module === "ENGINE/reasoning-engine.js")) errors.push("Agent workflow does not reference the NERVE reasoning engine");
 if (!agentWorkflow.steps?.some(step => step.module === "ENGINE/associative-memory.js")) errors.push("Agent workflow does not reference associative memory");
+if (!agentWorkflow.steps?.some(step => step.module === "ENGINE/model-router.js")) errors.push("Agent workflow does not reference the model router");
 const benchmark = readJson("EVALUATION/qubira-grounded-benchmark.json");
 if (benchmark.cases?.length !== 24) errors.push("Grounded evaluation benchmark must contain exactly 24 cases");
 const benchmarkIds = new Set();
