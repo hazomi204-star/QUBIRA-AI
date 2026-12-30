@@ -45,7 +45,7 @@ const brand=/\bqubera\b|\bqubira(?:-ai)?\b|qubera\.us\.ci|كيوبيرا|كيو�
 const domainTerms=/\b(?:login|log in|sign in|register|account|reset(?: my)? password|password reset|upload|convert|compress|merge|split|pdf|dashboard|developer|api|sql|worker|runtime|file|storage|verification|profile|settings)\b|تسجيل الدخول|تسجيل|حساب|استعادة كلمة المرور|رفع الملفات|رفع ملف|تحويل الملفات|ضغط الملفات|دمج الملفات|تقسيم الملفات|ملفات|مستندات|لوحة التحكم|المطورين|قاعدة البيانات|قواعد البيانات|التحقق|الملف الشخصي|الإعدادات/i;
 function inQuberaScope(q){
  const v=String(q||'').trim();if(!v)return 'ambiguous';
- if(/^(?:مرحبا|مرحباً|اهلا|أهلاً|السلام عليكم|وعليكم السلام|صباح الخير|مساء الخير|hi|hello|hey|good morning|good evening)[\s!.؟،]*$/i.test(v))return 'greeting';
+ if(/^(?:مرحبا|مرحباً|اهلا|أهلاً|السلام عليكم(?: ورحمة الله وبركاته)?|وعليكم السلام|صباح الخير|مساء الخير|hi|hello|hey|good morning|good evening)[\s!.؟،]*$/i.test(v))return 'greeting';
  if(/^(?:من\s+أنت|من\s+انت|مين\s+أنت|مين\s+انت|ما\s+اسمك|اسمك\s+ايه|من\s+طورك|من\s+صنعك|من\s+صممك|من\s+أنشأك|مين\s+عملك|هل\s+أنت\s+(?:ذكاء\s+اصطناعي|روبوت)|كيف\s+حالك|كيفك|عامل\s+ايه|شكرا|شكراً|متشكر|يعطيك\s+العافية|ماذا\s+تستطيع\s+أن\s+تفعل|ماذا\s+يمكنني\s+أن\s+أسألك|who\s+are\s+you|what(?:'s| is)\s+your\s+name|who\s+(?:made|built|developed)\s+you|how\s+are\s+you|are\s+you\s+an?\s+(?:ai|bot)|what\s+are\s+you|what\s+can\s+you\s+do|what\s+can\s+i\s+ask)[\s?!؟.،]*$/i.test(v))return 'conversation';
  if(brand.test(v))return 'in_scope';
  const path=location.pathname.toLowerCase();
