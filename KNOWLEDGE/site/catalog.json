@@ -42,6 +42,10 @@
           "qubira",
           "qubera",
           "technology group",
+          "ماذا يقدم الموقع",
+          "خدمات الموقع",
+          "مميزات المنصة",
+          "what does this site offer",
           "كيوبيرا",
           "المنصة"
         ],
@@ -59,12 +63,18 @@
           "file",
           "ملفات",
           "pdf",
+          "word",
+          "docx",
+          "convert",
+          "تحويل وورد",
+          "تحويل المستندات",
+          "بي دي اف",
           "صور",
           "فيديو",
           "صوت",
           "tools"
         ],
-        "answer": "QUBERA FILE is served under /tools and is based on the OpenFile application, rebranded as QUBERA FILE by the deployed Worker.",
+        "answer": "QUBERA FILE is served under /tools and is based on the OpenFile application, rebranded as QUBERA FILE by the deployed Worker. It is the platform area for file-related tools; availability of a specific DOCX/Word-to-PDF conversion flow must be confirmed in the live tools interface and is not asserted by this record.",
         "source_ids": [
           "cloudflare-nova-worker-runtime"
         ]
