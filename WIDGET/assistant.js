@@ -13,6 +13,18 @@ function recordDiagnostic(kind,message,source=''){
 }
 window.addEventListener('error',e=>recordDiagnostic('JavaScript',e.message||'تعذر تحميل مورد',e.filename||e.target?.src||e.target?.href||''),true);
 window.addEventListener('unhandledrejection',e=>recordDiagnostic('Promise',e.reason?.message||String(e.reason||'رفض غير معالج')));
+const qbNativeFetch=window.fetch.bind(window);
+window.fetch=async(...args)=>{
+ const url=typeof args[0]==='string'?args[0]:(args[0]?.url||'');
+ try{
+  const response=await qbNativeFetch(...args);
+  if(!response.ok)recordDiagnostic('HTTP','HTTP '+response.status+' '+(response.statusText||'request failed'),url);
+  return response;
+ }catch(error){
+  recordDiagnostic('Network',error?.message||'تعذر الاتصال بالخادم',url);
+  throw error;
+ }
+};
 function runDiagnostics(){
  const issues=[...qbDiagnostics];
  const brokenImages=[...document.images].filter(x=>x.complete&&x.naturalWidth===0&&x.currentSrc).length;
@@ -20,9 +32,9 @@ function runDiagnostics(){
  if(brokenImages)issues.push({kind:'Images',message:brokenImages+' صورة لم يتم تحميلها'});
  if(brokenLinks)issues.push({kind:'Stylesheets',message:brokenLinks+' ملف تنسيق لم يتم تحميله'});
  const status=issues.length?'تم العثور على '+issues.length+' ملاحظة/خطأ':'لم يتم رصد أخطاء حالية في الصفحة';
- const report=issues.slice(-12).map(x=>'['+x.kind+'] '+x.message+(x.source?' — '+x.source:'')).join('\n');
+ const report=issues.map(x=>'['+x.kind+'] '+x.message+(x.source?' — '+x.source:'')).join('\n');
  const e=bubble(status+(report?'\n'+report:''),'assistant');e.classList.add('qb-diagnostic');
- return {ok:issues.length===0,count:issues.length,issues:issues.slice(-12)};
+ return {ok:issues.length===0,count:issues.length,issues};
 }
 $('.qb-diagnose').onclick=()=>runDiagnostics();
 const norm=s=>String(s||'').toLowerCase().normalize('NFKC').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}\s./_-]/gu,' ').replace(/\s+/g,' ').trim();
