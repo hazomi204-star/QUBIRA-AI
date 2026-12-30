@@ -32,7 +32,7 @@ async function fetchJson(fetchImpl, url) {
 }
 
 export async function ingestGitHubDocs({ registry, fetchImpl = fetch, now = () => new Date().toISOString() }) {
-  const libraries = (registry?.libraries ?? []).filter(item => item.license_verified === true && item.status !== "integrated_and_tested").slice(0, MAX_REPOS);
+  const libraries = (registry?.libraries ?? [])\n    .filter(item => item.license_verified === true && item.status !== "integrated_and_tested")\n    .sort((a, b) => Number(b.category === "dataset_documentation") - Number(a.category === "dataset_documentation"))\n    .slice(0, MAX_REPOS);
   const records = [];
   let totalBytes = 0;
   const errors = [];
