@@ -4,6 +4,28 @@ export function normalizeText(value) {
     .replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
     .replace(/[^\p{L}\p{N}\s./_-]/gu, " ").replace(/\s+/g, " ").trim();
 }
+const QUBERA_SCOPE_MARKERS = [
+  /\\bqubera\\b/i,
+  /\\bqubira(?:-ai)?\\b/i,
+  /qubera\\.us\\.ci/i,
+  /كيوبيرا|كيوبيرا|كيوبرا|كيوبيرا ملف|كيوبيرا فايل/i,
+  /\\bqubera[\\s_-]*file\\b/i,
+  /\\bqubera[\\s_-]*(?:sql|developer|dashboard|account|api|runtime|assistant)\\b/i
+];
+
+/**
+ * Conservative scope gate. It only grants in-scope status when the message
+ * explicitly identifies QUBERA or one of its first-party services.
+ * "ambiguous" is reserved for empty/unclear input; everything else is out.
+ */
+export function classifyQuberaScope(query) {
+  const value = String(query ?? "").trim();
+  if (!value) return "ambiguous";
+  return QUBERA_SCOPE_MARKERS.some((marker) => marker.test(value))
+    ? "in_scope"
+    : "out_of_scope";
+}
+
 export function tokenize(value) {
   return normalizeText(value).split(/[\s./_-]+/).filter((term) => term.length > 1);
 }
