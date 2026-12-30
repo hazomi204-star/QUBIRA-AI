@@ -39,3 +39,7 @@ test("allows account support from the QUBERA homepage",()=>{
  assert.equal(classifyQuberaScope("كيف اسجل الدخول؟","/"),"in_scope");
  assert.equal(classifyQuberaScope("كيف أستعيد حسابي؟","/"),"in_scope");
 });
+
+test("welcomes greetings without treating them as unrelated",()=>{ assert.equal(classifyQuberaScope("مرحبا"),"greeting"); assert.equal(classifyQuberaScope("Hello!"),"greeting"); });
+test("recognizes general QUBERA site questions on the site",()=>{ assert.equal(classifyQuberaScope("ماذا يقدم الموقع؟","/"),"in_scope"); assert.equal(classifyQuberaScope("What does this site offer?","/"),"in_scope"); });
+test("recognizes document-tool requests on QUBERA tool pages",()=>{ assert.equal(classifyQuberaScope("ساعدني على تحويل وورد الى بي دي اف","/tools/"),"in_scope"); });
