@@ -29,6 +29,13 @@ node scripts/validate.mjs
 node --test ENGINE/retrieval.test.mjs
 ```
 
+## QUBIRA NERVE and 100-agent knowledge factory
+
+- `BRAIN/agent-team.json` defines 100 specialist task profiles across 10 knowledge departments, coordinated by one bounded orchestrator.
+- These profiles are not 100 live model instances. Parallel execution requires a deployed runner, queue, provider, budget controls and monitoring.
+- `KNOWLEDGE/identity/qubera-ai.json` defines QUBIRA AI's identity and records Hazem Alomari (حازم العمري) as developer based on the project owner's explicit statement.
+- The NERVE layer activates curated explanations, references and capability cards at request time; it does not train foundation-model weights.
+
 ## Current assistant state
 The first QUBERA widget version was uploaded to Cloudflare Worker `nova` as version 25, but it was **not deployed**. It uses a small, source-grounded knowledge catalog and retrieval only. A generative model is not connected yet.
 
