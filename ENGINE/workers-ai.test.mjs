@@ -33,6 +33,9 @@ test("uses retrieved QUBERA evidence for in-scope requests", async () => {
   assert.match(payload.input.messages[1].content, /افتح QUBERA FILE/);
   assert.equal(payload.input.store, false);
   assert.equal(result.sources[0].url, "https://qubera.us.ci/tools/");
+  assert.equal(result.nerve, "QUBIRA_NERVE");
+  assert.equal(result.knowledge_mode, "runtime_knowledge_activation");
+  assert.equal(result.evidence_state, "matched");
 });
 
 test("attempts generation even when retrieval has no evidence", async () => {
