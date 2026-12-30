@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "index_id": "qubira-ai-knowledge-index",
-  "updated_at": "2026-12-30T14:00:00Z",
+  "updated_at": "2026-12-30T14:30:00Z",
   "records": [
     {
       "record_id": "qubira.platform.infrastructure.snapshot.2026-12-30",
@@ -145,6 +145,15 @@
       "record_id": "qubera.technical.nerve.2026-12-30",
       "path": "KNOWLEDGE/technical/nerve.json",
       "record_type": "technical_explanation",
+      "status": "observed",
+      "source_ids": [
+        "github-qubira-ai-repository"
+      ]
+    },
+    {
+      "record_id": "qubera.ai.identity.creator.2026-12-30",
+      "path": "KNOWLEDGE/identity/qubera-ai.json",
+      "record_type": "assistant_identity_and_provenance",
       "status": "observed",
       "source_ids": [
         "github-qubira-ai-repository"
