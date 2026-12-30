@@ -14,7 +14,7 @@ function inQuberaScope(q){
  const v=String(q||'').trim();if(!v)return 'ambiguous';
  if(brand.test(v))return 'in_scope';
  const path=location.pathname.toLowerCase();
- const knownPage=/^\/(?:tools(?:\/|$)|login\/?$|register\/?$|dashboard(?:\/|$)|profile\/?$|settings\/?$|forgot-password\/?$|reset-password(?:\/|$)|verify(?:\/|$)|sql(?:\/|$)|runtime(?:\/|$)|docs(?:\/|$)|status\/?$|about\/?$|privacy\/?$)/.test(path);
+ const knownPage=/^\/(?:$|tools(?:\/|$)|login\/?$|register\/?$|dashboard(?:\/|$)|profile\/?$|settings\/?$|forgot-password\/?$|reset-password(?:\/|$)|verify(?:\/|$)|sql(?:\/|$)|runtime(?:\/|$)|docs(?:\/|$)|status\/?$|about\/?$|privacy\/?$)/.test(path);
  if(knownPage&&domainTerms.test(v))return 'in_scope';
  return 'out_of_scope';
 }
