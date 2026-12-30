@@ -43,3 +43,24 @@ test("allows account support from the QUBERA homepage",()=>{
 test("welcomes greetings without treating them as unrelated",()=>{ assert.equal(classifyQuberaScope("مرحبا"),"greeting"); assert.equal(classifyQuberaScope("Hello!"),"greeting"); });
 test("recognizes general QUBERA site questions on the site",()=>{ assert.equal(classifyQuberaScope("ماذا يقدم الموقع؟","/"),"in_scope"); assert.equal(classifyQuberaScope("What does this site offer?","/"),"in_scope"); });
 test("recognizes document-tool requests on QUBERA tool pages",()=>{ assert.equal(classifyQuberaScope("ساعدني على تحويل وورد الى بي دي اف","/tools/"),"in_scope"); });
+
+
+test("recognizes greetings with punctuation and short follow-up words",()=>{
+ assert.equal(classifyQuberaScope("مرحبا!"),"greeting");
+ assert.equal(classifyQuberaScope("Good morning"),"greeting");
+});
+test("allows brief social conversation without opening general knowledge scope",()=>{
+ for (const q of ["من أنت؟","من طورك؟","كيف حالك؟","شكراً","Who are you?","Who developed you?","What can you do?"]) {
+   assert.equal(classifyQuberaScope(q),"conversation",q);
+ }
+ assert.equal(classifyQuberaScope("ما عاصمة اليابان؟"),"out_of_scope");
+});
+test("recognizes common Arabic platform overview phrasings",()=>{
+ for (const q of ["ماذا تقدم المنصة؟","ما هي QUBERA؟","عرفني على المنصة","ما خدمات الموقع؟"]) {
+   assert.equal(classifyQuberaScope(q,"/"),"in_scope",q);
+ }
+});
+test("recognizes Word and PDF requests with proper word boundaries",()=>{
+ assert.equal(classifyQuberaScope("ساعدني على تحويل Word إلى PDF","/tools/"),"in_scope");
+ assert.equal(classifyQuberaScope("كيف أحول ملف وورد إلى بي دي اف؟","/"),"in_scope");
+});
