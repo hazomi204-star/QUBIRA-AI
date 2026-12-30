@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "qubira-nerve-capability-libraries",
+  "updated_at": "2026-12-30T13:10:00Z",
+  "policy": {
+    "catalog_only": true,
+    "third_party_code_imported": false,
+    "execution_enabled": false,
+    "require_license_audit": true,
+    "require_dependency_review": true,
+    "require_security_review": true,
+    "require_adapter_and_tests": true
+  },
+  "libraries": [
+    {
+      "id": "langchain-core",
+      "name": "LangChain",
+      "repository": "https://github.com/langchain-ai/langchain",
+      "license": "MIT",
+      "license_verified": true,
+      "category": "agent_orchestration",
+      "use_for": [
+        "tool interface patterns",
+        "agent workflow composition",
+        "provider abstraction"
+      ],
+      "qubira_fit": "Reference patterns only; keep QUBIRA NERVE core independent and avoid adding framework dependency without a measured need.",
+      "status": "catalogued_not_integrated",
+      "evidence": "README describes interoperable components and agent engineering; LICENSE is MIT.",
+      "risks": [
+        "large dependency surface",
+        "model-provider coupling if imported wholesale"
+      ]
+    },
+    {
+      "id": "llama-index",
+      "name": "LlamaIndex",
+      "repository": "https://github.com/run-llama/llama_index",
+      "license": "MIT",
+      "license_verified": true,
+      "category": "document_ingestion_retrieval",
+      "use_for": [
+        "document parsing",
+        "metadata extraction",
+        "indexing and retrieval design"
+      ],
+      "qubira_fit": "Study ingestion and document parsing interfaces; implement a small native adapter for Workers-compatible formats.",
+      "status": "catalogued_not_integrated",
+      "evidence": "README describes document parsing, extraction, indexing and retrieval; LICENSE is MIT.",
+      "risks": [
+        "broad framework and provider integrations may be excessive for a lightweight Worker"
+      ]
+    },
+    {
+      "id": "haystack",
+      "name": "Haystack",
+      "repository": "https://github.com/deepset-ai/haystack",
+      "license": "Apache-2.0",
+      "license_verified": true,
+      "category": "retrieval_pipelines",
+      "use_for": [
+        "modular retrieval pipeline patterns",
+        "component boundaries",
+        "evaluation workflow design"
+      ],
+      "qubira_fit": "Reference pipeline decomposition; do not import Python runtime into the JavaScript Worker.",
+      "status": "catalogued_not_integrated",
+      "evidence": "LICENSE file is Apache License 2.0; README identifies the Haystack framework.",
+      "risks": [
+        "Python runtime not directly deployable to current Worker runtime"
+      ]
+    },
+    {
+      "id": "microsoft-graphrag",
+      "name": "Microsoft GraphRAG",
+      "repository": "https://github.com/microsoft/graphrag",
+      "license": "MIT",
+      "license_verified": true,
+      "category": "knowledge_graph_extraction",
+      "use_for": [
+        "entity and relation extraction concepts",
+        "graph-based retrieval",
+        "community and global context"
+      ],
+      "qubira_fit": "Use concepts and schemas to design QUBIRA explanation graph; avoid copying a heavyweight Python pipeline.",
+      "status": "research_reference",
+      "evidence": "README describes graph-based context formation and unstructured-text transformation; README says project is largely in maintenance mode.",
+      "risks": [
+        "research project in maintenance mode",
+        "LLM-heavy indexing pipeline",
+        "do not imply graph reasoning is already implemented"
+      ]
+    },
+    {
+      "id": "stanford-stanza",
+      "name": "Stanza",
+      "repository": "https://github.com/stanfordnlp/stanza",
+      "license": "Apache-2.0",
+      "license_verified": true,
+      "category": "multilingual_nlp",
+      "use_for": [
+        "tokenization",
+        "lemmatization",
+        "part-of-speech tagging",
+        "dependency parsing",
+        "named entity recognition"
+      ],
+      "qubira_fit": "Reference for multilingual language analysis; Python models are not directly deployable in the Worker and model/data licenses need separate review.",
+      "status": "research_reference",
+      "evidence": "README says NLP support for 60+ languages; LICENSE identifies Apache 2.0.",
+      "risks": [
+        "large language model packages",
+        "per-model data terms may differ from code license"
+      ]
+    },
+    {
+      "id": "reasoning-on-graphs",
+      "name": "Reasoning on Graphs (RoG)",
+      "repository": "https://github.com/RManLuo/reasoning-on-graphs",
+      "license": "MIT",
+      "license_verified": true,
+      "category": "graph_reasoning_research",
+      "use_for": [
+        "planning-retrieval-reasoning pattern",
+        "relation-path grounded explanations",
+        "interpretable reasoning research"
+      ],
+      "qubira_fit": "Research blueprint for explicit evidence paths; not a ready-to-run lightweight NERVE module.",
+      "status": "research_reference",
+      "evidence": "README describes planning, retrieval and reasoning over knowledge graphs; LICENSE is MIT.",
+      "risks": [
+        "research code may require external model and graph dependencies"
+      ]
+    }
+  ]
+}
