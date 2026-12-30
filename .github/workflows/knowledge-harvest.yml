@@ -33,13 +33,13 @@ jobs:
       - name: Crawl bounded public QUBERA pages
         run: node scripts/ingest-site.mjs KNOWLEDGE/site/crawled-pages.json
         env:
-          MAX_PAGES: \${{ inputs.max_pages || '80' }}
+          MAX_PAGES: ${{ inputs.max_pages || '80' }}
       - name: Collect curated public GitHub documentation
         run: node scripts/ingest-github-docs.mjs
       - name: Upload review-only knowledge artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: qubira-knowledge-harvest-\${{ github.run_id }}
+          name: qubira-knowledge-harvest-${{ github.run_id }}
           path: |
             KNOWLEDGE/site/crawled-pages.json
             KNOWLEDGE/external/github-docs.json
