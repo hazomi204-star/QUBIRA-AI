@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "registry_id": "qubira-nerve-capability-libraries",
-  "updated_at": "2026-12-30T15:00:00Z",
+  "updated_at": "2026-12-30T15:30:00Z",
   "policy": {
     "catalog_only": true,
     "third_party_code_imported": false,
@@ -191,6 +191,94 @@
       "risks": [
         "do not add dependency until license and bundle size are checked",
         "not semantic vector search"
+      ]
+    },
+    {
+      "id": "open-assistant-docs",
+      "name": "OpenAssistant dataset documentation",
+      "repository": "https://github.com/LAION-AI/Open-Assistant",
+      "license": "Apache-2.0",
+      "license_verified": true,
+      "license_scope": "repository_code_only",
+      "dataset_terms_status": "review_required_before_sample_ingestion",
+      "category": "dataset_documentation",
+      "use_for": [
+        "dialogue schema documentation",
+        "instruction and multi-turn conversation format",
+        "safety dataset documentation"
+      ],
+      "qubira_fit": "Documentation-only intake; do not ingest conversation payloads until dataset-specific terms and privacy review are complete.",
+      "status": "catalogued_not_integrated",
+      "evidence": "Repository LICENSE file inspected and identified as Apache-2.0; dataset terms remain separately review-required.",
+      "risks": [
+        "dataset license and attribution may differ from repository code license",
+        "personal or sensitive text must be filtered"
+      ]
+    },
+    {
+      "id": "natural-instructions-docs",
+      "name": "Natural Instructions documentation",
+      "repository": "https://github.com/allenai/natural-instructions",
+      "license": "Apache-2.0",
+      "license_verified": true,
+      "license_scope": "repository_code_only",
+      "dataset_terms_status": "review_required_before_sample_ingestion",
+      "category": "dataset_documentation",
+      "use_for": [
+        "task instruction formats",
+        "task decomposition",
+        "instruction generalization"
+      ],
+      "qubira_fit": "Documentation-only intake pending review of source task licenses and dataset terms.",
+      "status": "catalogued_not_integrated",
+      "evidence": "Repository LICENSE file inspected and identified as Apache-2.0; task-level terms remain separately review-required.",
+      "risks": [
+        "underlying task datasets can have separate licenses",
+        "preserve source-level attribution"
+      ]
+    },
+    {
+      "id": "toolbench-docs",
+      "name": "ToolBench documentation",
+      "repository": "https://github.com/OpenBMB/ToolBench",
+      "license": "Apache-2.0",
+      "license_verified": true,
+      "license_scope": "repository_code_only",
+      "dataset_terms_status": "review_required_before_sample_ingestion",
+      "category": "dataset_documentation",
+      "use_for": [
+        "tool-selection instruction formats",
+        "multi-tool trajectories",
+        "API schema documentation"
+      ],
+      "qubira_fit": "Documentation-only intake; no API calls or dataset trajectories are executed.",
+      "status": "catalogued_not_integrated",
+      "evidence": "Repository LICENSE file inspected and identified as Apache-2.0; data and API terms need separate review.",
+      "risks": [
+        "upstream notes research and educational use",
+        "external API terms may restrict redistribution or use"
+      ]
+    },
+    {
+      "id": "dialoglue-docs",
+      "name": "DialoGLUE documentation",
+      "repository": "https://github.com/alexa/dialoglue",
+      "license": "Apache-2.0",
+      "license_verified": true,
+      "license_scope": "repository_code_only",
+      "dataset_terms_status": "review_required_before_sample_ingestion",
+      "category": "dataset_documentation",
+      "use_for": [
+        "intent classification documentation",
+        "slot-filling formats",
+        "task-oriented dialogue evaluation"
+      ],
+      "qubira_fit": "Documentation-only intake; component datasets remain under their own licenses.",
+      "status": "catalogued_not_integrated",
+      "evidence": "Repository LICENSE file inspected and identified as Apache-2.0; component data terms require separate review.",
+      "risks": [
+        "individual datasets have separate licenses",
+        "preserve evaluation split boundaries"
       ]
     }
   ]
