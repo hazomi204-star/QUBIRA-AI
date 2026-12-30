@@ -76,6 +76,16 @@ for (const department of agentTeam.departments ?? []) {
 const agentWorkflow = readJson("BRAIN/agent-workflow.json");
 if (agentWorkflow.agent_count !== 100 || agentWorkflow.agent_team !== "BRAIN/agent-team.json") errors.push("Agent workflow is not connected to the 100-agent team");
 if (!agentWorkflow.steps?.some(step => step.module === "ENGINE/agent-orchestrator.js")) errors.push("Agent workflow does not reference the specialist orchestrator");
+const benchmark = readJson("EVALUATION/qubira-grounded-benchmark.json");
+if (benchmark.cases?.length !== 24) errors.push("Grounded evaluation benchmark must contain exactly 24 cases");
+const benchmarkIds = new Set();
+for (const item of benchmark.cases ?? []) {
+  if (!item.id || benchmarkIds.has(item.id)) errors.push(`Missing or duplicate benchmark case ID: ${item.id}`);
+  benchmarkIds.add(item.id);
+  if (!item.query || !item.expected_record || !item.criterion) errors.push(`Incomplete benchmark case: ${item.id}`);
+  if (!seenRecordIds.has(item.expected_record)) errors.push(`Unknown expected knowledge record in benchmark case: ${item.id}`);
+}
+
 
 const identity = readJson("KNOWLEDGE/identity/qubera-ai.json");
 if (identity.identity?.developer_name_ar !== "حازم العمري") errors.push("QUBIRA AI developer identity is missing or incorrect");
@@ -86,7 +96,7 @@ for (const track of datasetCatalog.dataset_tracks ?? []) {
   if (!track.id || !track.name || !track.source) errors.push(`Incomplete dataset track: ${track.id}`);
   if (track.status === "ingested_and_verified" && !track.ingestion_commit) errors.push(`Verified dataset track missing ingestion_commit: ${track.id}`);
 }
-for (const dir of ["BRAIN","MANIFEST","SOURCES","KNOWLEDGE","LIBRARIES","DATASETS"]) walkJson(dir);
+for (const dir of ["BRAIN","MANIFEST","SOURCES","KNOWLEDGE","LIBRARIES","DATASETS","EVALUATION"]) walkJson(dir);
 if (errors.length) {
   console.error("QUBIRA-AI validation FAILED");
   for (const error of errors) console.error(`- ${error}`);
