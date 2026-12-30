@@ -93,7 +93,8 @@ export async function crawlSiteKnowledge({
 }
 
 async function main() {
-  const result = await crawlSiteKnowledge();
+  const requestedPages = Number(process.env.MAX_PAGES || MAX_PAGES);
+  const result = await crawlSiteKnowledge({ maxPages: Number.isFinite(requestedPages) ? requestedPages : MAX_PAGES });
   const output = resolve(process.argv[2] || "KNOWLEDGE/site/crawled-pages.json");
   await writeFile(output, JSON.stringify(result, null, 2) + "\n", "utf8");
   process.stdout.write("Crawled " + result.page_count + " QUBERA pages into " + output + "\n");
