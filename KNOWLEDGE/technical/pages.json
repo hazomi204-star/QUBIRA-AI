@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "qubera.technical.pages.2026-12-30",
+  "record_type": "technical_explanation",
+  "title": "Cloudflare Pages and static delivery",
+  "status": "observed",
+  "summary": "Pages serves static assets and can connect to Pages Functions or a separate Worker for dynamic APIs. A successful static deployment does not prove that API routes, custom domains, redirects or environment bindings work. Verify the deployed ",
+  "owner_scope": "QUBERA platform support and QUBIRA-AI technical knowledge",
+  "confidence": 0.9,
+  "observed_at": "2026-12-30T14:00:00Z",
+  "source_ids": [
+    "cloudflare-workers-docs"
+  ],
+  "tags": [
+    "qubera",
+    "technical",
+    "playbook",
+    "pages"
+  ],
+  "keywords": [
+    "pages",
+    "cloudflare",
+    "pages",
+    "بيجز",
+    "صفحات",
+    "استضافة",
+    "static",
+    "assets",
+    "html",
+    "css",
+    "javascript",
+    "functions",
+    "نشر",
+    "build",
+    "output",
+    "directory",
+    "domain",
+    "dns",
+    "preview",
+    "production"
+  ],
+  "answer": "Pages serves static assets and can connect to Pages Functions or a separate Worker for dynamic APIs. A successful static deployment does not prove that API routes, custom domains, redirects or environment bindings work. Verify the deployed branch/build, output directory, asset paths, domain DNS and function logs. Keep preview and production environments separate.",
+  "details": {
+    "explanation": "Pages serves static assets and can connect to Pages Functions or a separate Worker for dynamic APIs. A successful static deployment does not prove that API routes, custom domains, redirects or environment bindings work. Verify the deployed branch/build, output directory, asset paths, domain DNS and function logs. Keep preview and production environments separate.",
+    "diagnostic_questions": [
+      "ما المسار أو الخدمة المعنية؟",
+      "هل المشكلة في preview أم production؟",
+      "ما رمز HTTP ورسالة الخطأ بعد إزالة الأسرار؟"
+    ],
+    "safety": "Do not expose credentials or private account data.",
+    "evidence_boundary": "General technical guidance; verify current QUBERA deployment state independently."
+  }
+}
