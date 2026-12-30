@@ -1,5 +1,6 @@
 import { searchKnowledge } from "./retrieval.js";
 import { resolveCapabilityRefs } from "./capability-registry.js";
+import { reasonWithNerve } from "./reasoning-engine.js";
 
 /**
  * QUBIRA Nerve: lightweight knowledge activation, not neural-weight training.
@@ -23,7 +24,7 @@ export function activateNerve(records, query, context = "/", options = {}) {
       capability_resolution: resolveCapabilityRefs(record.library_refs ?? []),
       sources: Array.isArray(record.sources) ? record.sources.slice(0, 5) : []
     }));
-  return {
+  const activation = {
     engine: "QUBIRA_NERVE",
     mode: "runtime_knowledge_activation",
     trained_weights_changed: false,
@@ -32,6 +33,8 @@ export function activateNerve(records, query, context = "/", options = {}) {
     activated,
     evidence_state: activated.length ? "matched" : "no_match"
   };
+  activation.reasoning = reasonWithNerve({ query, activation });
+  return activation;
 }
 
 export function buildNervePromptContext(activation) {
@@ -39,6 +42,7 @@ export function buildNervePromptContext(activation) {
   return JSON.stringify({
     engine: activation.engine,
     evidence_state: activation.evidence_state,
+    reasoning: activation.reasoning ?? null,
     records: activation.activated.map(({ id, title, status, confidence, explanation, answer, library_refs, capability_resolution, sources }) => ({
       id, title, status, confidence, explanation, answer, library_refs, capability_resolution, sources
     }))
