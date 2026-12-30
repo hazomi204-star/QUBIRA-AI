@@ -32,3 +32,8 @@ test("rejects unrelated prompts even on the homepage",()=>{
 test("does not grant scope from a random route",()=>{
  assert.equal(classifyQuberaScope("كيف أرفع ملف؟","/random"),"out_of_scope");
 });
+
+test("allows account support from the QUBERA homepage",()=>{
+ assert.equal(classifyQuberaScope("How do I reset my password?","/"),"in_scope");
+ assert.equal(classifyQuberaScope("كيف أسجل الدخول؟","/"),"in_scope");
+});
