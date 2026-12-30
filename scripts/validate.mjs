@@ -78,6 +78,7 @@ if (agentWorkflow.agent_count !== 100 || agentWorkflow.agent_team !== "BRAIN/age
 if (!agentWorkflow.steps?.some(step => step.module === "ENGINE/agent-orchestrator.js")) errors.push("Agent workflow does not reference the specialist orchestrator");
 if (!agentWorkflow.steps?.some(step => step.runner === "ENGINE/agent-runner.js")) errors.push("Agent workflow does not reference the bounded task runner");
 if (!agentWorkflow.steps?.some(step => step.module === "ENGINE/reasoning-engine.js")) errors.push("Agent workflow does not reference the NERVE reasoning engine");
+if (!agentWorkflow.steps?.some(step => step.module === "ENGINE/associative-memory.js")) errors.push("Agent workflow does not reference associative memory");
 const benchmark = readJson("EVALUATION/qubira-grounded-benchmark.json");
 if (benchmark.cases?.length !== 24) errors.push("Grounded evaluation benchmark must contain exactly 24 cases");
 const benchmarkIds = new Set();
