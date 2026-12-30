@@ -1,4 +1,5 @@
 import { searchKnowledge } from "./retrieval.js";
+import { resolveCapabilityRefs } from "./capability-registry.js";
 
 /**
  * QUBIRA Nerve: lightweight knowledge activation, not neural-weight training.
@@ -19,6 +20,7 @@ export function activateNerve(records, query, context = "/", options = {}) {
       explanation: String(record.explanation ?? record.summary ?? record.answer ?? ""),
       answer: String(record.answer ?? record.summary ?? ""),
       library_refs: Array.isArray(record.library_refs) ? record.library_refs.slice(0, 8) : [],
+      capability_resolution: resolveCapabilityRefs(record.library_refs ?? []),
       sources: Array.isArray(record.sources) ? record.sources.slice(0, 5) : []
     }));
   return {
@@ -37,8 +39,8 @@ export function buildNervePromptContext(activation) {
   return JSON.stringify({
     engine: activation.engine,
     evidence_state: activation.evidence_state,
-    records: activation.activated.map(({ id, title, status, confidence, explanation, answer, library_refs, sources }) => ({
-      id, title, status, confidence, explanation, answer, library_refs, sources
+    records: activation.activated.map(({ id, title, status, confidence, explanation, answer, library_refs, capability_resolution, sources }) => ({
+      id, title, status, confidence, explanation, answer, library_refs, capability_resolution, sources
     }))
   });
 }
