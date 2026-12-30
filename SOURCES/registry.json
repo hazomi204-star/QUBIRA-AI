@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "registry_id": "qubira-ai-source-registry",
-  "updated_at": "2026-12-30T10:50:00Z",
+  "updated_at": "2026-12-30T10:52:00Z",
   "sources": [
     {
       "source_id": "github-qubira-ai-repository",
@@ -255,6 +255,72 @@
       "access_mode": "authorized_read_only",
       "observed_at": "2026-12-30T10:45:00Z",
       "notes": "First-party service status page with live health and latency checks on page load."
+    },
+    {
+      "source_id": "qubera-api-reference",
+      "source_type": "first_party_public_website",
+      "title": "QUBERA API reference",
+      "url": "https://qubera.us.ci/runtime/api",
+      "owner_scope": "QUBERA public website",
+      "trust_level": "high",
+      "access_mode": "authorized_read_only",
+      "observed_at": "2026-12-30T10:52:00Z",
+      "notes": "First-party Arabic API explorer; documents public health/runtime GETs, account, verification, SQL and admin endpoint groups, including authentication requirements."
+    },
+    {
+      "source_id": "qubera-sql-examples",
+      "source_type": "first_party_public_website",
+      "title": "QUBERA SQL examples",
+      "url": "https://qubera.us.ci/sql/examples",
+      "owner_scope": "QUBERA public website",
+      "trust_level": "high",
+      "access_mode": "authorized_read_only",
+      "observed_at": "2026-12-30T10:52:00Z",
+      "notes": "First-party page for ready-to-open educational SQL datasets in the SQL lab."
+    },
+    {
+      "source_id": "qubera-verify-docs",
+      "source_type": "first_party_public_website",
+      "title": "QUBERA verification developer documentation",
+      "url": "https://qubera.us.ci/verify/docs",
+      "owner_scope": "QUBERA public website",
+      "trust_level": "high",
+      "access_mode": "authorized_read_only",
+      "observed_at": "2026-12-30T10:52:00Z",
+      "notes": "First-party documentation for proof-of-work widget integration, server-side siteverify, one-time tokens and email verification code controls."
+    },
+    {
+      "source_id": "qubera-verify-demo",
+      "source_type": "first_party_public_website",
+      "title": "QUBERA verification live demo",
+      "url": "https://qubera.us.ci/verify/demo",
+      "owner_scope": "QUBERA public website",
+      "trust_level": "high",
+      "access_mode": "authorized_read_only",
+      "observed_at": "2026-12-30T10:52:00Z",
+      "notes": "First-party demo page; actual widget operation requires a site key from a signed-in account."
+    },
+    {
+      "source_id": "qubera-privacy-page-live",
+      "source_type": "first_party_public_website",
+      "title": "QUBERA privacy policy",
+      "url": "https://qubera.us.ci/privacy",
+      "owner_scope": "QUBERA public website",
+      "trust_level": "high",
+      "access_mode": "authorized_read_only",
+      "observed_at": "2026-12-30T10:52:00Z",
+      "notes": "First-party published privacy policy; its claims are reported as policy statements, not independent technical verification."
+    },
+    {
+      "source_id": "qubera-licenses-page",
+      "source_type": "first_party_public_website",
+      "title": "QUBERA licenses and attribution",
+      "url": "https://qubera.us.ci/licenses",
+      "owner_scope": "QUBERA public website",
+      "trust_level": "high",
+      "access_mode": "authorized_read_only",
+      "observed_at": "2026-12-30T10:52:00Z",
+      "notes": "First-party open-source attribution page listing upstream projects and their licenses."
     }
   ]
 }
