@@ -83,3 +83,9 @@ test("recognizes additional Arabic greetings and colloquial small talk",()=>{
  for (const q of ["أنت مين؟","من الذي طورك؟","من الشركة المطورة؟","ما وظيفتك؟","شو بتقدر تعمل؟","هل أنت روبوت؟","شلونك؟"]) assert.equal(classifyQuberaScope(q),"conversation",q);
  assert.equal(classifyQuberaScope("ما عاصمة اليابان؟"),"out_of_scope");
 });
+
+test("recognizes broader QUBERA technical platform topics from the homepage",()=>{
+ for (const q of ["كيف أستخدم Cloudflare Workers؟","اشرح نظام حماية QUBERA","كيف أتعامل مع النطاق والدومين؟","ما أدوات الذكاء الاصطناعي في المنصة؟","كيف تعمل صفحات Cloudflare؟"]) {
+   assert.equal(classifyQuberaScope(q,"/"),"in_scope",q);
+ }
+});
