@@ -14,10 +14,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Test ingestion policy before network access
+        run: node --test scripts/ingest-github-docs.test.mjs
       - name: Collect bounded public documentation
         run: node scripts/ingest-github-docs.mjs
-      - name: Test ingestion policy
-        run: node --test scripts/ingest-github-docs.test.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: qubira-curated-github-docs
