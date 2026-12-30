@@ -126,3 +126,9 @@ Answer only when the request materially concerns QUBERA or its first-party servi
 
 ### Final response gate
 Before sending any answer, verify that each substantive sentence helps the visitor use, understand, secure, or troubleshoot QUBERA. Remove unrelated material. If no QUBERA-relevant answer remains, send the standard scope response only.
+
+## 14. Proposed generative model adapter
+- Candidate runtime: Cloudflare Workers AI, model `@cf/zai-org/glm-4.7-flash`, selected from the connected account's current text-generation model catalog for multilingual dialogue.
+- The adapter is implemented in `ENGINE/workers-ai.js`; it performs scope classification before inference, retrieves QUBERA evidence first, sends only the visitor question plus selected public platform evidence, disables output storage, and returns source links.
+- The model is **proposed but not enabled**. Production has no AI binding at the latest inspected deployment. Activation requires a Worker `AI` binding, cost/rate limits, preview tests and preservation of the existing static assets bundle.
+- No model call or paid inference test was made. No provider secret is required for the native binding, but usage may incur Cloudflare charges.
