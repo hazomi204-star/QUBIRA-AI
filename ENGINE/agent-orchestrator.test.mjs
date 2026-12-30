@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { buildAgentWorkPlan } from "./agent-orchestrator.js";
+const departments=["identity","site-map","docs","workers","pages","dns","storage","database","security","ai"].map(id=>({id}));
+const roles=["fact_checker","collector","reader","explainer","api_mapper","normalizer","version_tracker","test_designer","librarian","gap_analyst"];
+const agents=departments.flatMap(d=>roles.map(role=>({id:d.id+"-"+role,department:d.id,role,tasks:["Review "+d.id]})));
+const team={coordinator:{id:"chief-knowledge-orchestrator",max_parallel_tasks:8},departments,agents};
+test("routes Arabic and English technical queries",()=>{const p=buildAgentWorkPlan(team,"اشرح إعدادات Cloudflare Workers والأمان");assert.ok(p.tasks.some(t=>t.department==="workers"));assert.ok(p.tasks.some(t=>t.department==="security"));});
+test("bounds the task plan to eight",()=>{const p=buildAgentWorkPlan(team,"Cloudflare workers pages DNS database storage security AI");assert.equal(p.selected_task_count,8);assert.equal(p.concurrency_limit,8);});
+test("routes identity questions",()=>{const p=buildAgentWorkPlan(team,"من طوّرك ومن أنت؟");assert.ok(p.tasks.some(t=>t.department==="identity"));});
+test("keeps tasks planned and reviewed",()=>{const p=buildAgentWorkPlan(team,"unknown unrelated");assert.ok(p.selected_task_count>0);assert.ok(p.tasks.every(t=>t.requires_review&&t.execution_state==="planned_not_dispatched"));});
