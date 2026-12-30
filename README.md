@@ -49,3 +49,8 @@ node --test ENGINE/retrieval.test.mjs
 The first QUBERA widget version was uploaded to Cloudflare Worker `nova` as version 25, but it was **not deployed**. It uses a small, source-grounded knowledge catalog and retrieval only. A generative model is not connected yet.
 
 Large knowledge corpora should use object storage and retrieval indexing. Do not add synthetic or duplicated data to reach a target file size.
+
+
+### NERVE reasoning and model selection
+
+The NERVE runtime now combines direct retrieval, bounded one-hop associative activation, evidence-ranked decision support, and an approval-gated action plan. `ENGINE/model-router.js` defaults to `@cf/zai-org/glm-4.7-flash`; a stronger catalogued model can be selected only through an explicit `QUBIRA_AI_MODEL` configuration. No paid model is silently selected. The model receives a compact decision plan and is instructed not to expose hidden reasoning or perform external mutations.
