@@ -25,8 +25,12 @@
         "maximum_8_tasks_per_dispatch",
         "all_external_content_untrusted",
         "require_evidence_and_license_review",
-        "no_live_agent_claim_without_runner_execution_receipt"
-      ]
+        "no_live_agent_claim_without_runner_execution_receipt",
+        "runner_invokes_only_injected_trusted_handlers",
+        "results_without_https_source_and_timestamp_remain_untrusted",
+        "completed_tasks_require_independent_review_before_indexing"
+      ],
+      "runner": "ENGINE/agent-runner.js"
     },
     {
       "id": "context",
@@ -149,7 +153,9 @@
     "generative_provider_configured": false,
     "model_weights_modified": false,
     "agent_blueprint_count": 100,
-    "live_agent_processes": 0
+    "live_agent_processes": 0,
+    "agent_runner_library": "implemented_but_requires_injected_handlers",
+    "updated_at": "2026-12-30T15:15:00Z"
   },
   "scope_policy": {
     "scope": "Prioritize QUBERA, but do not require an exact keyword match. Answer indirect or weakly related questions when a meaningful connection to QUBERA tools, platform concepts, workflows, or user goals can be explained. If no meaningful connection exists, briefly redirect while remaining helpful.",
