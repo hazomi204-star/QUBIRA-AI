@@ -29,3 +29,13 @@
 3. Run smoke tests for the home page, /tools pages, widget routes and existing account/API routes.
 4. Deploy only after preview checks and explicit approval.
 5. Replace the embedded starter catalog with a repeatable build that syncs versioned repository knowledge into R2 or another approved store.
+
+## QUBERA-only identity and scope policy (review-branch update)
+- The assistant's product identity is QUBERA's in-site guide; this is a service role, not a claim of consciousness or emotion.
+- The system policy now requires a scope check before retrieval or generation.
+- Clearly unrelated questions must receive a short refusal in the visitor's language, with the default Arabic wording defined in `BRAIN/assistant-system.md`.
+- Mixed requests may receive only the QUBERA-related portion; ambiguous relevance should trigger one clarification.
+- A conservative scope helper and focused tests have been added to `ENGINE/retrieval.js` and `ENGINE/retrieval.test.mjs`.
+- Local smoke check passed 6 scope examples. GitHub Actions for the latest head commit has not yet returned a run.
+- **Not yet integrated into the staged Worker version 25 widget.** The helper currently exists in the review branch only; the public widget remains retrieval-only and version 25 remains undeployed.
+- Next: wire the scope gate into the actual widget request handler before knowledge retrieval, add end-to-end tests for mixed/ambiguous/prompt-injection inputs, then stage a new Worker version for isolated testing.
