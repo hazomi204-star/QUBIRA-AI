@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "index_id": "qubira-ai-knowledge-index",
-  "updated_at": "2026-12-30T10:55:00Z",
+  "updated_at": "2026-12-30T12:05:00Z",
   "records": [
     {
       "record_id": "qubira.platform.infrastructure.snapshot.2026-12-30",
@@ -51,6 +51,21 @@
         "cloudflare-vectorize-docs",
         "cloudflare-d1-docs",
         "cloudflare-workers-docs"
+      ]
+    },
+    {
+      "record_id": "qubera.ai.assistant.behavior.2026-12-30",
+      "path": "KNOWLEDGE/site/assistant-behavior.json",
+      "record_type": "assistant_scope_and_answer_policy",
+      "status": "observed",
+      "source_ids": [
+        "qubera-live-site",
+        "qubera-tools-page",
+        "qubera-sql-page",
+        "qubera-verify-docs",
+        "qubera-api-reference",
+        "qubera-privacy-page-live",
+        "qubera-licenses-page"
       ]
     }
   ]
