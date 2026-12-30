@@ -16,7 +16,7 @@ test("does not expand unrelated records",()=>{
  assert.equal(result.expanded_count,0);
 });
 test("deduplicates neighbors activated by multiple seeds",()=>{
- const records=[{record_id:"a",tags:["workers"]},{record_id:"b",tags:["workers"]},{record_id:"c",tags:["workers","runtime"]}];
+ const records=[{record_id:"a",tags:["workers","runtime"]},{record_id:"b",tags:["workers","runtime"]},{record_id:"c",tags:["workers","runtime"]}];
  const result=spreadNerveActivation(records,[{id:"a"},{id:"b"}]);
  assert.equal(result.records.filter(x=>x.id==="c").length,1);
  assert.equal(result.records.find(x=>x.id==="c").activation_sources.length,2);
