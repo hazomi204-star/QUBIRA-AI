@@ -20,6 +20,8 @@ jobs:
         run: node scripts/validate.mjs
       - name: Check widget JavaScript syntax
         run: node --check WIDGET/assistant.js
+      - name: Check NERVE capability registry syntax
+        run: node --check ENGINE/capability-registry.js
       - name: Check assistant engine JavaScript syntax
         run: |
           node --check ENGINE/retrieval.js
