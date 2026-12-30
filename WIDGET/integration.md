@@ -39,3 +39,11 @@
 - Local smoke check passed 6 scope examples. GitHub Actions for the latest head commit has not yet returned a run.
 - **Not yet integrated into the staged Worker version 25 widget.** The helper currently exists in the review branch only; the public widget remains retrieval-only and version 25 remains undeployed.
 - Next: wire the scope gate into the actual widget request handler before knowledge retrieval, add end-to-end tests for mixed/ambiguous/prompt-injection inputs, then stage a new Worker version for isolated testing.
+
+## Latest implementation status
+- A complete standalone widget implementation has been added at `WIDGET/assistant.js` on this review branch.
+- It applies a scope gate before knowledge retrieval, uses page-aware intent only on known QUBERA routes, refuses unrelated requests, handles knowledge endpoint failures safely, ranks matching records and renders source links.
+- The repository CI workflow now checks widget syntax and runs the retrieval/scope test suite.
+- A Cloudflare Worker version upload was attempted but rejected by Cloudflare because the preserved static-assets binding requires its assets upload manifest/JWT. No Worker version was created by that attempt and no production deployment was changed.
+- The staged version 25 remains unchanged; the production deployment is still on Worker version 23.
+- The widget implementation is not yet live. Preserve the existing static asset bundle before attempting the next Worker version upload.
