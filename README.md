@@ -40,6 +40,7 @@ node --test ENGINE/retrieval.test.mjs
 
 - `.github/workflows/knowledge-harvest.yml` schedules a bounded daily refresh of public QUBERA pages and curated, license-reviewed GitHub documentation. Results are uploaded as review-only artifacts; they are not silently promoted into trusted knowledge.
 - `ENGINE/agent-orchestrator.js` creates bounded specialist task plans (up to eight tasks per request) for the 100-agent registry. It does not claim to execute agents without a deployed queue runner.
+- `ENGINE/agent-runner.js` executes task handlers supplied by a trusted host with bounded concurrency, isolates handler failures, and keeps results untrusted until evidence and independent review are complete. It does not create model instances or fetch sources by itself.
 - `EVALUATION/qubira-grounded-benchmark.json` contains 24 authored Arabic evaluation prompts covering identity, technical questions, weak relevance, privacy and capability honesty.
 
 ## Current assistant state
