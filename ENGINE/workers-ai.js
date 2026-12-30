@@ -47,7 +47,7 @@ export async function answerQuberaWithAI({
 
   const scope = classifyQuberaScope(boundedQuestion, pathname);
   if (scope !== "in_scope") {
-    return { status: scope, answer: buildOutOfScopeGuidance({ language: /[\\u0600-\\u06FF]/.test(boundedQuestion) ? "ar" : "en" }).answer, sources: [] };
+    return { status: scope, answer: buildOutOfScopeGuidance({ language: /[\\u0600-\\u06FF]/.test(boundedQuestion) ? "ar" : "en" }), sources: [] };
   }
 
   const matches = searchKnowledge(records, boundedQuestion, pathname, 5);
