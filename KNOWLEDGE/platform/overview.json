@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "qubira.platform.infrastructure.snapshot.2026-12-30",
+  "record_type": "platform_infrastructure_snapshot",
+  "title": "QUBIRA platform infrastructure — initial verified snapshot",
+  "status": "observed",
+  "summary": "Read-only inspection confirmed the public QUBIRA-AI repository is newly initialized and the connected Cloudflare account exposes a Worker named nova associated with qubera.us.ci. This is a bounded snapshot, not a complete platform audit.",
+  "owner_scope": "QUBIRA platform; GitHub owner hazomi204-star; connected Cloudflare account",
+  "confidence": 0.98,
+  "observed_at": "2026-12-30T09:31:11Z",
+  "source_ids": [
+    "github-qubira-ai-repository",
+    "github-qubira-ai-readme",
+    "cloudflare-nova-worker-observation-2026-12-30"
+  ],
+  "tags": [
+    "qubira",
+    "github",
+    "cloudflare",
+    "worker",
+    "initial-audit"
+  ],
+  "details": {
+    "github": {
+      "repository": "hazomi204-star/QUBIRA-AI",
+      "visibility": "public",
+      "default_branch": "main",
+      "initial_commit_present": true,
+      "inspected_default_branch_files": [
+        "README.md"
+      ],
+      "initial_readme_content": "# QUBIRA-AI",
+      "conclusion": "No pre-existing knowledge base, schema, tests, or agent implementation was found in the repository at inspection time."
+    },
+    "cloudflare": {
+      "worker_name": "nova",
+      "custom_domain": "qubera.us.ci",
+      "workers_dev_hostname": "nova.qubera.workers.dev",
+      "observed_resource_bindings": [
+        {
+          "binding": "ASSETS",
+          "resource_type": "assets"
+        },
+        {
+          "binding": "DB",
+          "resource_type": "D1",
+          "resource_name": "nova-db"
+        },
+        {
+          "binding": "KV",
+          "resource_type": "KV",
+          "resource_name": "nova-kv"
+        }
+      ],
+      "logs_enabled": true,
+      "traces_enabled": false,
+      "deployment_observed_at": "2026-12-29T14:16:16Z",
+      "note": "Cloudflare architecture discovery was complete for inspected categories except email-trigger discovery, which the inspection tool does not support. No secrets or account IDs are stored here."
+    },
+    "scope_gaps": [
+      "The complete QUBIRA website and its subdomains were not audited.",
+      "All GitHub repositories and their source trees were not yet reviewed file-by-file.",
+      "Cloudflare Pages projects, DNS records, D1 table contents, KV values, and secret values were not inspected.",
+      "The live website response and end-user behavior were not independently tested."
+    ]
+  }
+}
