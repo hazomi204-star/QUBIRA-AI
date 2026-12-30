@@ -18,5 +18,5 @@ test("returns a helpful English fallback when the provider is unavailable", () =
 
 test("redirects unrelated requests without a dead-end refusal", () => {
   assert.match(buildOutOfScopeGuidance({ language: "ar" }), /أستطيع مساعدتك/);
-  assert.match(buildOutOfScopeGuidance({ language: "en" }), /help you find/);
+  assert.match(buildOutOfScopeGuidance({ language: "en" }), /general questions/);
 });
