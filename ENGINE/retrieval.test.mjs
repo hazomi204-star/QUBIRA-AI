@@ -77,3 +77,9 @@ test("recognizes QUBERA privacy, licensing and API documentation questions",()=>
  assert.equal(classifyQuberaScope("ما التراخيص؟","/licenses"),"in_scope");
  assert.equal(classifyQuberaScope("كيف أستخدم مستكشف API؟","/runtime/api"),"in_scope");
 });
+
+test("recognizes additional Arabic greetings and colloquial small talk",()=>{
+ for (const q of ["أهلاً وسهلاً","يا هلا","هلا","صباح النور","مساء النور"]) assert.equal(classifyQuberaScope(q),"greeting",q);
+ for (const q of ["أنت مين؟","من الذي طورك؟","من الشركة المطورة؟","ما وظيفتك؟","شو بتقدر تعمل؟","هل أنت روبوت؟","شلونك؟"]) assert.equal(classifyQuberaScope(q),"conversation",q);
+ assert.equal(classifyQuberaScope("ما عاصمة اليابان؟"),"out_of_scope");
+});
