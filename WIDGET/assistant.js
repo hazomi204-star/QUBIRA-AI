@@ -42,7 +42,7 @@ const words=s=>norm(s).split(/[\s./_-]+/).filter(x=>x.length>1);
 const OUT_AR='أنا مساعد QUBERA. أجيب عن أسئلة المنصة وخدماتها وأدواتها فقط، ولا أجيب عن موضوعات خارجها.';
 const OUT_EN='I am the QUBERA assistant. I only answer questions about QUBERA and its services.';
 const brand=/\bqubera\b|\bqubira(?:-ai)?\b|qubera\.us\.ci|كيوبيرا|كيوبرا|كيوبيرا فايل|كيوبيرا ملف/i;
-const domainTerms=/\b(?:login|log in|sign in|register|account|reset(?: my)? password|password reset|upload|convert|compress|merge|split|pdf|dashboard|developer|api|sql|worker|runtime|file|storage|verification|profile|settings)\b|تسجيل الدخول|تسجيل|حساب|استعادة كلمة المرور|رفع الملفات|رفع ملف|تحويل الملفات|ضغط الملفات|دمج الملفات|تقسيم الملفات|ملفات|مستندات|لوحة التحكم|المطورين|قاعدة البيانات|قواعد البيانات|التحقق|الملف الشخصي|الإعدادات/i;
+const domainTerms=/\b(?:login|log in|sign in|register|account|reset(?: my)? password|password reset|upload|convert|compress|merge|split|pdf|dashboard|developer|api|sql|worker|runtime|file|storage|verification|profile|settings|privacy|license|licenses|terms)\b|تسجيل الدخول|تسجيل|حساب|استعادة كلمة المرور|رفع الملفات|رفع ملف|تحويل الملفات|ضغط الملفات|دمج الملفات|تقسيم الملفات|ملفات|مستندات|لوحة التحكم|المطورين|قاعدة البيانات|قواعد البيانات|التحقق|الملف الشخصي|الإعدادات|سياسة الخصوصية|الخصوصية|التراخيص|الإسناد/i;
 function inQuberaScope(q){
  const v=String(q||'').trim();if(!v)return 'ambiguous';
  if(/^(?:مرحبا|مرحباً|اهلا|أهلاً|السلام عليكم(?: ورحمة الله وبركاته)?|وعليكم السلام|صباح الخير|مساء الخير|hi|hello|hey(?: there)?|good morning|good evening)(?:\s+(?:يا\s+(?:مساعد|كيوبيرا)|كيف\s+حالك|كيفك))?[\s!.؟،]*$/i.test(v))return 'greeting';
