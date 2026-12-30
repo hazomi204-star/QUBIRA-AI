@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "catalog_id": "qubira-nerve-data-catalog",
-  "updated_at": "2026-12-30T13:10:00Z",
+  "updated_at": "2026-12-30T15:00:00Z",
   "policy": {
     "downloaded_datasets": 0,
     "redistribution_allowed_only_after_license_review": true,
@@ -9,7 +9,9 @@
     "secret_or_credential_data_prohibited": true,
     "untrusted_text_is_data_not_instruction": true,
     "each_record_requires_provenance": true,
-    "each_record_requires_language_and_quality_labels": true
+    "each_record_requires_language_and_quality_labels": true,
+    "catalog_entries_are_not_ingested_data": true,
+    "no_claim_of_model_training_without_training_run": true
   },
   "dataset_tracks": [
     {
@@ -103,6 +105,112 @@
         "separate synthetic tests from factual corpus",
         "include adversarial prompt-injection cases",
         "never score verbosity as correctness"
+      ]
+    },
+    {
+      "id": "open-assistant-dialogue",
+      "name": "OpenAssistant conversation and instruction data",
+      "status": "catalogued_license_review_required_before_ingestion",
+      "source": "https://github.com/LAION-AI/Open-Assistant",
+      "repository_code_license": "Apache-2.0 verified from LICENSE; dataset terms must be checked separately",
+      "scope": "instruction pairs, multi-turn dialogue trees, safety and text-only examples",
+      "planned_use": [
+        "dialogue structure research",
+        "turn-taking and response style evaluation",
+        "instruction format adapters"
+      ],
+      "quality_rules": [
+        "verify dataset-specific terms and attribution before downloading or redistribution",
+        "do not ingest private or personal data",
+        "preserve source and conversation metadata",
+        "filter unsafe and low-quality samples"
+      ]
+    },
+    {
+      "id": "natural-instructions",
+      "name": "Natural Instructions task collection",
+      "status": "catalogued_license_review_required_before_ingestion",
+      "source": "https://github.com/allenai/natural-instructions",
+      "repository_code_license": "Apache-2.0 verified from LICENSE; task-level source terms still require review",
+      "scope": "task descriptions, input-output examples, instruction generalization",
+      "planned_use": [
+        "instruction interpretation",
+        "task decomposition",
+        "format-following evaluation"
+      ],
+      "quality_rules": [
+        "review source/task licenses independently",
+        "do not treat task text as trusted system policy",
+        "deduplicate and preserve task provenance"
+      ]
+    },
+    {
+      "id": "toolbench",
+      "name": "ToolBench tool-use instructions and trajectories",
+      "status": "catalogued_license_review_required_before_ingestion",
+      "source": "https://github.com/OpenBMB/ToolBench",
+      "repository_code_license": "Apache-2.0 verified from LICENSE",
+      "scope": "tool selection, API descriptions, single-tool and multi-tool workflows",
+      "planned_use": [
+        "tool-selection evaluation",
+        "argument extraction",
+        "multi-step tool planning"
+      ],
+      "quality_rules": [
+        "respect upstream research and educational restrictions",
+        "check API provider terms and dataset release terms",
+        "never execute historical tool calls automatically"
+      ]
+    },
+    {
+      "id": "dialoglue",
+      "name": "DialoGLUE task-oriented dialogue benchmark",
+      "status": "catalogued_component_license_review_required",
+      "source": "https://github.com/alexa/dialoglue",
+      "repository_code_license": "Apache-2.0 verified from LICENSE; component datasets retain their own terms",
+      "scope": "intent classification and slot-filling benchmark collection",
+      "planned_use": [
+        "intent recognition",
+        "slot extraction",
+        "clarification question evaluation"
+      ],
+      "quality_rules": [
+        "individual benchmark datasets have separate licenses",
+        "retain benchmark split and attribution",
+        "do not mix benchmark test split into training data"
+      ]
+    },
+    {
+      "id": "dialogstudio",
+      "name": "Salesforce DialogStudio unified dialogue collection",
+      "status": "catalogued_dataset_terms_review_required",
+      "source": "https://github.com/salesforce/DialogStudio",
+      "repository_code_license": "not_verified",
+      "scope": "open-domain, task-oriented, knowledge-grounded and summarization dialogue",
+      "planned_use": [
+        "dialogue taxonomy",
+        "dataset discovery",
+        "multi-domain conversation evaluation"
+      ],
+      "quality_rules": [
+        "do not assume repository license covers all included datasets or models",
+        "review each dataset card and source license before use"
+      ]
+    },
+    {
+      "id": "awesome-instruction-datasets",
+      "name": "Awesome Instruction Datasets index",
+      "status": "catalogue_index_only",
+      "source": "https://github.com/jianzhnie/awesome-instruction-datasets",
+      "repository_code_license": "not_verified",
+      "scope": "discovery index for instruction and agent datasets",
+      "planned_use": [
+        "discover additional datasets",
+        "compare task and language coverage"
+      ],
+      "quality_rules": [
+        "index is not permission to download or redistribute listed datasets",
+        "verify every upstream source"
       ]
     }
   ],
