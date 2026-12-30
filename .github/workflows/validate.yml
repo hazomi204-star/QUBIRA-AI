@@ -27,5 +27,6 @@ jobs:
           node --check ENGINE/session-token.js
           node --check ENGINE/web-search.js
           node --check ENGINE/assistant-tools.js
+          node --check ENGINE/review-gate.js
       - name: Run all engine tests
         run: node --test ENGINE/*.test.mjs scripts/*.test.mjs
