@@ -36,4 +36,6 @@ test("does not grant scope from a random route",()=>{
 test("allows account support from the QUBERA homepage",()=>{
  assert.equal(classifyQuberaScope("How do I reset my password?","/"),"in_scope");
  assert.equal(classifyQuberaScope("كيف أسجل الدخول؟","/"),"in_scope");
+ assert.equal(classifyQuberaScope("كيف اسجل الدخول؟","/"),"in_scope");
+ assert.equal(classifyQuberaScope("كيف أستعيد حسابي؟","/"),"in_scope");
 });
