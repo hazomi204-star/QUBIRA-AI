@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "registry_id": "qubira-nerve-capability-libraries",
-  "updated_at": "2026-12-30T13:10:00Z",
+  "updated_at": "2026-12-30T15:00:00Z",
   "policy": {
     "catalog_only": true,
     "third_party_code_imported": false,
@@ -130,6 +130,67 @@
       "evidence": "README describes planning, retrieval and reasoning over knowledge graphs; LICENSE is MIT.",
       "risks": [
         "research code may require external model and graph dependencies"
+      ]
+    },
+    {
+      "id": "transformers-js",
+      "name": "Transformers.js",
+      "repository": "https://github.com/huggingface/transformers.js",
+      "license": "Apache-2.0",
+      "license_verified": true,
+      "category": "local_model_inference",
+      "use_for": [
+        "browser and Node.js model inference",
+        "embedding and reranking experiments",
+        "portable tokenizer and model adapters"
+      ],
+      "qubira_fit": "Research optional small-model and embedding inference outside the current Cloudflare Worker. Model files have separate licenses and runtime requirements.",
+      "status": "catalogued_not_integrated",
+      "evidence": "Upstream LICENSE file verified as Apache-2.0.",
+      "risks": [
+        "model weights are separately licensed",
+        "browser bundle and memory size",
+        "not a substitute for configured Workers AI provider"
+      ]
+    },
+    {
+      "id": "onnxruntime-web",
+      "name": "ONNX Runtime Web",
+      "repository": "https://github.com/microsoft/onnxruntime",
+      "license": "MIT",
+      "license_verified": true,
+      "category": "model_runtime",
+      "use_for": [
+        "WebAssembly and WebGPU model execution",
+        "portable inference runtime research"
+      ],
+      "qubira_fit": "Potential browser-side inference for small models; not currently part of the server-side NERVE path.",
+      "status": "catalogued_not_integrated",
+      "evidence": "Upstream LICENSE file verified as MIT.",
+      "risks": [
+        "ONNX model license and provenance must be checked separately",
+        "WebGPU/browser support varies",
+        "large models exceed practical browser resources"
+      ]
+    },
+    {
+      "id": "minisearch",
+      "name": "MiniSearch",
+      "repository": "https://github.com/lucaong/minisearch",
+      "license": "REVIEW_REQUIRED",
+      "license_verified": false,
+      "category": "javascript_full_text_search",
+      "use_for": [
+        "small in-memory full-text index",
+        "prefix and fuzzy matching research",
+        "browser-side search"
+      ],
+      "qubira_fit": "Evaluate as a lightweight retrieval adapter only after verifying current repository license and Worker compatibility.",
+      "status": "catalogued_license_pending",
+      "evidence": "Repository identified; license file not verified in this intake.",
+      "risks": [
+        "do not add dependency until license and bundle size are checked",
+        "not semantic vector search"
       ]
     }
   ]
