@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "provider": "Cloudflare Workers AI",
+  "status": "proposed_not_enabled",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "task": "Arabic-first in-site QUBERA support and source-grounded answer generation",
+  "model_selection_reason": "The connected Cloudflare account's Workers AI catalog lists this model as a non-experimental text-generation option and describes multilingual dialogue and instruction following.",
+  "activation_requirements": [
+    "Preserve the existing ASSETS static bundle when creating the next Worker version.",
+    "Add a Worker AI binding named AI; no provider API key should be exposed to the browser.",
+    "Run preview tests for Arabic, English, prompt injection, scope refusal, source grounding and provider failures.",
+    "Apply rate limits, per-request token caps, abuse controls and a clear cost budget before public activation."
+  ],
+  "privacy": {
+    "send_only_user_question_and_retrieved_public_qubera_evidence": true,
+    "store_model_output": false,
+    "store_chat_history": false,
+    "never_send_credentials_or_private_account_data": true,
+    "no_external_web_search": true
+  },
+  "limits": {
+    "max_question_characters": 1200,
+    "max_completion_tokens": 700,
+    "temperature": 0.2,
+    "top_k": 5
+  },
+  "note": "This is a proposed adapter configuration. The production Worker currently has no AI binding; this file does not enable inference or incur model charges."
+}
