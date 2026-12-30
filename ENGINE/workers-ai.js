@@ -1,4 +1,5 @@
 import { classifyQuberaScope, searchKnowledge } from "./retrieval.js";
+import { reviewQuberaDraft } from "./review-gate.js";
 
 export const QUBERA_AI_MODEL = "@cf/zai-org/glm-4.7-flash";
 export const QUBERA_OUT_OF_SCOPE_AR = "أنا مساعد QUBERA، ومهمتي محصورة في منصة QUBERA وخدماتها. أستطيع مساعدتك في استخدام الموقع وأدواته وحسابك وميزاته وحل المشكلات المتعلقة به، لكنني لا أجيب عن موضوعات خارج نطاق المنصة.";
@@ -98,7 +99,16 @@ export async function answerQuberaWithAI({
     if (!answer) {
       return { status: "empty_model_response", answer: "لم أتمكن من توليد إجابة موثوقة الآن. حاول مجدداً بعد قليل.", sources: sourceList(evidence) };
     }
-    return { status: "answered", answer: answer.slice(0, 7000), sources: sourceList(evidence), model };
+    const sources = sourceList(evidence);
+    const review = reviewQuberaDraft({ answer, sources });
+    if (!review.approved) {
+      return {
+        status: "review_rejected",
+        answer: "أوقف مدقق الجودة هذه الإجابة لأنها لم تجتز فحوص السلامة والمصادر. أعد صياغة السؤال أو حاول لاحقاً.",
+        sources
+      };
+    }
+    return { status: "answered", answer: answer.slice(0, 7000), sources, model, review: review.reason };
   } catch {
     return { status: "model_error", answer: "تعذر تشغيل مساعد QUBERA الذكي مؤقتاً. لم يتم تغيير أي بيانات؛ حاول مرة أخرى لاحقاً.", sources: sourceList(evidence) };
   }
