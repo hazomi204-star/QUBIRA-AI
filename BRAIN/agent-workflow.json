@@ -138,6 +138,13 @@
       "runner": "ENGINE/associative-memory.js",
       "purpose": "spread activation through related curated knowledge metadata",
       "requires_review": true
+    },
+    {
+      "id": "model_router",
+      "module": "ENGINE/model-router.js",
+      "runner": "ENGINE/model-router.js",
+      "purpose": "select a cost-aware, explicitly configured reasoning model",
+      "requires_review": true
     }
   ],
   "actions_not_allowed": [
@@ -171,7 +178,9 @@
     "agent_runner_library": "implemented_but_requires_injected_handlers",
     "updated_at": "2026-12-30T15:15:00Z",
     "reasoning_engine": "deterministic_evidence_ranked_decision_support",
-    "autonomous_external_actions": false
+    "autonomous_external_actions": false,
+    "default_model": "@cf/zai-org/glm-4.7-flash",
+    "advanced_model_selection": "explicit_environment_configuration_only"
   },
   "scope_policy": {
     "scope": "Prioritize QUBERA, but do not require an exact keyword match. Answer indirect or weakly related questions when a meaningful connection to QUBERA tools, platform concepts, workflows, or user goals can be explained. If no meaningful connection exists, briefly redirect while remaining helpful.",
