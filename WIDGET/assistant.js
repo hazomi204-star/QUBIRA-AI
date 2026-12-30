@@ -39,8 +39,8 @@ function runDiagnostics(){
 $('.qb-diagnose').onclick=()=>runDiagnostics();
 const norm=s=>String(s||'').toLowerCase().normalize('NFKC').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}\s./_-]/gu,' ').replace(/\s+/g,' ').trim();
 const words=s=>norm(s).split(/[\s./_-]+/).filter(x=>x.length>1);
-const OUT_AR='أنا مساعد QUBERA، ومهمتي محصورة في منصة QUBERA وخدماتها. أستطيع مساعدتك في استخدام الموقع وأدواته وحسابك وميزاته وحل المشكلات المتعلقة به، لكنني لا أجيب عن موضوعات خارج نطاق المنصة.';
-const OUT_EN='I am the QUBERA assistant. I only help with the QUBERA platform and its services, including site features, tools, accounts, and platform troubleshooting. I do not answer questions outside QUBERA.';
+const OUT_AR='أنا مساعد QUBERA. أجيب عن أسئلة المنصة وخدماتها وأدواتها فقط، ولا أجيب عن موضوعات خارجها.';
+const OUT_EN='I am the QUBERA assistant. I only answer questions about QUBERA and its services.';
 const brand=/\bqubera\b|\bqubira(?:-ai)?\b|qubera\.us\.ci|كيوبيرا|كيوبرا|كيوبيرا فايل|كيوبيرا ملف/i;
 const domainTerms=/\b(?:login|log in|sign in|register|account|reset(?: my)? password|password reset|upload|convert|compress|merge|split|pdf|dashboard|developer|api|sql|worker|runtime|file|storage|verification|profile|settings)\b|تسجيل الدخول|تسجيل|حساب|استعادة كلمة المرور|رفع الملفات|رفع ملف|تحويل الملفات|ضغط الملفات|دمج الملفات|تقسيم الملفات|ملفات|مستندات|لوحة التحكم|المطورين|قاعدة البيانات|قواعد البيانات|التحقق|الملف الشخصي|الإعدادات/i;
 function inQuberaScope(q){
@@ -97,7 +97,7 @@ async function ask(q){
  let payload;try{payload=await load()}catch(e){wait.remove();bubble('تعذر الوصول إلى قاعدة معرفة QUBERA الآن. حاول مجدداً بعد قليل؛ لن أخمّن إجابة غير موثقة.','assistant');return}
  wait.remove();const ranked=rank(payload.records,q);
  if(!ranked.length||ranked[0].score<3){const e=bubble('هذا السؤال يخص QUBERA، لكنني لم أجد له حالياً معلومات موثقة كافية. حدّد اسم الصفحة أو الخدمة داخل المنصة لأساعدك بدقة.','assistant');links(e,[['موقع QUBERA','https://qubera.us.ci/']]);return}
- const best=ranked.slice(0,3).filter(x=>x.score>=Math.max(3,ranked[0].score*.58));
+ const best=ranked.slice(0,2).filter(x=>x.score>=Math.max(3,ranked[0].score*.58));
  const answers=best.map(x=>String(x.r.answer||x.r.summary||'').trim()).filter(Boolean);
  if(!answers.length){bubble('وجدت سجلات ذات صلة، لكن لا تحتوي على إجابة مكتملة. لا أريد اختراع معلومات غير موثقة.','assistant');return}
  const e=bubble(answers.join('\n\n'),'assistant'),src=[];
