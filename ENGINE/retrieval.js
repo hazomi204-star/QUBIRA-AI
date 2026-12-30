@@ -78,7 +78,7 @@ export function classifyQuberaScope(query, pathname = "/") {
   if (QUBERA_SMALLTALK.test(value)) return "conversation";
   if (QUBERA_SCOPE_MARKERS.some(marker => marker.test(value))) return "in_scope";
   const knownRoute = /^\/(?:$|(?:tools|dashboard|reset-password|verify|sql|runtime|docs|licenses)(?:\/.*)?|login\/?$|register\/?$|profile\/?$|settings\/?$|forgot-password\/?$|status\/?$|about\/?$|privacy\/?)$/i.test(String(pathname));
-  return knownRoute && (QUBERA_ROUTE_INTENTS.test(value) || QUBERA_OVERVIEW.test(value) || QUBERA_FILE_TASK.test(value)) ? "in_scope" : "out_of_scope";
+  return knownRoute && (QUBERA_ROUTE_INTENTS.test(value) || QUBERA_OVERVIEW.test(value) || QUBERA_FILE_TASK.test(value)) ? "in_scope" : "general";
 }
 
 export function tokenize(value) {
