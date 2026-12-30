@@ -36,6 +36,8 @@ test("uses retrieved QUBERA evidence for in-scope requests", async () => {
   assert.equal(result.nerve, "QUBIRA_NERVE");
   assert.equal(result.knowledge_mode, "runtime_knowledge_activation");
   assert.equal(result.evidence_state, "matched");
+  assert.equal(result.reasoning.engine, "QUBIRA_NERVE_REASONER");
+  assert.equal(payload.input.messages[1].content.includes("decision_plan"), true);
 });
 
 test("attempts generation even when retrieval has no evidence", async () => {
