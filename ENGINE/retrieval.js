@@ -11,6 +11,8 @@ const QUBERA_SCOPE_MARKERS = [
   /كيوبيرا|كيوبرا|كيوبيرا ملف|كيوبيرا فايل/i,
   /\bqubera[\s_-]*file\b/i,
   /\bqubera[\s_-]*(?:sql|developer|dashboard|account|api|runtime|assistant)\b/i
+  /\b(?:cloudflare|workers?|pages|dns|zero trust|ai|artificial intelligence)\b/i,
+  /كلاودفلير|كلاود\s*فلير|ووركرز|وركرز|صفحات\s+كلاودفلير|النطاق|الدومين|الحماية|الذكاء\s+الاصطناعي|المساعد/i
 ];
 const QUBERA_ROUTE_INTENTS = /\b(?:login|sign in|register|account|reset(?: my)? password|password reset|upload|convert|compress|merge|split|pdf|dashboard|developer|api|sql|worker|runtime|file|storage|verification|profile|settings|privacy|license|licenses|terms)\b|تسجيل الدخول|تسجيل|(?:كيف\s+)?(?:أسجل|اسجل|سجل|أدخل|ادخل)\s+الدخول|حساب|استعادة كلمة المرور|رفع الملفات|رفع ملف|تحويل الملفات|ضغط الملفات|دمج الملفات|تقسيم الملفات|ملفات|مستندات|لوحة التحكم|المطورين|قاعدة البيانات|قواعد البيانات|التحقق|الملف الشخصي|الإعدادات|سياسة الخصوصية|الخصوصية|التراخيص|الإسناد|كلاودفلير|كلاود فلير|ووركرز|صفحات كلاودفلير|النطاق|الدومين|الحماية|السحابة|الذكاء الاصطناعي|المساعد|الموقع|المنصة/i;
 
