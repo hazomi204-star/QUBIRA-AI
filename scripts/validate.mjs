@@ -46,6 +46,9 @@ function walkJson(dir) {
     }
   }
 }
+const workerConfig = readFileSync("wrangler.toml", "utf8");
+for (const required of ['main = "WORKER/index.js"','[ai]','binding = "AI"','name = "RATE_LIMITER"','limit = 20','period = 60']) if (!workerConfig.includes(required)) errors.push(`Worker config missing required setting: ${required}`);
+if (!/namespace_id = "\\d+"/.test(workerConfig)) errors.push("Worker rate limiter namespace_id must be numeric");
 const libraryRegistry = readJson("LIBRARIES/registry.json");
 if (libraryRegistry.schema_version !== "1.0.0") errors.push("Unsupported library registry schema_version");
 const libraryIds = new Set();
