@@ -1,6 +1,6 @@
 const SECRET_PATTERNS = [
-  /\\bBearer\\s+[A-Za-z0-9._~-]{16,}/i,
-  /\\b(?:api[_-]?key|client[_-]?secret|access[_-]?token)\\s*[:=]\\s*["']?[A-Za-z0-9._~-]{12,}/i,
+  /\bBearer\s+[A-Za-z0-9._~-]{16,}/i,
+  /\b(?:api[_-]?key|client[_-]?secret|access[_-]?token)\s*[:=]\s*["']?[A-Za-z0-9._~-]{12,}/i,
   /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/
 ];
 
@@ -16,7 +16,7 @@ export function reviewQuberaDraft({ answer, sources = [], maxCharacters = 7000 }
       .map((source) => String(source?.url ?? "").trim())
       .filter(Boolean)
   );
-  const urls = text.match(/https?:\\/\\/[^\\s<>()\\]"']+/gi) ?? [];
+  const urls = text.match(/https?:\/\/[^\s<>()\]"']+/gi) ?? [];
   const unsupportedUrls = urls
     .map((url) => url.replace(/[.,;!?]+$/, ""))
     .filter((url) => !allowedUrls.has(url));
