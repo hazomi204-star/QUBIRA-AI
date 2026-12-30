@@ -18,6 +18,7 @@ test("activates grounded explanation and library records without changing weight
   assert.equal(result.engine, "QUBIRA_NERVE");
   assert.equal(result.trained_weights_changed, false);
   assert.equal(result.activated_count, 1);
+  assert.equal(result.associative_memory.mode, "one_hop_metadata_association");
   assert.equal(result.reasoning.engine, "QUBIRA_NERVE_REASONER");
   assert.equal(result.reasoning.safety.external_actions_executed, false);
   assert.equal(result.activated[0].library_refs[0], "workers-deploy");
