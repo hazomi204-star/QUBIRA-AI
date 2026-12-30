@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "registry_id": "qubira-ai-source-registry",
-  "updated_at": "2026-12-30T09:39:05.984Z",
+  "updated_at": "2026-12-30T10:50:00Z",
   "sources": [
     {
       "source_id": "github-qubira-ai-repository",
@@ -178,6 +178,83 @@
       "access_mode": "public",
       "observed_at": "2026-12-30T09:39:05.984Z",
       "notes": "Official email sending documentation."
+    },
+    {
+      "source_id": "qubera-about-page",
+      "source_type": "first_party_public_website",
+      "title": "QUBERA about page",
+      "url": "https://qubera.us.ci/about",
+      "owner_scope": "QUBERA public website",
+      "trust_level": "high",
+      "access_mode": "authorized_read_only",
+      "observed_at": "2026-12-30T10:45:00Z",
+      "notes": "Arabic first-party description of the platform's origins, principles and core project areas."
+    },
+    {
+      "source_id": "qubera-tools-page",
+      "source_type": "first_party_public_website",
+      "title": "QUBERA FILE tools page",
+      "url": "https://qubera.us.ci/tools/",
+      "owner_scope": "QUBERA public website",
+      "trust_level": "high",
+      "access_mode": "authorized_read_only",
+      "observed_at": "2026-12-30T10:45:00Z",
+      "notes": "The page advertises 590 tools; the live fetch on 2026-12-30 showed an application startup failure, so individual tool availability remains unverified."
+    },
+    {
+      "source_id": "qubera-sql-page",
+      "source_type": "first_party_public_website",
+      "title": "QUBERA SQL lab",
+      "url": "https://qubera.us.ci/sql",
+      "owner_scope": "QUBERA public website",
+      "trust_level": "high",
+      "access_mode": "authorized_read_only",
+      "observed_at": "2026-12-30T10:45:00Z",
+      "notes": "First-party page describing SQLite in-browser, local processing, opening .db/.sql files, examples and saved projects."
+    },
+    {
+      "source_id": "qubera-verify-page",
+      "source_type": "first_party_public_website",
+      "title": "QUBERA verification and protection",
+      "url": "https://qubera.us.ci/verify",
+      "owner_scope": "QUBERA public website",
+      "trust_level": "high",
+      "access_mode": "authorized_read_only",
+      "observed_at": "2026-12-30T10:45:00Z",
+      "notes": "First-party description of proof-of-work CAPTCHA, site keys, widget and server-side verification endpoint."
+    },
+    {
+      "source_id": "qubera-runtime-page",
+      "source_type": "first_party_public_website",
+      "title": "QUBERA runtime page",
+      "url": "https://qubera.us.ci/runtime",
+      "owner_scope": "QUBERA public website",
+      "trust_level": "high",
+      "access_mode": "authorized_read_only",
+      "observed_at": "2026-12-30T10:45:00Z",
+      "notes": "First-party description of workerd, isolates and bindings."
+    },
+    {
+      "source_id": "qubera-docs-page",
+      "source_type": "first_party_public_website",
+      "title": "QUBERA documentation",
+      "url": "https://qubera.us.ci/docs",
+      "owner_scope": "QUBERA public website",
+      "trust_level": "high",
+      "access_mode": "authorized_read_only",
+      "observed_at": "2026-12-30T10:45:00Z",
+      "notes": "First-party documentation index describing tools, SQL lab, verification, runtime, API reference and status."
+    },
+    {
+      "source_id": "qubera-status-page",
+      "source_type": "first_party_public_website",
+      "title": "QUBERA service status page",
+      "url": "https://qubera.us.ci/status",
+      "owner_scope": "QUBERA public website",
+      "trust_level": "high",
+      "access_mode": "authorized_read_only",
+      "observed_at": "2026-12-30T10:45:00Z",
+      "notes": "First-party service status page with live health and latency checks on page load."
     }
   ]
 }
