@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "index_id": "qubira-ai-knowledge-index",
-  "updated_at": "2026-12-30T12:30:00Z",
+  "updated_at": "2026-12-30T14:00:00Z",
   "records": [
     {
       "record_id": "qubira.platform.infrastructure.snapshot.2026-12-30",
@@ -76,6 +76,78 @@
       "source_ids": [
         "cloudflare-workers-secrets-docs",
         "cloudflare-workers-docs"
+      ]
+    },
+    {
+      "record_id": "qubera.technical.workers.2026-12-30",
+      "path": "KNOWLEDGE/technical/workers.json",
+      "record_type": "technical_explanation",
+      "status": "observed",
+      "source_ids": [
+        "cloudflare-workers-docs"
+      ]
+    },
+    {
+      "record_id": "qubera.technical.pages.2026-12-30",
+      "path": "KNOWLEDGE/technical/pages.json",
+      "record_type": "technical_explanation",
+      "status": "observed",
+      "source_ids": [
+        "cloudflare-workers-docs"
+      ]
+    },
+    {
+      "record_id": "qubera.technical.d1.2026-12-30",
+      "path": "KNOWLEDGE/technical/d1.json",
+      "record_type": "technical_explanation",
+      "status": "observed",
+      "source_ids": [
+        "cloudflare-d1-docs"
+      ]
+    },
+    {
+      "record_id": "qubera.technical.kv-r2.2026-12-30",
+      "path": "KNOWLEDGE/technical/kv-r2.json",
+      "record_type": "technical_explanation",
+      "status": "observed",
+      "source_ids": [
+        "cloudflare-kv-docs"
+      ]
+    },
+    {
+      "record_id": "qubera.technical.security.2026-12-30",
+      "path": "KNOWLEDGE/technical/security.json",
+      "record_type": "technical_explanation",
+      "status": "observed",
+      "source_ids": [
+        "cloudflare-workers-secrets-docs"
+      ]
+    },
+    {
+      "record_id": "qubera.technical.deploy.2026-12-30",
+      "path": "KNOWLEDGE/technical/deploy.json",
+      "record_type": "technical_explanation",
+      "status": "observed",
+      "source_ids": [
+        "cloudflare-workers-docs"
+      ]
+    },
+    {
+      "record_id": "qubera.technical.ai.2026-12-30",
+      "path": "KNOWLEDGE/technical/ai.json",
+      "record_type": "technical_explanation",
+      "status": "observed",
+      "source_ids": [
+        "cloudflare-ai-search-docs"
+      ]
+    },
+    {
+      "record_id": "qubera.technical.nerve.2026-12-30",
+      "path": "KNOWLEDGE/technical/nerve.json",
+      "record_type": "technical_explanation",
+      "status": "observed",
+      "source_ids": [
+        "github-qubira-ai-repository"
       ]
     }
   ]
