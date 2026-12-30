@@ -9,7 +9,7 @@ const words=s=>norm(s).split(/[\s./_-]+/).filter(x=>x.length>1);
 const OUT_AR='أنا مساعد QUBERA، ومهمتي محصورة في منصة QUBERA وخدماتها. أستطيع مساعدتك في استخدام الموقع وأدواته وحسابك وميزاته وحل المشكلات المتعلقة به، لكنني لا أجيب عن موضوعات خارج نطاق المنصة.';
 const OUT_EN='I am the QUBERA assistant. I only help with the QUBERA platform and its services, including site features, tools, accounts, and platform troubleshooting. I do not answer questions outside QUBERA.';
 const brand=/\bqubera\b|\bqubira(?:-ai)?\b|qubera\.us\.ci|كيوبيرا|كيوبرا|كيوبيرا فايل|كيوبيرا ملف/i;
-const domainTerms=/\b(?:login|log in|sign in|register|account|password reset|upload|convert|compress|merge|split|pdf|dashboard|developer|api|sql|worker|runtime|file|storage|verification|profile|settings)\b|تسجيل الدخول|تسجيل|حساب|استعادة كلمة المرور|رفع الملفات|رفع ملف|تحويل الملفات|ضغط الملفات|دمج الملفات|تقسيم الملفات|ملفات|مستندات|لوحة التحكم|المطورين|قاعدة البيانات|قواعد البيانات|التحقق|الملف الشخصي|الإعدادات/i;
+const domainTerms=/\b(?:login|log in|sign in|register|account|reset(?: my)? password|password reset|upload|convert|compress|merge|split|pdf|dashboard|developer|api|sql|worker|runtime|file|storage|verification|profile|settings)\b|تسجيل الدخول|تسجيل|حساب|استعادة كلمة المرور|رفع الملفات|رفع ملف|تحويل الملفات|ضغط الملفات|دمج الملفات|تقسيم الملفات|ملفات|مستندات|لوحة التحكم|المطورين|قاعدة البيانات|قواعد البيانات|التحقق|الملف الشخصي|الإعدادات/i;
 function inQuberaScope(q){
  const v=String(q||'').trim();if(!v)return 'ambiguous';
  if(brand.test(v))return 'in_scope';
