@@ -10,7 +10,7 @@ const records = [{
   sources: [["QUBERA FILE", "https://qubera.us.ci/tools/"]]
 }];
 
-test("redirects unrelated requests helpfully without pretending to answer them", async () => {
+test("answers general questions instead of enforcing a QUBERA-only gate", async () => {
   let called = false;
   const result = await answerQuberaWithAI({
     AI: { run: async () => { called = true; return { response: "wrong" }; } },
@@ -64,4 +64,28 @@ test("handles model errors with a useful fallback and no provider details", asyn
   assert.equal(result.status, "model_error");
   assert.doesNotMatch(result.answer, /private provider details/);
   assert.match(result.answer, /لم أتمكن|تعذر|خطأ/);
+});
+
+test("answers greetings from the authored local pattern dataset without a model call", async () => {
+  let called = false;
+  const result = await answerQuberaWithAI({
+    AI: { run: async () => { called = true; return { response: "unexpected" }; } },
+    query: "هلا", records
+  });
+  assert.equal(result.status, "answered");
+  assert.equal(result.intent, "greeting");
+  assert.match(result.answer, /أهلاً/);
+  assert.equal(called, false);
+});
+
+test("does not inject QUBERA records into unrelated general questions", async () => {
+  let payload;
+  const result = await answerQuberaWithAI({
+    AI: { run: async (model,input) => { payload=input; return { response: "العاصمة هي طوكيو." }; } },
+    query: "ما عاصمة اليابان؟", records
+  });
+  assert.equal(result.status, "answered");
+  assert.match(payload.messages[0].content, /الإجابة عن الأسئلة العامة/);
+  assert.match(payload.messages[1].content, /general_no_platform_retrieval/);
+  assert.doesNotMatch(payload.messages[1].content, /أدوات الملفات داخل الموقع/);
 });
