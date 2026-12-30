@@ -4,10 +4,10 @@
   "record_type": "site_knowledge_catalog",
   "title": "QUBERA public site and services knowledge catalog",
   "status": "observed",
-  "summary": "A starter set of source-grounded QUBERA website facts and support answers. It is not a complete service inventory and does not claim a generative model is connected.",
+  "summary": "A source-grounded starter catalog of 30 QUBERA website and service topics. It is not a complete service inventory and does not claim a generative model is connected.",
   "owner_scope": "QUBERA public website; Cloudflare Worker nova; QUBIRA-AI knowledge project",
   "confidence": 0.94,
-  "observed_at": "2026-12-30T09:39:27.738Z",
+  "observed_at": "2026-12-30T09:41:41.121Z",
   "source_ids": [
     "qubera-live-site",
     "cloudflare-nova-worker-runtime",
@@ -297,6 +297,252 @@
         "source_ids": [
           "github-qubira-ai-repository",
           "github-nova-repository"
+        ]
+      },
+      {
+        "id": "qubira.sql-lab",
+        "title": "SQL data lab",
+        "status": "observed",
+        "confidence": 0.98,
+        "keywords": [
+          "sql",
+          "database lab",
+          "مختبر البيانات",
+          "قواعد البيانات"
+        ],
+        "answer": "The site navigation exposes a SQL lab at /sql, examples at /sql/examples, and saved workspaces for signed-in users. The Worker source lists workspace save, fork and public read-only share API routes. Actual query execution and persistence should be smoke-tested before being described as fully operational.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.verify",
+        "title": "Website verification and protection",
+        "status": "observed",
+        "confidence": 0.98,
+        "keywords": [
+          "verify",
+          "verification",
+          "حماية",
+          "التحقق",
+          "captcha",
+          "challenge"
+        ],
+        "answer": "The site exposes a verification and protection section at /verify, with demo and documentation pages. The Worker source includes challenge, redeem and server-to-server siteverify API routes. Do not claim protection strength or production readiness without security testing.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.developer-center",
+        "title": "Developer center and API documentation",
+        "status": "observed",
+        "confidence": 0.98,
+        "keywords": [
+          "developer",
+          "api",
+          "مطورين",
+          "واجهات برمجة التطبيقات",
+          "docs"
+        ],
+        "answer": "The site navigation includes a developer center at /runtime, API documentation at /runtime/api, and general documentation at /docs. API token creation and revocation are represented in the Worker source and require an authenticated session.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.service-status",
+        "title": "Service status page",
+        "status": "observed",
+        "confidence": 0.98,
+        "keywords": [
+          "status",
+          "service status",
+          "حالة الخدمات",
+          "uptime"
+        ],
+        "answer": "A public service status page is linked at /status. Its existence in the navigation does not by itself prove that every service has live monitoring or an uptime SLA.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.about-page",
+        "title": "About QUBERA page",
+        "status": "observed",
+        "confidence": 0.99,
+        "keywords": [
+          "about",
+          "عن كيوبيرا",
+          "عن المنصة"
+        ],
+        "answer": "The site navigation includes an About page at /about.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.privacy-page",
+        "title": "Privacy page",
+        "status": "observed",
+        "confidence": 0.99,
+        "keywords": [
+          "privacy",
+          "سياسة الخصوصية",
+          "بيانات"
+        ],
+        "answer": "The site navigation includes a privacy page at /privacy. Visitors should consult the current published policy for legal details; this knowledge record is not a substitute for that policy.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.licenses",
+        "title": "Licenses and third-party notices",
+        "status": "observed",
+        "confidence": 0.99,
+        "keywords": [
+          "licenses",
+          "license",
+          "التراخيص",
+          "open source"
+        ],
+        "answer": "The site navigation includes a licenses page at /licenses. Third-party component licensing should be reviewed against the current shipped dependency and asset inventory.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.user-dashboard",
+        "title": "User dashboard and profile",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "dashboard",
+          "profile",
+          "settings",
+          "لوحة العمل",
+          "الملف الشخصي",
+          "الإعدادات"
+        ],
+        "answer": "Signed-in navigation includes /dashboard, /profile and /settings. These are account areas; the public assistant should link to them but must not retrieve or display private user data.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.account-security",
+        "title": "Account security controls",
+        "status": "observed",
+        "confidence": 0.98,
+        "keywords": [
+          "sessions",
+          "password change",
+          "step up",
+          "أمان الحساب",
+          "الجلسات"
+        ],
+        "answer": "The Worker source includes routes for changing the account password, listing and revoking sessions, and requesting or confirming additional step-up verification. These actions must remain behind the site's session and authorization checks.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.email-verification",
+        "title": "Email verification and password recovery",
+        "status": "observed",
+        "confidence": 0.96,
+        "keywords": [
+          "email verification",
+          "password reset",
+          "تأكيد البريد",
+          "استعادة كلمة المرور"
+        ],
+        "answer": "The Worker source includes endpoints for requesting and confirming email verification and password-reset codes. This confirms code paths exist, not that outbound email delivery is currently working.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime",
+          "cloudflare-email-service-docs"
+        ]
+      },
+      {
+        "id": "qubira.api-tokens",
+        "title": "Personal API tokens",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "api token",
+          "api key",
+          "رموز api",
+          "مفاتيح api"
+        ],
+        "answer": "The account API includes listing, creating and revoking personal API tokens. The source indicates newly created token secrets are shown once. Visitors should never paste tokens into the public assistant.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.admin-boundary",
+        "title": "Administrator-only controls",
+        "status": "observed",
+        "confidence": 0.99,
+        "keywords": [
+          "admin",
+          "administrator",
+          "إدارة",
+          "مشرف",
+          "users",
+          "audit"
+        ],
+        "answer": "The Worker source lists administrator routes for platform statistics, user management, audit records and the outbound email log. These are privileged endpoints and must never be surfaced as public assistant actions.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.sql-sharing",
+        "title": "Sharing SQL workspaces",
+        "status": "observed",
+        "confidence": 0.96,
+        "keywords": [
+          "share sql",
+          "sql share",
+          "مشاركة مشروع",
+          "رابط مشاركة"
+        ],
+        "answer": "The Worker source lists a public read-only endpoint for shared SQL projects. Do not infer that every project is public; sharing must be explicitly enabled by its owner.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.health-endpoint",
+        "title": "Platform health endpoint",
+        "status": "observed",
+        "confidence": 0.98,
+        "keywords": [
+          "health",
+          "health check",
+          "فحص الصحة",
+          "api health"
+        ],
+        "answer": "The Worker source includes a GET /api/health route. A route definition is not a live health result; use a fresh health check to report current availability.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.runtime-status",
+        "title": "Runtime status endpoint",
+        "status": "observed",
+        "confidence": 0.98,
+        "keywords": [
+          "runtime status",
+          "حالة بيئة التشغيل",
+          "runtime"
+        ],
+        "answer": "The Worker source includes a GET /api/runtime/status route and a /runtime developer page. Its current response should be checked before reporting runtime status or database connectivity.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
         ]
       }
     ]
