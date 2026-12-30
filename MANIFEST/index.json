@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "index_id": "qubira-ai-knowledge-index",
-  "updated_at": "2026-12-30T09:41:59.664Z",
+  "updated_at": "2026-12-30T10:55:00Z",
   "records": [
     {
       "record_id": "qubira.platform.infrastructure.snapshot.2026-12-30",
@@ -31,7 +31,13 @@
         "cloudflare-vectorize-docs",
         "cloudflare-workers-secrets-docs",
         "cloudflare-email-service-docs",
-        "github-qubira-ai-repository"
+        "github-qubira-ai-repository",
+        "qubera-api-reference",
+        "qubera-sql-examples",
+        "qubera-verify-docs",
+        "qubera-verify-demo",
+        "qubera-privacy-page-live",
+        "qubera-licenses-page"
       ]
     },
     {
