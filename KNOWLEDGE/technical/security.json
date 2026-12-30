@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "qubera.technical.security.2026-12-30",
+  "record_type": "technical_explanation",
+  "title": "Worker application security checklist",
+  "status": "observed",
+  "summary": "Validate and bound request bodies; enforce authentication and authorization on the server; keep credentials in secrets; use prepared SQL; apply per-user and per-IP rate limits; set CORS narrowly; avoid leaking stack traces; redact tokens an",
+  "owner_scope": "QUBERA platform support and QUBIRA-AI technical knowledge",
+  "confidence": 0.9,
+  "observed_at": "2026-12-30T14:00:00Z",
+  "source_ids": [
+    "cloudflare-workers-secrets-docs",
+    "cloudflare-workers-docs"
+  ],
+  "tags": [
+    "qubera",
+    "technical",
+    "playbook",
+    "security"
+  ],
+  "keywords": [
+    "security",
+    "protection",
+    "حماية",
+    "امان",
+    "authentication",
+    "authorization",
+    "cors",
+    "csrf",
+    "xss",
+    "injection",
+    "rate",
+    "limit",
+    "rate",
+    "limiting",
+    "secrets",
+    "token",
+    "captcha",
+    "proof",
+    "of",
+    "work",
+    "webhook"
+  ],
+  "answer": "Validate and bound request bodies; enforce authentication and authorization on the server; keep credentials in secrets; use prepared SQL; apply per-user and per-IP rate limits; set CORS narrowly; avoid leaking stack traces; redact tokens and personal data from logs; verify webhook signatures; and test abuse cases. A CAPTCHA or proof-of-work widget is only one layer and does not replace authorization or rate limiting.",
+  "details": {
+    "explanation": "Validate and bound request bodies; enforce authentication and authorization on the server; keep credentials in secrets; use prepared SQL; apply per-user and per-IP rate limits; set CORS narrowly; avoid leaking stack traces; redact tokens and personal data from logs; verify webhook signatures; and test abuse cases. A CAPTCHA or proof-of-work widget is only one layer and does not replace authorization or rate limiting.",
+    "diagnostic_questions": [
+      "ما المسار أو الخدمة المعنية؟",
+      "هل المشكلة في preview أم production؟",
+      "ما رمز HTTP ورسالة الخطأ بعد إزالة الأسرار؟"
+    ],
+    "safety": "Do not expose credentials or private account data.",
+    "evidence_boundary": "General technical guidance; verify current QUBERA deployment state independently."
+  }
+}
