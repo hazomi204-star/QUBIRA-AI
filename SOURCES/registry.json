@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "registry_id": "qubira-ai-source-registry",
-  "updated_at": "2026-12-30T09:35:00Z",
+  "updated_at": "2026-12-30T09:39:05.984Z",
   "sources": [
     {
       "source_id": "github-qubira-ai-repository",
@@ -57,6 +57,127 @@
       "access_mode": "public",
       "observed_at": "2026-12-30T09:32:00Z",
       "notes": "Official guidance for versioning database schema changes."
+    },
+    {
+      "source_id": "qubera-live-site",
+      "source_type": "first_party_public_website",
+      "title": "QUBERA public website",
+      "url": "https://qubera.us.ci/",
+      "owner_scope": "QUBERA public website",
+      "trust_level": "high",
+      "access_mode": "authorized_read_only",
+      "observed_at": "2026-12-30T09:39:05.984Z",
+      "notes": "Public homepage identity was inspected in the deployed Worker source."
+    },
+    {
+      "source_id": "cloudflare-nova-worker-runtime",
+      "source_type": "authorized_cloudflare_api_observation",
+      "title": "Worker nova source and settings inspection",
+      "url": "https://dash.cloudflare.com/",
+      "owner_scope": "Cloudflare Worker nova; custom domain qubera.us.ci",
+      "trust_level": "high",
+      "access_mode": "authorized_read_only",
+      "observed_at": "2026-12-30T09:39:05.984Z",
+      "notes": "Read-only inspection of Worker source, bindings and version settings; no secrets or database/KV values were accessed."
+    },
+    {
+      "source_id": "github-nova-repository",
+      "source_type": "first_party_repository",
+      "title": "NOVA GitHub repository",
+      "url": "https://github.com/hazomi204-star/NOVA",
+      "owner_scope": "hazomi204-star/NOVA",
+      "trust_level": "high",
+      "access_mode": "authorized_read_only",
+      "observed_at": "2026-12-30T09:39:05.984Z",
+      "notes": "Separate user-owned NOVA repository; not treated as the canonical QUBIRA-AI knowledge repository."
+    },
+    {
+      "source_id": "cloudflare-workers-docs",
+      "source_type": "official_vendor_documentation",
+      "title": "Cloudflare Workers and versions documentation",
+      "url": "https://developers.cloudflare.com/workers/versions-and-deployments/",
+      "owner_scope": "Cloudflare Workers documentation",
+      "trust_level": "high",
+      "access_mode": "public",
+      "observed_at": "2026-12-30T09:39:05.984Z",
+      "notes": "Official Worker versions and deployment guidance."
+    },
+    {
+      "source_id": "cloudflare-d1-docs",
+      "source_type": "official_vendor_documentation",
+      "title": "Cloudflare D1 documentation",
+      "url": "https://developers.cloudflare.com/d1/",
+      "owner_scope": "Cloudflare D1 documentation",
+      "trust_level": "high",
+      "access_mode": "public",
+      "observed_at": "2026-12-30T09:39:05.984Z",
+      "notes": "Official D1 database documentation."
+    },
+    {
+      "source_id": "cloudflare-kv-docs",
+      "source_type": "official_vendor_documentation",
+      "title": "Cloudflare Workers KV documentation",
+      "url": "https://developers.cloudflare.com/kv/",
+      "owner_scope": "Cloudflare KV documentation",
+      "trust_level": "high",
+      "access_mode": "public",
+      "observed_at": "2026-12-30T09:39:05.984Z",
+      "notes": "Official KV storage documentation."
+    },
+    {
+      "source_id": "cloudflare-r2-docs",
+      "source_type": "official_vendor_documentation",
+      "title": "Cloudflare R2 documentation",
+      "url": "https://developers.cloudflare.com/r2/",
+      "owner_scope": "Cloudflare R2 documentation",
+      "trust_level": "high",
+      "access_mode": "public",
+      "observed_at": "2026-12-30T09:39:05.984Z",
+      "notes": "Official object storage documentation."
+    },
+    {
+      "source_id": "cloudflare-ai-search-docs",
+      "source_type": "official_vendor_documentation",
+      "title": "Cloudflare AI Search documentation",
+      "url": "https://developers.cloudflare.com/ai-search/",
+      "owner_scope": "Cloudflare AI Search documentation",
+      "trust_level": "high",
+      "access_mode": "public",
+      "observed_at": "2026-12-30T09:39:05.984Z",
+      "notes": "Official managed retrieval documentation."
+    },
+    {
+      "source_id": "cloudflare-vectorize-docs",
+      "source_type": "official_vendor_documentation",
+      "title": "Cloudflare Vectorize documentation",
+      "url": "https://developers.cloudflare.com/vectorize/",
+      "owner_scope": "Cloudflare Vectorize documentation",
+      "trust_level": "high",
+      "access_mode": "public",
+      "observed_at": "2026-12-30T09:39:05.984Z",
+      "notes": "Official vector indexing documentation."
+    },
+    {
+      "source_id": "cloudflare-workers-secrets-docs",
+      "source_type": "official_vendor_documentation",
+      "title": "Cloudflare Workers secrets",
+      "url": "https://developers.cloudflare.com/workers/configuration/secrets/",
+      "owner_scope": "Cloudflare Workers documentation",
+      "trust_level": "high",
+      "access_mode": "public",
+      "observed_at": "2026-12-30T09:39:05.984Z",
+      "notes": "Official Worker secret handling guidance."
+    },
+    {
+      "source_id": "cloudflare-email-service-docs",
+      "source_type": "official_vendor_documentation",
+      "title": "Cloudflare Email Service",
+      "url": "https://developers.cloudflare.com/email-service/",
+      "owner_scope": "Cloudflare Email Service documentation",
+      "trust_level": "high",
+      "access_mode": "public",
+      "observed_at": "2026-12-30T09:39:05.984Z",
+      "notes": "Official email sending documentation."
     }
   ]
 }
