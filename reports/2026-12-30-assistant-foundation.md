@@ -4,7 +4,7 @@
 - Inspected the deployed Cloudflare Worker source and settings for `nova`, serving `qubera.us.ci`.
 - Confirmed the Worker source contains the QUBERA home page, QUBERA FILE HTML wrapper and server-side page handlers.
 - Built an Arabic floating assistant widget with a responsive panel, quick prompts, source links and local retrieval.
-- Added 16 initial knowledge records covering QUBERA, QUBERA FILE, accounts, Worker/D1/KV, email limitations, AI state, privacy, source policy, deployment and large-corpus architecture.
+- Expanded the source-grounded knowledge catalog to 30 records covering QUBERA, QUBERA FILE, accounts, Worker/D1/KV, email limitations, AI state, privacy, source policy, deployment and large-corpus architecture.
 - Added a portable JavaScript retrieval engine and Node.js tests.
 - Uploaded Worker version 24, corrected the /tools stylesheet and form positioning, then uploaded Worker version 25.
 - Preserved existing bindings and the static asset bundle.
