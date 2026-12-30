@@ -29,7 +29,7 @@ test("uses retrieved QUBERA evidence for in-scope requests", async () => {
   });
   assert.equal(result.status, "answered");
   assert.equal(payload.model, QUBERA_AI_MODEL);
-  assert.match(payload.input.messages[0].content, /الحقائق الخاصة بها/);
+  assert.match(payload.input.messages[0].content, /أدلة المنصة المرفقة فقط/);
   assert.match(payload.input.messages[1].content, /افتح QUBERA FILE/);
   assert.equal(payload.input.store, false);
   assert.equal(result.sources[0].url, "https://qubera.us.ci/tools/");
