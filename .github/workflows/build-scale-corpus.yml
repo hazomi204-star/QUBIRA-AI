@@ -1,0 +1,20 @@
+name: Build QUBERA scale corpus
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test scripts/generate-scale-corpus.test.mjs
+      - run: node scripts/generate-scale-corpus.mjs dist/qubera-scale-corpus
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qubera-scale-corpus-10000-examples-1000-skills
+          path: dist/qubera-scale-corpus.*
+          retention-days: 14
