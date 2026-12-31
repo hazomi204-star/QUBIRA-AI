@@ -2,6 +2,12 @@ name: Build Natural Instructions review corpus
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - research/bootstrap-knowledge-standard
+    paths:
+      - "scripts/ingest-natural-instructions.mjs"
+      - ".github/workflows/ingest-natural-instructions.yml"
 
 permissions:
   contents: read
@@ -17,9 +23,16 @@ jobs:
           node-version: "22"
       - name: Build bounded, license-filtered corpus
         run: node scripts/ingest-natural-instructions.mjs
-      - name: Upload review-only corpus
+      - name: Prepare deduplicated SFT candidate splits
+        run: node scripts/prepare-sft-dataset.mjs artifacts/natural-instructions-sft-candidates.jsonl artifacts/sft
+      - name: Upload review-only corpus and SFT candidates
         uses: actions/upload-artifact@v4
         with:
           name: natural-instructions-review-corpus
-          path: artifacts/
+          path: |
+            artifacts/natural-instructions-review.json
+            artifacts/natural-instructions-sft-candidates.jsonl
+            artifacts/natural-instructions-negative-eval.jsonl
+            artifacts/manifest.json
+            artifacts/sft/
           retention-days: 14
