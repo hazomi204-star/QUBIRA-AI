@@ -464,6 +464,18 @@
       "access_mode": "authorized_read_only",
       "observed_at": "2026-12-31T14:07:00Z",
       "notes": "Live read-only request returned HTTP 404 on 2026-12-31; no sitemap content was ingested."
+    },
+    {
+      "source_id": "cloudflare-llama4-scout-vision-2026-12-31",
+      "source_type": "official_vendor_model_documentation",
+      "title": "Cloudflare Workers AI — Llama 4 Scout 17B-16E-Instruct",
+      "url": "https://developers.cloudflare.com/workers-ai/models/llama-4-scout-17b-16e-instruct/",
+      "publisher": "Cloudflare",
+      "trust_level": "high",
+      "access_mode": "public_read_only",
+      "observed_at": "2026-12-31T14:30:00Z",
+      "license_scope": "Cloudflare model documentation; model terms link to Meta Llama 4 license and acceptable-use terms",
+      "notes": "Official model page identifies the model as natively multimodal and vision-capable, describes text/image understanding, and documents data-URL image input in the chat content schema. Used only for capability and request-format metadata; no third-party image dataset downloaded."
     }
   ]
 }
