@@ -16,9 +16,9 @@ jobs:
           node-version: 20
       - name: Export only explicitly consented and human-approved rows
         env:
-          CLOUDFLARE_ACCOUNT_ID: \${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: \${{ secrets.CLOUDFLARE_API_TOKEN }}
-          QUBIRA_TRAINING_DB_ID: \${{ secrets.QUBIRA_TRAINING_DB_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          QUBIRA_TRAINING_DB_ID: ${{ secrets.QUBIRA_TRAINING_DB_ID }}
         run: node scripts/export-training-candidates.mjs
       - uses: actions/upload-artifact@v4
         with:
