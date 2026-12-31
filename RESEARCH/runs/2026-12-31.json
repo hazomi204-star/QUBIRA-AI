@@ -5,7 +5,7 @@
   "publisher": "QUBIRA-AI research process",
   "version": "2026-12-31",
   "scope": "public documentation and metadata only; no dataset payloads, model weights, personal data, credentials, or untrusted code executed",
-  "confidence": "high for cited source metadata; medium for compatibility implications",
+  "confidence": 0.85,
   "findings": [
     {
       "id": "dataset.oasst1.2026-12-31",
@@ -158,5 +158,19 @@
     "The research branch contains 85 changed files and 262 commits relative to PR base; review scope is broad and should be reduced or reviewed carefully before merge.",
     "Site sitemap and robots could not be fetched; a successful bounded site crawl remains unverified.",
     "DialogStudio code is Apache-2.0, but its modified datasets have mixed terms; per-dataset folder license review remains mandatory."
+  ],
+  "record_type": "research_run",
+  "title": "QUBIRA AI research intake report — 2026-12-31",
+  "status": "observed",
+  "summary": "Research-only review of public dataset metadata, Cloudflare documentation and QUBIRA repository state. The report records license boundaries and explicitly does not claim model training or production changes.",
+  "owner_scope": "QUBIRA-AI research branch",
+  "source_ids": [],
+  "tags": [
+    "research",
+    "datasets",
+    "licenses",
+    "cloudflare",
+    "natural-instructions",
+    "review-only"
   ]
 }
