@@ -152,7 +152,7 @@ export function rankKnowledge(records, query, context = "", limit = 4) {
       matched_terms: [...matched],
       coverage: Number(coverage.toFixed(4))
     };
-  }).filter(item => item.score > 0)
+  }).filter(item => item.score > 0 && item.coverage > 0)
     .sort((a, b) => b.score - a.score ||
       String(a.record_id || a.id || "").localeCompare(String(b.record_id || b.id || "")))
     .slice(0, Math.max(1, Math.min(10, Number(limit) || 4)));
