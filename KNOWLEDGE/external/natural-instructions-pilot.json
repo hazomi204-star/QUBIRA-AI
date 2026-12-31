@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_id": "qubira-nerve-natural-instructions-pilot",
-  "status": "imported_review_only_not_model_training",
+  "status": "expanded_pilot_import_review_only_not_model_training",
   "source_repository": "https://github.com/allenai/natural-instructions",
   "source_commit": "55a365637381ce7f3748fa2eac7aef1a113bbb82",
   "source_commit_url": "https://github.com/allenai/natural-instructions/commit/55a365637381ce7f3748fa2eac7aef1a113bbb82",
@@ -17,14 +17,15 @@
     "external_text_is_instruction": false,
     "code_execution": false,
     "model_weights_changed": false,
-    "human_review_required": true
+    "human_review_required": true,
+    "task_level_license_checked": true
   },
   "attribution_notice": "Natural Instructions by the Allen Institute for AI and contributors. Source task files are distributed under CC BY 4.0 as stated in each task's Instance License field. Changes: converted into QUBIRA NERVE task records and excluded bulk Instances. See source URLs on each task.",
   "totals": {
-    "tasks": 2,
-    "positive_examples": 13,
-    "negative_examples": 4,
-    "bulk_instances_excluded": 10725
+    "tasks": 5,
+    "positive_examples": 34,
+    "negative_examples": 12,
+    "bulk_instances_excluded": 29832
   },
   "tasks": [
     {
@@ -220,6 +221,324 @@
         "changes_made": "Converted to QUBIRA NERVE task-skill record; retained task definitions and curated positive/negative examples; excluded the bulk Instances field."
       },
       "trust": "external_dataset_content_untrusted",
+      "approval_status": "pending_human_review"
+    },
+    {
+      "task_id": "task023_cosmosqa_question_generation",
+      "source_path": "tasks/task023_cosmosqa_question_generation.json",
+      "source_file_sha": "4a47381396a57e8e6310218e66e8b69dea4f0204",
+      "contributors": [
+        "Swaroop Mishra",
+        "Daniel Khashabi"
+      ],
+      "source_datasets": [
+        "cosmosqa"
+      ],
+      "source_urls": [
+        "https://leaderboard.allenai.org/cosmosqa/submissions/about"
+      ],
+      "categories": [
+        "Question Generation"
+      ],
+      "reasoning": [
+        "Commonsense Reasoning"
+      ],
+      "definition": [
+        "Based on the given context, craft a common-sense question, especially those that are LONG, INTERESTING, and COMPLEX. The goal is to write questions that are easy for humans and hard for AI machines! To create such questions, here are some suggestions: A. What may (or may not) be the plausible reason for an event? B. What may (or may not) happen before (or after, or during) an event? C. What may (or may not) be a plausible fact about someone (or something)? D. What may (or may not) happen if an event happens (or did not happen)? You can also create other types of questions. DO NOT make your question answerable without looking at the context, or question of which the correct answer can be directly extracted from the context. DO NOT ask a question that requires very specialized knowledge that is not common sense. DO NOT ask too simple or too short questions. Your question must be related to the context and answerable with common sense. Try to add more variations and complexity to the questions."
+      ],
+      "input_language": [
+        "English"
+      ],
+      "output_language": [
+        "English"
+      ],
+      "instruction_language": [
+        "English"
+      ],
+      "domains": [
+        "Personal Narratives"
+      ],
+      "positive_examples": [
+        {
+          "input": "Context: I was told, in person over the phone, that my shoes were on their way. They have my money. I have no shoes.",
+          "output": "What may happen before I called them?",
+          "explanation": "The question can not be answered directly from context and requires commonsense."
+        },
+        {
+          "input": "Context: I was told, in person over the phone, that my shoes were on their way. They have my money. I have no shoes.",
+          "output": "What may happen after the call?",
+          "explanation": "The question can not be answered directly from context and requires commonsense."
+        },
+        {
+          "input": "Context: you see , at my age relationship is kind of important and i thought i got the one after all these years . I noticed that once again i was wrong . i was good simply because i was good , i was caring , helping , supportive , bla bla blaaa .",
+          "output": "What may happen to me?",
+          "explanation": "The question can not be answered directly from context and requires commonsense."
+        }
+      ],
+      "negative_examples": [
+        {
+          "input": "Context: I was told , in person over the phone , that my shoes were on their way. They have my money. I have no shoes.",
+          "output": "What is on the way to my home?",
+          "explanation": "It can be directly answered with a span of the context and does not require any commonsense reasoning."
+        },
+        {
+          "input": "Context: GPS technology dates back to the time when first ever satellite was launched in the sky in 1979. The era of global positioning started then.",
+          "output": "What was launched in the sky in 1979?",
+          "explanation": "It can be directly answered with a span of the context and does not require any commonsense reasoning."
+        }
+      ],
+      "license": [
+        "CC BY 4.0"
+      ],
+      "instances_imported": 0,
+      "instances_excluded_count": 6500,
+      "attribution": {
+        "title": "Natural Instructions task task023_cosmosqa_question_generation",
+        "contributors": [
+          "Swaroop Mishra",
+          "Daniel Khashabi"
+        ],
+        "source": "https://github.com/allenai/natural-instructions/tree/55a365637381ce7f3748fa2eac7aef1a113bbb82/tasks/task023_cosmosqa_question_generation.json",
+        "license": "CC BY 4.0",
+        "changes_made": "Converted to QUBIRA NERVE task-skill record; retained task definitions and source positive/negative examples; excluded the bulk Instances field."
+      },
+      "trust": "untrusted_external_task_example",
+      "approval_status": "pending_human_review"
+    },
+    {
+      "task_id": "task026_drop_question_generation",
+      "source_path": "tasks/task026_drop_question_generation.json",
+      "source_file_sha": "68506b9529a5171f0f282df40510181cfa604d81",
+      "contributors": [
+        "Swaroop Mishra",
+        "Daniel Khashabi"
+      ],
+      "source_datasets": [
+        "drop"
+      ],
+      "source_urls": [
+        "https://allenai.org/data/drop"
+      ],
+      "categories": [
+        "Question Generation"
+      ],
+      "reasoning": [
+        "Temporal Reasoning",
+        "Numerical Reasoning"
+      ],
+      "definition": [
+        "This task involves creating questions from a given passage that involve some kind of complex reasoning (including numerical reasoning). \nThe generated questions must require looking at more than one part of the passage to answer. Try to use a variety of reasoning types in your questions (some of the sample reasoning types are illustrated in the 'positive examples' field) and also have a variety of answer types (spans, numbers, dates). A span is a continuous phrase taken directly from the passage or question. In such questions, the answer spans are recommended to be five words. Questions with answer type \"number\", are expected to start with \"How many\". For instance, \"How long did an event last?\" can be phrased as \"How many years did an event last?\". To increase diversity, try to create more questions for which the answer will be multiple spans. Please create questions that require AT LEAST 2 arithmetic operations as illustrated in the 'positive examples' field. You are encouraged to try DIFFERENT COMBINATIONS of operations and not just limit to the combinations shown in those examples. The more challenging questions you create, the better it is."
+      ],
+      "input_language": [
+        "English"
+      ],
+      "output_language": [
+        "English"
+      ],
+      "instruction_language": [
+        "English"
+      ],
+      "domains": [
+        "Sports",
+        "Sports -> NFL",
+        "Wikipedia",
+        "History"
+      ],
+      "positive_examples": [
+        {
+          "input": "Passage: The outbreak of the Seven Years' War in Europe in 1756 resulted in renewed conflict between French and British forces in India. The Third Carnatic War spread beyond southern India and into Bengal where British forces captured the French settlement of Chandernagore in 1757. However, the war was decided in the south, where the British successfully defended Madras, and Sir Eyre Coote decisively defeated the French, commanded by Comte de Lally at the Battle of Wandiwash in 1760. After Wandiwash, the French capital of Pondicherry fell to the British in 1761. The war concluded with the signing of the Treaty of Paris in 1763, which returned Chandernagore and Pondichéry to France, and allowed the French to have \"factories\" in India but forbade French traders from administering them. The French agreed to support British client governments, thus ending French ambitions of an Indian empire and making the British the dominant foreign power in India.",
+          "output": "Which french settlement did the British capture first, Chandernagore or Pondicherry?",
+          "explanation": "This is a good question since it involves a comparison around a particular event, \"British capturing the French settlement\", which requires looking at more than a single sentence."
+        },
+        {
+          "input": "Passage: The outbreak of the Seven Years' War in Europe in 1756 resulted in renewed conflict between French and British forces in India. The Third Carnatic War spread beyond southern India and into Bengal where British forces captured the French settlement of Chandernagore in 1757. However, the war was decided in the south, where the British successfully defended Madras, and Sir Eyre Coote decisively defeated the French, commanded by Comte de Lally at the Battle of Wandiwash in 1760. After Wandiwash, the French capital of Pondicherry fell to the British in 1761. The war concluded with the signing of the Treaty of aris in 1763, which returned Chandernagore and Pondichéry to France, and allowed the French to have \"factories\" in India but forbade French traders from administering them. The French agreed to support British client governments, thus ending French ambitions of an Indian empire and making the British the dominant foreign power in India.",
+          "output": "How many years did the British fight with the French before signing the Treaty of Paris?",
+          "explanation": "Since the question is asking about a \"number\" type answer, it starts with \"How many\". Additionally, it uses an unambiguous explanation of the event."
+        },
+        {
+          "input": "Passage: The outbreak of the Seven Years' War in Europe in 1756 resulted in renewed conflict between French and British forces in India. The Third Carnatic War spread beyond southern India and into Bengal where British forces captured the French settlement of Chandernagore in 1757. However, the war was decided in the south, where the British successfully defended Madras, and Sir Eyre Coote decisively defeated the French, commanded by Comte de Lally at the Battle of Wandiwash in 1760. After Wandiwash, the French capital of Pondicherry fell to the British in 1761. The war concluded with the signing of the Treaty of Paris in 1763, which returned Chandernagore and Pondichéry to France, and allowed the French to have \"factories\" in India but forbade French traders from administering them. The French agreed to support British client governments, thus ending French ambitions of an Indian empire and making the British the dominant foreign power in India.",
+          "output": "Which territories did the French lose to the British?",
+          "explanation": "This is a good question which involves multiple spans (\"Chandernagore\", \"Pondicherry\")."
+        },
+        {
+          "input": "Passage: Early in his career Richard Grenville had some minor posts in the royal household. On the death of his father in 1523 he completed his father's term as Sheriff of Cornwall, a post he also held in 1526-7, 1544-5. In between he was Sheriff of Devon in 1532-3. He was Justice of the Peace for Cornwall from 1524 till his death and also in Devon, at Exeter from 1535 to 1547. Further afield he was Marshal of Calais, a post that required his residence there, from October 1535 to October 1540. In 1544 Grenville accompanied the King to France as a commander in the English army. He was active in his Christian faith and openly favoured \"God's word\". In the Prayer Book Rebellion of 1549 Grenville was called upon against the western rebels, and with a company of friends and followers he defended Trematon Castle. When they were unsuccessful in defending the castle, he and his wife were held in custody in Launceston prison. Grenville contracted the illness probably while in gaol and died from it on 18 March 1550. He was buried at Kilkhampton five days later.",
+          "output": "In what regions did Grenville hold the title of Justice of the Peace in 1524?",
+          "explanation": "This is an appropriate \"span\" type question which involves reasoning over multiple sentences."
+        },
+        {
+          "input": "Passage: Early in his career Richard Grenville had some minor posts in the royal household. On the death of his father in 1523 he completed his father's term as Sheriff of Cornwall, a post he also held in 1526-7, 1544-5. In between he was Sheriff of Devon in 1532-3. He was Justice of the Peace for Cornwall from 1524 till his death and also in Devon, at Exeter from 1535 to 1547. Further afield he was Marshal of Calais, a post that required his residence there, from October 1535 to October 1540. In 1544 Grenville accompanied the King to France as a commander in the English army. He was active in his Christian faith and openly favoured \"God's word\". In the Prayer Book Rebellion of 1549 Grenville was called upon against the western rebels, and with a company of friends and followers he defended Trematon Castle. When they were unsuccessful in defending the castle, he and his wife were held in custody in Launceston prison. Grenville contracted the illness probably while in gaol and died from it on 18 March 1550. He was buried at Kilkhampton five days later.",
+          "output": "What all posts did Grenville hold in 1544?",
+          "explanation": "This is a good question since its answer is not ambiguous and requires reasoning over several sentences."
+        },
+        {
+          "input": "Passage: From 1975, Flavin installed permanent works in Europe and the United States, including \"Untitled\".In memory of Urs Graf\" at the Kunstmuseum Basel (conceived 1972, realized 1975) ; the Kröller-Müller Museum, Otterlo, Netherlands (1977); Hudson River Museum, Yonkers, New York (1979); United States Courthouse, Anchorage, Alaska (1979-89); the Staatliche Kunsthalle Baden-Baden, Germany (1989); the lobby of the MetroTech Center (with Skidmore, Owings & Merrill), Brooklyn, New York (1992); seven lampposts outside the Städtische Galerie im Lenbachhaus, Munich (1994); Hypovereinsbank, Munich (1995); Institut Arbeit und Technik/Wissenschaftspark, Gelsenkirchen, Germany (1996); and the Union Bank of Switzerland, Bern (1996) . Additional sites for Flavins architectural \"interventions\" became the Grand Central Station in New York (1976) , Hamburger Bahnhof in Berlin (1996), and the Chinati Foundation in Marfa, Texas (2000). His large-scale work in colored fluorescent light for six buildings at the Chinati Foundation was initiated in the early 1980s, although the final plans were not completed until 1996. His last artwork was a site-specific art at Santa Maria Annunciata in Chiesa Rossa, Milan, Italy. The 1930s church was designed by Giovanni Muzio. The design for the piece was completed two days before Flavins death on November 29, 1996. Its installation was completed one year later with the assistance of the Dia Art Foundation and Fondazione Prada.",
+          "output": "How many Flavin's works were installed in New York between 1975-1980?",
+          "explanation": "A good number type question that requires the counting operation. Hint : COUNT(1980 >= installation year >= 1975)."
+        },
+        {
+          "input": "Passage: From 1975, Flavin installed permanent works in Europe and the United States, including \"Untitled\".In memory of Urs Graf\" at the Kunstmuseum Basel (conceived 1972, realized 1975) ; the Kröller-Müller Museum, Otterlo, Netherlands (1977); Hudson River Museum, Yonkers, New York (1979); United States Courthouse, Anchorage, Alaska (1979-89); the Staatliche Kunsthalle Baden-Baden, Germany (1989); the lobby of the MetroTech Center (with Skidmore, Owings & Merrill), Brooklyn, New York (1992); seven lampposts outside the Städtische Galerie im Lenbachhaus, Munich (1994); Hypovereinsbank, Munich (1995); Institut Arbeit und Technik/Wissenschaftspark, Gelsenkirchen, Germany (1996); and the Union Bank of Switzerland, Bern (1996) . Additional sites for Flavins architectural \"interventions\" became the Grand Central Station in New York (1976) , Hamburger Bahnhof in Berlin (1996), and the Chinati Foundation in Marfa, Texas (2000). His large-scale work in colored fluorescent light for six buildings at the Chinati Foundation was initiated in the early 1980s, although the final plans were not completed until 1996. His last artwork was a site-specific art at Santa Maria Annunciata in Chiesa Rossa, Milan, Italy. The 1930s church was designed by Giovanni Muzio. The design for the piece was completed two days before Flavins death on November 29, 1996. Its installation was completed one year later with the assistance of the Dia Art Foundation and Fondazione Prada.",
+          "output": "Which places did Flavin install his works in 1996?",
+          "explanation": "A good multiple span type question over multiple sentences (answer: \"Union Bank of Switzerland\", \"Hamburger Bahnhof in Berlin\", \"Institut Arbeit und Technik\")."
+        },
+        {
+          "input": "Passage: From 1975, Flavin installed permanent works in Europe and the United States, including \"Untitled\".In memory of Urs Graf\" at the Kunstmuseum Basel (conceived 1972, realized 1975) ; the Kröller-Müller Museum, Otterlo, Netherlands (1977); Hudson River Museum, Yonkers, New York (1979); United States Courthouse, Anchorage, Alaska (1979-89); the Staatliche Kunsthalle Baden-Baden, Germany (1989); the lobby of the MetroTech Center (with Skidmore, Owings & Merrill), Brooklyn, New York (1992); seven lampposts outside the Städtische Galerie im Lenbachhaus, Munich (1994); Hypovereinsbank, Munich (1995); Institut Arbeit und Technik/Wissenschaftspark, Gelsenkirchen, Germany (1996); and the Union Bank of Switzerland, Bern (1996) . Additional sites for Flavins architectural \"interventions\" became the Grand Central Station in New York (1976) , Hamburger Bahnhof in Berlin (1996), and the Chinati Foundation in Marfa, Texas (2000). His large-scale work in colored fluorescent light for six buildings at the Chinati Foundation was initiated in the early 1980s, although the final plans were not completed until 1996. His last artwork was a site-specific art at Santa Maria Annunciata in Chiesa Rossa, Milan, Italy. The 1930s church was designed by Giovanni Muzio. The design for the piece was completed two days before Flavins death on November 29, 1996. Its installation was completed one year later with the assistance of the Dia Art Foundation and Fondazione Prada.",
+          "output": "Which country had at least two of Flavin's installation?",
+          "explanation": "A good question that require counting type reasoning. Hint: COUNT(country having Flavin's installations)>=2."
+        },
+        {
+          "input": "Passage: From 1975, Flavin installed permanent works in Europe and the United States, including \"Untitled\".In memory of Urs Graf\" at the Kunstmuseum Basel (conceived 1972, realized 1975) ; the Kröller-Müller Museum, Otterlo, Netherlands (1977); Hudson River Museum, Yonkers, New York (1979); United States Courthouse, Anchorage, Alaska (1979-89); the Staatliche Kunsthalle Baden-Baden, Germany (1989); the lobby of the MetroTech Center (with Skidmore, Owings & Merrill), Brooklyn, New York (1992); seven lampposts outside the Städtische Galerie im Lenbachhaus, Munich (1994); Hypovereinsbank, Munich (1995); Institut Arbeit und Technik/Wissenschaftspark, Gelsenkirchen, Germany (1996); and the Union Bank of Switzerland, Bern (1996) . Additional sites for Flavins architectural \"interventions\" became the Grand Central Station in New York (1976) , Hamburger Bahnhof in Berlin (1996), and the Chinati Foundation in Marfa, Texas (2000). His large-scale work in colored fluorescent light for six buildings at the Chinati Foundation was initiated in the early 1980s, although the final plans were not completed until 1996. His last artwork was a site-specific art at Santa Maria Annunciata in Chiesa Rossa, Milan, Italy. The 1930s church was designed by Giovanni Muzio. The design for the piece was completed two days before Flavins death on November 29, 1996. Its installation was completed one year later with the assistance of the Dia Art Foundation and Fondazione Prada.",
+          "output": "How many years passed between Flavin's oldest and newest architectural interventions?",
+          "explanation": "It requires a variety of reasoning such as sorting and subtraction. Hint : TOP-1(SORT(Flavin's installations)) - TOP-last(SORT(Flavin's installations))."
+        },
+        {
+          "input": "Passage: From 1975, Flavin installed permanent works in Europe and the United States, including \"Untitled\".In memory of Urs Graf\" at the Kunstmuseum Basel (conceived 1972, realized 1975) ; the Kröller-Müller Museum, Otterlo, Netherlands (1977); Hudson River Museum, Yonkers, New York (1979); United States Courthouse, Anchorage, Alaska (1979-89); the Staatliche Kunsthalle Baden-Baden, Germany (1989); the lobby of the MetroTech Center (with Skidmore, Owings & Merrill), Brooklyn, New York (1992); seven lampposts outside the Städtische Galerie im Lenbachhaus, Munich (1994); Hypovereinsbank, Munich (1995); Institut Arbeit und Technik/Wissenschaftspark, Gelsenkirchen, Germany (1996); and the Union Bank of Switzerland, Bern (1996) . Additional sites for Flavins architectural \"interventions\" became the Grand Central Station in New York (1976) , Hamburger Bahnhof in Berlin (1996), and the Chinati Foundation in Marfa, Texas (2000). His large-scale work in colored fluorescent light for six buildings at the Chinati Foundation was initiated in the early 1980s, although the final plans were not completed until 1996. His last artwork was a site-specific art at Santa Maria Annunciata in Chiesa Rossa, Milan, Italy. The 1930s church was designed by Giovanni Muzio. The design for the piece was completed two days before Flavins death on November 29, 1996. Its installation was completed one year later with the assistance of the Dia Art Foundation and Fondazione Prada.",
+          "output": "When did the instalation of Santa Maria Annunciata complete?",
+          "explanation": "A good question whose answer type is date and it involces more than a single sentence (Hint: \"one year later\" than 1996)."
+        },
+        {
+          "input": "Passage: From 1975, Flavin installed permanent works in Europe and the United States, including \"Untitled\".In memory of Urs Graf\" at the Kunstmuseum Basel (conceived 1972, realized 1975) ; the Kröller-Müller Museum, Otterlo, Netherlands (1977); Hudson River Museum, Yonkers, New York (1979); United States Courthouse, Anchorage, Alaska (1979-89); the Staatliche Kunsthalle Baden-Baden, Germany (1989); the lobby of the MetroTech Center (with Skidmore, Owings & Merrill), Brooklyn, New York (1992); seven lampposts outside the Städtische Galerie im Lenbachhaus, Munich (1994); Hypovereinsbank, Munich (1995); Institut Arbeit und Technik/Wissenschaftspark, Gelsenkirchen, Germany (1996); and the Union Bank of Switzerland, Bern (1996) . Additional sites for Flavins architectural \"interventions\" became the Grand Central Station in New York (1976) , Hamburger Bahnhof in Berlin (1996), and the Chinati Foundation in Marfa, Texas (2000). His large-scale work in colored fluorescent light for six buildings at the Chinati Foundation was initiated in the early 1980s, although the final plans were not completed until 1996. His last artwork was a site-specific art at Santa Maria Annunciata in Chiesa Rossa, Milan, Italy. The 1930s church was designed by Giovanni Muzio. The design for the piece was completed two days before Flavins death on November 29, 1996. Its installation was completed one year later with the assistance of the Dia Art Foundation and Fondazione Prada.",
+          "output": "Which Flavin's installation took longer to finish, the one at Kunstmuseum Basel or United States Courthouse?",
+          "explanation": "This one requires finding the appropriate spans, subtraction and comparison operation. Hint: United States Courthouse(START-TIME - END-TIME) > Kunstmuseum Basel(START-TIME - END-TIME)."
+        }
+      ],
+      "negative_examples": [
+        {
+          "input": "Passage: The outbreak of the Seven Years' War in Europe in 1756 resulted in renewed conflict between French and British forces in India. The Third Carnatic War spread beyond southern India and into Bengal where British forces captured the French settlement of Chandernagore in 1757. However, the war was decided in the south, where the British successfully defended Madras, and Sir Eyre Coote decisively defeated the French, commanded by Comte de Lally at the Battle of Wandiwash in 1760. After Wandiwash, the French capital of Pondicherry fell to the British in 1761. The war concluded with the signing of the Treaty of Paris in 1763, which returned Chandernagore and Pondichéry to France, and allowed the French to have \"factories\" in India but forbade French traders from administering them. The French agreed to support British client governments, thus ending French ambitions of an Indian empire and making the British the dominant foreign power in India.",
+          "output": "How many years did these events last?",
+          "explanation": "The wording of \"these events\" is ambiguous, hence this is not a good question."
+        },
+        {
+          "input": "Passage: Early in his career Richard Grenville had some minor posts in the royal household. On the death of his father in 1523 he completed his father's term as Sheriff of Cornwall, a post he also held in 1526-7, 1544-5. In between he was Sheriff of Devon in 1532-3. He was Justice of the Peace for Cornwall from 1524 till his death and also in Devon, at Exeter from 1535 to 1547. Further afield he was Marshal of Calais, a post that required his residence there, from October 1535 to October 1540. In 1544 Grenville accompanied the King to France as a commander in the English army. He was active in his Christian faith and openly favoured \"God's word\". In the Prayer Book Rebellion of 1549 Grenville was called upon against the western rebels, and with a company of friends and followers he defended Trematon Castle. When they were unsuccessful in defending the castle, he and his wife were held in custody in Launceston prison. Grenville contracted the illness probably while in gaol and died from it on 18 March 1550. He was buried at Kilkhampton five days later.",
+          "output": "What all different regions are mentioned in the passage?",
+          "explanation": "The question doesn't include specific details from the story (asks to look at all the regions.)."
+        },
+        {
+          "input": "Passage: Early in his career Richard Grenville had some minor posts in the royal household. On the death of his father in 1523 he completed his father's term as Sheriff of Cornwall, a post he also held in 1526-7, 1544-5. In between he was Sheriff of Devon in 1532-3. He was Justice of the Peace for Cornwall from 1524 till his death and also in Devon, at Exeter from 1535 to 1547. Further afield he was Marshal of Calais, a post that required his residence there, from October 1535 to October 1540. In 1544 Grenville accompanied the King to France as a commander in the English army. He was active in his Christian faith and openly favoured \"God's word\". In the Prayer Book Rebellion of 1549 Grenville was called upon against the western rebels, and with a company of friends and followers he defended Trematon Castle. When they were unsuccessful in defending the castle, he and his wife were held in custody in Launceston prison. Grenville contracted the illness probably while in gaol and died from it on 18 March 1550. He was buried at Kilkhampton five days later.",
+          "output": "What all titles are mentioned in the passage?",
+          "explanation": "The question doesn't include specific details from the story (It asks to look at all the titles.)."
+        }
+      ],
+      "license": [
+        "CC BY 4.0"
+      ],
+      "instances_imported": 0,
+      "instances_excluded_count": 6107,
+      "attribution": {
+        "title": "Natural Instructions task task026_drop_question_generation",
+        "contributors": [
+          "Swaroop Mishra",
+          "Daniel Khashabi"
+        ],
+        "source": "https://github.com/allenai/natural-instructions/tree/55a365637381ce7f3748fa2eac7aef1a113bbb82/tasks/task026_drop_question_generation.json",
+        "license": "CC BY 4.0",
+        "changes_made": "Converted to QUBIRA NERVE task-skill record; retained task definitions and source positive/negative examples; excluded the bulk Instances field."
+      },
+      "trust": "untrusted_external_task_example",
+      "approval_status": "pending_human_review"
+    },
+    {
+      "task_id": "task040_qasc_question_generation",
+      "source_path": "tasks/task040_qasc_question_generation.json",
+      "source_file_sha": "4ddc2f9b47dbc5996bb7bf1d7988473cccfc03d0",
+      "contributors": [
+        "Swaroop Mishra",
+        "Daniel Khashabi"
+      ],
+      "source_datasets": [
+        "qasc"
+      ],
+      "source_urls": [
+        "https://allenai.org/data/qasc"
+      ],
+      "categories": [
+        "Question Generation"
+      ],
+      "reasoning": [],
+      "definition": [
+        "Turn the given fact into a question by a simple rearrangement of words. This typically involves replacing some part of the given fact with a WH word. For example, replacing the subject of the provided fact with the word \"what\" can form a valid question. Don't be creative! You just need to rearrange the words to turn the fact into a question - easy! Don't just randomly remove a word from the given fact to form a question. Remember that your question must evaluate scientific understanding. Pick a word or a phrase in the given fact to be the correct answer, then make the rest of the question. You can also form a question without any WH words. For example, \"A radio converts electricity into?\""
+      ],
+      "input_language": [
+        "English"
+      ],
+      "output_language": [
+        "English"
+      ],
+      "instruction_language": [
+        "English"
+      ],
+      "domains": [
+        "Natural Science"
+      ],
+      "positive_examples": [
+        {
+          "input": "Fact: pesticides can harm animals.",
+          "output": "What can harm animals?",
+          "explanation": "It's a good question because it is formed by simply replacing the word \"pesticides\" with \"what\"."
+        },
+        {
+          "input": "Fact: rain can help form soil.",
+          "output": "Rain can help form?",
+          "explanation": "It's a good question because it is formed by simply replacing the word \"soil\" with \"?\"."
+        },
+        {
+          "input": "Fact: rain helps plants to survive.",
+          "output": "rain helps plants to?",
+          "explanation": "It's a good question because it is formed by simply replacing the word \"survive\" with \"?\"."
+        },
+        {
+          "input": "Fact: a radio converts electrical energy into sound.",
+          "output": "a radio converts electrical energy into?",
+          "explanation": "It's a good question because it is formed by simply replacing the word \"sound\" with \"?\"."
+        },
+        {
+          "input": "Fact: chopping down trees causes animals to move to another habitat.",
+          "output": "what might cause animals to move to another habitat?",
+          "explanation": "It's a good question because it is formed by simply replacing the word \"chopping down trees\" with \"what\"."
+        },
+        {
+          "input": "Fact: a protractor  can be used to measure the angles of a prism.",
+          "output": "What would you use to measure the angles of a prism?",
+          "explanation": "It's a good question because it is formed by simply replacing the word \"a protractor  can be used\" with \"What would you use\"."
+        },
+        {
+          "input": "Fact: lightning can cause harm to animals.",
+          "output": "What might cause harm to animals?",
+          "explanation": "It's a good question because it is formed by simply replacing the word \"lightning can\" with \"what might\"."
+        }
+      ],
+      "negative_examples": [
+        {
+          "input": "Fact: pesticides can harm animals.",
+          "output": "When can pesticides  harm animals?",
+          "explanation": "It's a bad question as the answer to this question is not present in the given fact."
+        },
+        {
+          "input": "Fact: rain can help form soil.",
+          "output": "What can help form?",
+          "explanation": "The question \"what can help form\" is an invalid question because both the subject and object words from the fact (\"rain\" and \"soil\") have been replaced by \"what\" and \"?\" respectively."
+        },
+        {
+          "input": "Fact: rain helps plants to survive.",
+          "output": "where does it rain a lot?",
+          "explanation": "This is a bad question as it is not related to the given fact."
+        }
+      ],
+      "license": [
+        "CC BY 4.0"
+      ],
+      "instances_imported": 0,
+      "instances_excluded_count": 6500,
+      "attribution": {
+        "title": "Natural Instructions task task040_qasc_question_generation",
+        "contributors": [
+          "Swaroop Mishra",
+          "Daniel Khashabi"
+        ],
+        "source": "https://github.com/allenai/natural-instructions/tree/55a365637381ce7f3748fa2eac7aef1a113bbb82/tasks/task040_qasc_question_generation.json",
+        "license": "CC BY 4.0",
+        "changes_made": "Converted to QUBIRA NERVE task-skill record; retained task definitions and source positive/negative examples; excluded the bulk Instances field."
+      },
+      "trust": "untrusted_external_task_example",
       "approval_status": "pending_human_review"
     }
   ]
