@@ -95,7 +95,11 @@ async function main() {
     explanation: example.explanation,
     source: task.attribution.source,
     license: task.license,
-    split: "review_only_train_candidate"
+    split: "review_only_sft_candidate",
+    task_license: task.license,
+    task_categories: task.categories,
+    task_reasoning: task.reasoning,
+    language: { input: task.input_language, output: task.output_language, instruction: task.instruction_language }
   })));
   const negatives = records.flatMap(task => task.negative_examples.map((example, index) => ({
     id: `ni-${task.task_id}-negative-${index + 1}`,
@@ -106,7 +110,10 @@ async function main() {
     explanation: example.explanation,
     source: task.attribution.source,
     license: task.license,
-    split: "review_only_evaluation_negative"
+    split: "review_only_evaluation_negative",
+    task_license: task.license,
+    task_categories: task.categories,
+    language: { input: task.input_language, output: task.output_language, instruction: task.instruction_language }
   })));
   const output = {
     schema_version: "1.0.0",
@@ -114,6 +121,7 @@ async function main() {
     source_repository: SOURCE_REPOSITORY,
     source_commit: SOURCE_COMMIT,
     status: "review_only_not_model_training",
+    training_readiness: "candidate_data_only_requires_license_review_quality_deduplication_and_held_out_split",
     policy: {
       allowed_task_licenses: [...ALLOWED_LICENSES],
       max_positive_examples_per_task: MAX_EXAMPLES_PER_TASK,
