@@ -24,5 +24,16 @@
     "save checkpoints and training metrics",
     "compare against baseline before deployment"
   ],
-  "note": "This configuration prepares a reviewed dataset. It does not start training, change model weights, or enable inference."
+  "note": "Configuration prepares reviewable datasets only. Natural Instructions review corpus is explicitly excluded from weight training until human and license review, dataset splits, and evaluation are complete. No training run or weight update is implied.",
+  "review_corpora": [
+    {
+      "file": "TRAINING/natural-instructions-review.jsonl",
+      "source": "allenai/natural-instructions",
+      "source_commit": "55a365637381ce7f3748fa2eac7aef1a113bbb82",
+      "records": 85,
+      "status": "review_only",
+      "training_eligible": false,
+      "license_policy": "preserve task-level CC BY 4.0, CC BY-SA 4.0 and Apache 2.0 distinctions; verify upstream dataset and share-alike obligations before training"
+    }
+  ]
 }
