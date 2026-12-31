@@ -121,7 +121,7 @@ export function searchKnowledge(records, query, context = "", limit = 5) {
     }
     if (normalized && doc.joined.includes(normalized)) score += 4;
     const queryTokens = terms.filter(term => term.length > 2);
-    const coverage = matched.length / Math.max(1, queryTokens.length);
+    const coverage = queryTokens.length ? queryTokens.filter(term => matched.includes(term)).length / queryTokens.length : 0;
     score *= 0.55 + 0.45 * coverage;
     if ((doc.record.keywords ?? []).some(keyword => page.includes(normalizeText(keyword)))) score += 0.25;
     return { record: doc.record, score: Number(score.toFixed(4)), matched_terms: matched, coverage };
