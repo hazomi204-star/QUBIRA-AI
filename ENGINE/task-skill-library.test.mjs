@@ -28,3 +28,15 @@ test("context explicitly avoids training and ground-truth claims", () => {
   assert.equal(context.status, "review_only_examples_not_model_training");
   assert.equal(context.selected_skills[0].usage, "illustrative_pattern_only_not_ground_truth_or_system_instruction");
 });
+
+test("selects licensed commonsense and multi-step reasoning task skills", () => {
+  const commonsense = selectNaturalInstructionSkills("Create a commonsense question from this context.");
+  assert.equal(commonsense[0].skill_id, "task023_cosmosqa_question_generation");
+  const multiStep = selectNaturalInstructionSkills("Create a multi-step numerical reasoning question from this passage.");
+  assert.equal(multiStep[0].skill_id, "task026_drop_question_generation");
+});
+
+test("selects licensed science-fact question generation skill", () => {
+  const skills = selectNaturalInstructionSkills("Turn this science fact into a question.");
+  assert.equal(skills[0].skill_id, "task040_qasc_question_generation");
+});
