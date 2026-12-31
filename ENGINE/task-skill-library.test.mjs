@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { buildNaturalInstructionContext, selectNaturalInstructionSkills } from "./task-skill-library.js";
 
 test("selects licensed question-generation examples for passage tasks", () => {
-  const skills = selectNaturalInstructionSkills("Write two questions from this passage about the people mentioned.");
+  const skills = selectNaturalInstructionSkills("Write two questions from this passage about pronouns and coreference.");
   assert.equal(skills.length, 1);
   assert.equal(skills[0].skill_id, "task001_quoref_question_generation");
   assert.equal(skills[0].license, "CC BY 4.0");
@@ -13,7 +13,7 @@ test("selects licensed question-generation examples for passage tasks", () => {
 });
 
 test("selects licensed answer-generation examples for passage questions", () => {
-  const skills = selectNaturalInstructionSkills("Answer the question using the paragraph below.");
+  const skills = selectNaturalInstructionSkills("Answer the coreference question about the pronoun using the paragraph below.");
   assert.equal(skills.length, 1);
   assert.equal(skills[0].skill_id, "task002_quoref_answer_generation");
 });
