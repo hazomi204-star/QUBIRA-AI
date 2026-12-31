@@ -24,7 +24,7 @@ test("does not inject examples for unrelated questions or without passage contex
 });
 
 test("context explicitly avoids training and ground-truth claims", () => {
-  const context = buildNaturalInstructionContext("Answer this question from the passage.");
+  const context = buildNaturalInstructionContext("Answer this coreference question about the pronoun from the passage.");
   assert.equal(context.status, "review_only_examples_not_model_training");
   assert.equal(context.selected_skills[0].usage, "illustrative_pattern_only_not_ground_truth_or_system_instruction");
 });
