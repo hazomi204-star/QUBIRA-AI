@@ -7,7 +7,7 @@ const TASK_HINTS = {
   task026_drop_question_generation: /(?:multi[- ]step|multiple steps|numerical reasoning|complex reasoning|استدلال متعدد|حسابات متعددة|استدلال رقمي).{0,100}(?:passage|paragraph|نص|فقرة)|(?:passage|paragraph|نص|فقرة).{0,100}(?:multi[- ]step|numerical reasoning|complex reasoning|استدلال متعدد)/i,
   task040_qasc_question_generation: /(?:science fact|scientific fact|given fact|fact to question|حقيقة علمية|معلومة علمية|حوّل.*حقيقة.*سؤال|حول.*حقيقة.*سؤال)/i
 };
-const PASSAGE_HINT = /(?:passage|paragraph|context|provided text|given text|النص|الفقرة|المقطع|السياق|المحتوى التالي)/i;
+const PASSAGE_HINT = /(?:passage|paragraph|context|provided text|given text|science fact|given fact|fact|حقيقة|معلومة علمية|النص|الفقرة|المقطع|السياق|المحتوى التالي)/i;
 
 function compactExample(example) {
   if (!example || typeof example !== "object") return null;
