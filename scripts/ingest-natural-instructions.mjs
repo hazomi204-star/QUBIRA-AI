@@ -4,9 +4,9 @@ const SOURCE_REPOSITORY = "allenai/natural-instructions";
 const SOURCE_COMMIT = "55a365637381ce7f3748fa2eac7aef1a113bbb82";
 const BASE = `https://raw.githubusercontent.com/${SOURCE_REPOSITORY}/${SOURCE_COMMIT}`;
 const ALLOWED_LICENSES = new Set(["CC BY 4.0", "Apache 2.0", "CC BY-SA 4.0"]);
-const CONCURRENCY = 5;
-const MAX_EXAMPLES_PER_TASK = 2;
-const MAX_NEGATIVES_PER_TASK = 1;
+const CONCURRENCY = 8;
+const MAX_EXAMPLES_PER_TASK = 3;
+const MAX_NEGATIVES_PER_TASK = 2;
 
 async function fetchText(url, attempts = 4) {
   let lastError;
@@ -128,7 +128,10 @@ async function main() {
       errors: errors.length,
       positive_examples: positives.length,
       negative_examples: negatives.length,
-      bulk_instances_excluded: records.reduce((sum, task) => sum + task.bulk_instances_excluded, 0)
+      bulk_instances_excluded: records.reduce((sum, task) => sum + task.bulk_instances_excluded, 0),
+      categories: [...new Set(records.flatMap(task => task.categories))].sort(),
+      languages: [...new Set(records.flatMap(task => [...task.input_language, ...task.output_language, ...task.instruction_language]))].sort(),
+      reasoning_types: [...new Set(records.flatMap(task => task.reasoning))].sort()
     },
     tasks: records,
     rejected,
@@ -143,7 +146,10 @@ async function main() {
     source_repository: SOURCE_REPOSITORY,
     source_commit: SOURCE_COMMIT,
     status: "review_only_not_trained",
-    model_weights_changed: false
+    training_readiness: "candidate_data_only_requires_license_review_quality_deduplication_and_held_out_split",
+    model_weights_changed: false,
+    training_started: false,
+    next_step: "review licenses and quality, deduplicate, create train/validation/test splits, then run an explicitly approved training job on a supported training backend"
   }, null, 2) + "\n");
   console.log(JSON.stringify(output.totals, null, 2));
 }
