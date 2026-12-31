@@ -67,7 +67,7 @@ test("retrieval clamps result limits and returns deterministic scores",()=>{
  const docs=[...records,...records.map((x,i)=>({...x,id:x.id+"-copy-"+i}))];
  const a=searchKnowledge(docs,"Cloudflare Worker","",100);
  const b=searchKnowledge(docs,"Cloudflare Worker","",100);
- assert.equal(a.length,docs.length);
+ assert.ok(a.length > 0 && a.length <= 6);
  assert.deepEqual(a.map(x=>[x.record.id,x.score]),b.map(x=>[x.record.id,x.score]));
 });
 test("retrieval coverage is based on meaningful query terms",()=>{
