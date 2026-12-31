@@ -40,3 +40,23 @@ test("selects licensed science-fact question generation skill", () => {
   const skills = selectNaturalInstructionSkills("Turn this science fact into a question.");
   assert.equal(skills[0].skill_id, "task040_qasc_question_generation");
 });
+
+test("selects commonsense answer and DROP answer-type skills", () => {
+  assert.equal(selectNaturalInstructionSkills("Answer this commonsense question using everyday reasoning.")[0].skill_id, "task024_cosmosqa_answer_generation");
+  assert.equal(selectNaturalInstructionSkills("Identify the answer type: numeric, date, or span.")[0].skill_id, "task027_drop_answer_type_generation");
+});
+
+test("selects reasoning, coreference and question-rewriting skills", () => {
+  assert.equal(selectNaturalInstructionSkills("Solve this multi-step reasoning problem from the passage.")[0].skill_id, "task028_drop_answer_generation");
+  assert.equal(selectNaturalInstructionSkills("Resolve the pronoun reference in this fill in the blank sentence.")[0].skill_id, "task033_winogrande_answer_generation");
+  assert.equal(selectNaturalInstructionSkills("Rewrite this fill-in-the-blank object question.")[0].skill_id, "task034_winogrande_question_modification_object");
+});
+
+test("selects fact, logic and SQL skills", () => {
+  assert.equal(selectNaturalInstructionSkills("Extract a keyword from this fact.")[0].skill_id, "task036_qasc_topic_word_to_generate_related_fact");
+  assert.equal(selectNaturalInstructionSkills("Generate a related fact from this topic.")[0].skill_id, "task037_qasc_generate_related_fact");
+  assert.equal(selectNaturalInstructionSkills("Repeat this sequence twice, then copy it after the marker.")[0].skill_id, "task062_bigbench_repeat_copy_logic");
+  assert.equal(selectNaturalInstructionSkills("Fix this SQL query error using the feedback.")[0].skill_id, "task076_splash_correcting_sql_mistake");
+  assert.equal(selectNaturalInstructionSkills("Translate this description into an SQL query.")[0].skill_id, "task077_splash_explanation_to_sql");
+  assert.equal(selectNaturalInstructionSkills("Convert this natural language question into an SQL query.")[0].skill_id, "task107_splash_question_to_sql");
+});
