@@ -11,8 +11,8 @@ test("training export interpolates Cloudflare environment variables", async () =
 
 test("Office conversion inserts real line separators into extracted context", async () => {
   const source = await readFile(new URL("../LAB/worker.js", import.meta.url), "utf8");
-  assert.match(source, /fileText\+= "\\n\\n\[محتوى الملف "/);
-  assert.doesNotMatch(source, /fileText\+= "\\\\n\\\\n\[محتوى الملف "/);
+  assert.match(source, /fileText\+="\\n\\n\[محتوى الملف "/);
+  assert.doesNotMatch(source, /fileText\+="\\\\n\\\\n\[محتوى الملف "/);
 });
 
 test("page companion requires explicit opt-in and excludes sensitive routes", async () => {
