@@ -89,7 +89,7 @@ async function main() {
   const positives = records.flatMap(task => task.positive_examples.map((example, index) => ({
     id: `ni-${task.task_id}-positive-${index + 1}`,
     task_id: task.task_id,
-    instruction: (task.definition ?? []).join("\\n"),
+    instruction: (task.definition ?? []).join("\n"),
     input: example.input,
     output: example.output,
     explanation: example.explanation,
@@ -100,7 +100,7 @@ async function main() {
   const negatives = records.flatMap(task => task.negative_examples.map((example, index) => ({
     id: `ni-${task.task_id}-negative-${index + 1}`,
     task_id: task.task_id,
-    instruction: (task.definition ?? []).join("\\n"),
+    instruction: (task.definition ?? []).join("\n"),
     input: example.input,
     rejected_output: example.output,
     explanation: example.explanation,
@@ -135,16 +135,16 @@ async function main() {
     errors
   };
   await mkdir("artifacts", { recursive: true });
-  await writeFile("artifacts/natural-instructions-review.json", JSON.stringify(output, null, 2) + "\\n");
-  await writeFile("artifacts/natural-instructions-sft-candidates.jsonl", positives.map(row => JSON.stringify(row)).join("\\n") + "\\n");
-  await writeFile("artifacts/natural-instructions-negative-eval.jsonl", negatives.map(row => JSON.stringify(row)).join("\\n") + "\\n");
+  await writeFile("artifacts/natural-instructions-review.json", JSON.stringify(output, null, 2) + "\n");
+  await writeFile("artifacts/natural-instructions-sft-candidates.jsonl", positives.map(row => JSON.stringify(row)).join("\n") + "\n");
+  await writeFile("artifacts/natural-instructions-negative-eval.jsonl", negatives.map(row => JSON.stringify(row)).join("\n") + "\n");
   await writeFile("artifacts/manifest.json", JSON.stringify({
     ...output.totals,
     source_repository: SOURCE_REPOSITORY,
     source_commit: SOURCE_COMMIT,
     status: "review_only_not_trained",
     model_weights_changed: false
-  }, null, 2) + "\\n");
+  }, null, 2) + "\n");
   console.log(JSON.stringify(output.totals, null, 2));
 }
 
