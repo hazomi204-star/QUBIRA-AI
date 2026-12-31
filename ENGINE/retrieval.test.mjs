@@ -75,3 +75,13 @@ test("retrieval coverage is based on meaningful query terms",()=>{
  assert.ok(hit);
  assert.ok(hit.coverage>=0 && hit.coverage<=1);
 });
+
+test("matches Arabic definite articles and common plural forms",()=>{
+ const docs=[{id:"upload",title:"رفع الملفات",keywords:["ملفات","PDF"],summary:"أداة لرفع ملف وتحويله."}];
+ assert.equal(searchKnowledge(docs,"كيف أرفع الملف؟")[0].record.id,"upload");
+ assert.equal(searchKnowledge(docs,"رفع الملفات PDF")[0].record.id,"upload");
+});
+test("matches English singular and plural technical terms",()=>{
+ const docs=[{id:"worker",title:"Cloudflare Worker",keywords:["workers"],summary:"Deploy serverless applications."}];
+ assert.equal(searchKnowledge(docs,"Cloudflare Workers")[0].record.id,"worker");
+});
