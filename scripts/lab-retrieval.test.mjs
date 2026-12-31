@@ -100,3 +100,17 @@ test("handles empty input and empty knowledge safely", () => {
   assert.deepEqual(rankKnowledge([], "workers"), []);
   assert.deepEqual(rankKnowledge(null, "workers"), []);
 });
+
+test("prefers verified evidence over proposed or unknown records", () => {
+  const candidates = [
+    {id:"proposed",status:"proposed",title:"Cloudflare D1 database",keywords:["d1","database","sql"],summary:"D1 SQLite database."},
+    {id:"unknown",status:"unknown",title:"Cloudflare D1 database",keywords:["d1","database","sql"],summary:"D1 SQLite database."},
+    {id:"observed",status:"observed",title:"Cloudflare D1 database",keywords:["d1","database","sql"],summary:"D1 SQLite database.",confidence:0.9},
+    {id:"verified",status:"verified",title:"Cloudflare D1 database",keywords:["d1","database","sql"],summary:"D1 SQLite database.",confidence:0.95}
+  ];
+  const ranked = rankKnowledge(candidates, "Cloudflare D1 database", "", 4);
+  assert.equal(ranked[0].id, "verified");
+  assert.ok(ranked[0].evidence_weight > ranked.find(x=>x.id==="observed").evidence_weight);
+  assert.ok(ranked.find(x=>x.id==="observed").score > ranked.find(x=>x.id==="proposed").score);
+  assert.ok(ranked.find(x=>x.id==="proposed").score > ranked.find(x=>x.id==="unknown").score);
+});
