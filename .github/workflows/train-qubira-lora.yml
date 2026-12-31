@@ -84,6 +84,7 @@ jobs:
           from pathlib import Path
           config=json.loads(Path("training/output/adapter/adapter_config.json").read_text())
           assert config.get("model_type") == "mistral", "This upload route is pinned to Mistral architecture."
+          assert "${{ inputs.model_id }}" == "mistralai/Mistral-7B-Instruct-v0.2", "Upload is pinned to the exact Mistral 7B v0.2 checkpoint."
           assert int(config.get("r", 99)) <= 32, "Unsupported LoRA rank."
           PY
           CREATE=$(curl --fail-with-body --silent --show-error "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/finetunes" --request POST --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" --header "Content-Type: application/json" --data "{\"model\":\"$CF_MODEL\",\"name\":\"qubira-nerve-${{ github.run_id }}\",\"description\":\"QUBIRA NERVE reviewed SFT LoRA adapter\"}")
