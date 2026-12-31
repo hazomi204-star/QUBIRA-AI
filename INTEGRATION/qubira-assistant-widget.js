@@ -4,7 +4,7 @@
   const API = "https://qubera-ai-lab.qubera.workers.dev";
   const host = document.createElement("div"); host.id = "qubira-assistant-host"; document.body.append(host);
   const root = host.attachShadow({mode:"open"});
-  root.innerHTML = \`
+  root.innerHTML = `
   <style>
   :host{all:initial}*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
   .launcher{position:fixed;z-index:2147483000;bottom:22px;right:22px;width:62px;height:62px;border:0;border-radius:50%;background:linear-gradient(135deg,#70f0dc,#8b7bff);color:#09111f;font-size:25px;font-weight:900;box-shadow:0 12px 40px #0008;cursor:pointer}
@@ -24,7 +24,7 @@
       <label class="consent training-consent"><input type="checkbox"> أوافق على إرسال نص السؤال والإجابة إلى قائمة مراجعة تدريب بعد فحص الخصوصية. لن يبدأ تدريب تلقائي، ولن تُرسل الصور أو الملفات ضمن عينة التدريب.</label>
       <div class="status">لا نقرأ كلمات المرور أو قيم الحقول. مرافقة الصفحة اختيارية، ولا تُرسل إلا مع سؤالك بعد تفعيلها.</div>
     </div>
-  </section>\`;
+  </section>`;
   const contextConsent=document.createElement("label");contextConsent.className="consent page-context-consent";contextConsent.innerHTML='<input type="checkbox"> أسمح للمساعد باستخدام عنوان الصفحة والنص الظاهر والأزرار وآخر تنقلاتي لمساعدتي داخل QUBERA. لا تُقرأ قيم الحقول أو كلمات المرور.';root.querySelector(".composer").insertBefore(contextConsent,root.querySelector(".actions"));
   const contextToggle=contextConsent.querySelector("input");
   const $ = s => root.querySelector(s), panel=$(".panel"), messages=$(".messages"), input=$("textarea"), picker=$(".filepick"), filesLabel=$(".files"), status=$(".status"), consent=$(".training-consent input");
