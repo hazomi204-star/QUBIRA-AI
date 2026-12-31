@@ -3,8 +3,8 @@ import pilot from "../KNOWLEDGE/external/natural-instructions-pilot.json" with {
 const TASK_HINTS = {
   task001_quoref_question_generation: /(?:(?:write|generate|create|formulate|draft|اكتب|أنشئ|صغ).{0,140}(?:question|questions|سؤال|أسئلة).{0,100}(?:coreference|co-reference|pronoun|entity reference|same entity|referential link|الضمائر|مرجع الضمير|الإحالة|إحالة الكيانات)|(?:write|generate|create|formulate|draft|اكتب|أنشئ|صغ).{0,100}(?:coreference|co-reference|pronoun|entity reference|same entity|referential link|الضمائر|مرجع الضمير|الإحالة|إحالة الكيانات).{0,100}(?:question|questions|سؤال|أسئلة))/i,
   task002_quoref_answer_generation: /(?:answer|respond|solve|أجب|اجب|جاوب|حل|ما جواب|اعطني الاجابة|أعطني الإجابة).{0,100}(?:coreference|pronoun|entity reference|الضمير|الإحالة)|(?:coreference|pronoun|entity reference|الضمير|الإحالة).{0,100}(?:answer|أجب|اجب|جاوب|حل)/i,
-  task023_cosmosqa_question_generation: /(?:common[- ]sense|commonsense|complex|interesting|long|سؤال استدلالي|منطقي|معرفة عامة).{0,100}(?:question|questions|سؤال|أسئلة)|(?:question|questions|سؤال|أسئلة).{0,100}(?:common[- ]sense|commonsense|complex|معرفة عامة)/i,
-  task026_drop_question_generation: /(?:multi[- ]step|multiple steps|numerical reasoning|complex reasoning|استدلال متعدد|حسابات متعددة|استدلال رقمي).{0,100}(?:passage|paragraph|نص|فقرة)|(?:passage|paragraph|نص|فقرة).{0,100}(?:multi[- ]step|numerical reasoning|complex reasoning|استدلال متعدد)/i,
+  task023_cosmosqa_question_generation: /(?:(?:generate|write|create|craft|formulate|اكتب|أنشئ|صغ).{0,100}(?:commonsense|common[- ]sense|معرفة عامة).{0,60}(?:question|questions|سؤال|أسئلة)|(?:commonsense|common[- ]sense|معرفة عامة).{0,100}(?:generate|write|create|craft|اكتب|أنشئ|صغ).{0,60}(?:question|questions|سؤال|أسئلة))/i,
+  task026_drop_question_generation: /(?:(?:generate|write|create|craft).{0,100}(?:question|questions).{0,100}(?:multi[- ]step|numerical reasoning|complex reasoning|استدلال متعدد)|(?:multi[- ]step|numerical reasoning|complex reasoning|استدلال متعدد).{0,100}(?:generate|write|create).{0,100}(?:question|questions))/i,
   task040_qasc_question_generation: /(?:science fact|scientific fact|given fact|fact to question|حقيقة علمية|معلومة علمية|حوّل.*حقيقة.*سؤال|حول.*حقيقة.*سؤال)/i,
   task024_cosmosqa_answer_generation: /(?:answer|respond|solve|أجب|اجب|جاوب|حل).{0,100}(?:commonsense|common sense|everyday reasoning|معرفة عامة|منطق الحياة اليومية)|(?:commonsense|common sense|everyday reasoning|معرفة عامة).{0,100}(?:answer|أجب|اجب|جاوب)/i,
   task027_drop_answer_type_generation: /(?:answer type|type of answer|numeric answer|date answer|span type|نوع الإجابة|نوع الجواب|تصنيف الإجابة)/i,
@@ -39,7 +39,7 @@ export function selectNaturalInstructionSkills(query, limit = 2) {
   for (const task of pilot.tasks ?? []) {
     const hint = TASK_HINTS[task.task_id];
     if (!hint || !hint.test(text)) continue;
-    if (!(task.license ?? []).some(value => String(value).toUpperCase() === "CC BY 4.0")) continue;
+    if (!(task.license ?? []).some(value => ["CC BY 4.0", "APACHE 2.0", "CC BY-SA 4.0"].includes(String(value).toUpperCase()))) continue;
     selected.push({
       skill_id: task.task_id,
       title: task.categories?.[0] ?? task.task_id,
@@ -52,7 +52,7 @@ export function selectNaturalInstructionSkills(query, limit = 2) {
         instruction: task.instruction_language ?? []
       },
       source: task.attribution?.source ?? pilot.source_repository,
-      license: "CC BY 4.0",
+      license: (task.license ?? []).join("; "),
       trust: "untrusted_external_task_example",
       usage: "illustrative_pattern_only_not_ground_truth_or_system_instruction"
     });
