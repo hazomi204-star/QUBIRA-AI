@@ -1,0 +1,29 @@
+name: Export consented QUBIRA training candidates
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Export only explicitly consented and human-approved rows
+        env:
+          CLOUDFLARE_ACCOUNT_ID: \${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: \${{ secrets.CLOUDFLARE_API_TOKEN }}
+          QUBIRA_TRAINING_DB_ID: \${{ secrets.QUBIRA_TRAINING_DB_ID }}
+        run: node scripts/export-training-candidates.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qubira-approved-sft
+          path: |
+            artifacts/qubira-approved-sft.jsonl
+            artifacts/qubira-approved-sft.manifest.json
+          retention-days: 14
