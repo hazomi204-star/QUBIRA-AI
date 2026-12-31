@@ -1,5 +1,5 @@
 const ACCESS_MODES = new Set(["public","public_read_only","authorized_read","authorized_read_only"]);
-const SECRET_QUERY_KEY = /(?:token|secret|password|api[_-]?key|authorization|access[_-]?key)/i;
+const SECRET_QUERY_KEY = /(?:token|secret|password|api[_-]?key|authorization|access[_-]?key|signature|session|jwt|credential)/i;
 
 export function canonicalizeSourceUrl(value) {
   const url = new URL(String(value || ""));
@@ -50,13 +50,13 @@ export function auditSourceRegistry(registry) {
       access_class: authenticated ? "authenticated_read_only" : "public_read_only",
       license_scope_recorded: Boolean(licenseScope),
       license_review_required: licenseReviewRequired,
-      canonical_url: canonicalUrl
+      has_canonical_url: Boolean(canonicalUrl)
     });
   }
 
   const duplicates = [...byUrl.entries()]
     .filter(([, group]) => group.length > 1)
-    .map(([url, source_ids]) => ({ url, source_ids }));
+    .map(([url, source_ids]) => ({ source_ids }));
 
   return {
     source_count: sources.length,
