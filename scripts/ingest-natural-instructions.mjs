@@ -27,7 +27,7 @@ async function fetchText(url, attempts = 4) {
 function parseTask(text, taskId) {
   if (!text) return null;
   // Some upstream files contain bare NaN tokens; normalize these non-JSON values to null.
-  const task = JSON.parse(text.replace(/\\bNaN\\b/g, "null"));
+  const task = JSON.parse(text.replace(/\bNaN\b/g, "null"));
   const licenses = (task["Instance License"] ?? []).map(value => String(value).trim());
   if (!licenses.some(license => ALLOWED_LICENSES.has(license))) return { rejected: true, taskId, licenses };
   const compact = (items, limit) => (items ?? []).slice(0, limit).map(example => ({
