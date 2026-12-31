@@ -429,6 +429,30 @@
       "observed_at": "2026-12-31T06:45:13Z",
       "license_scope": "source-specific; see research run record; no blanket license assumption",
       "notes": "Official Workers invocation and CPU limits; accessed 2026-12-31."
+    },
+    {
+      "source_id": "salesforce-dialogstudio-license-2026-12-31",
+      "source_type": "dataset_license_documentation",
+      "title": "DialogStudio licensing statement",
+      "url": "https://github.com/salesforce/DialogStudio",
+      "publisher": "Salesforce Research",
+      "trust_level": "high_for_license_statement",
+      "access_mode": "public_read_only",
+      "observed_at": "2026-12-31T06:45:13Z",
+      "license_scope": "code Apache-2.0; modified datasets mixed; original dataset licenses preserved where applicable",
+      "notes": "README states some modified datasets use Apache-2.0, some retain original licenses, and a few have no license; inspect per-dataset folders before ingestion."
+    },
+    {
+      "source_id": "cloudflare-workers-ai-bindings-2026-12-31",
+      "source_type": "official_vendor_documentation",
+      "title": "Cloudflare Workers AI bindings",
+      "url": "https://developers.cloudflare.com/workers-ai/configuration/bindings/",
+      "publisher": "Cloudflare",
+      "trust_level": "high",
+      "access_mode": "public_read_only",
+      "observed_at": "2026-12-31T06:45:13Z",
+      "license_scope": "API binding documentation; model and provider terms remain separate",
+      "notes": "AI binding exposes env.AI.run; remote inference during local development may incur usage charges."
     }
   ]
 }
