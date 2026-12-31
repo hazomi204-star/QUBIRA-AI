@@ -1,22 +1,28 @@
-# QUBIRA AI Lab
+# QUBIRA AI Lab backend
 
-Isolated preview Worker: `qubera-ai-lab`.
+Isolated backend Worker: `qubera-ai-lab`.
 
 ## Runtime
 - Cloudflare Workers AI binding: `AI`
-- Model: `@cf/meta/llama-4-scout-17b-16e-instruct`
-- Routes: `GET /`, `GET /health`, `POST /api/chat`
-- Public preview: https://qubera-ai-lab.qubera.workers.dev/
-- Version preview: https://325dd4bb-qubera-ai-lab.qubera.workers.dev/
+- Model: `@cf/meta/llama-4-scout-17b-16e-instruct` (vision-capable)
+- D1 binding: `TRAINING_DB` → isolated `qubera-ai-training-review` database in WEUR
+- API: `POST /api/chat`, `GET /api/search?q=...`, `POST /api/curate`, `GET /health`
+- Standalone landing page: hidden (GET / returns 404); this Worker is an API backend for the QUBERA in-page widget.
 
-## Important status
-This is a live inference playground using a hosted base model with QUBIRA system instructions. It is **not a trained QUBIRA foundation model** and does not have a LoRA adapter attached. A direct Workers AI inference smoke test returned an Arabic text completion successfully. Browser end-to-end testing of the hosted page has not yet been completed.
+## Capabilities in this release
+- RAG retrieval from the QUBIRA repository knowledge index.
+- Image understanding for PNG/JPEG/WebP (up to 2 images, 1.8 MB each).
+- Browser-side extraction of PDF and DOCX text in the integration widget; plain text formats are read locally.
+- Page context and visible controls are passed only when the user sends a question. Route changes and visible click labels are kept in a short in-memory browser buffer; form values and keystrokes are never captured.
+- Temporary highlight ring for a visible control when the model emits an exact visible button label. The widget never clicks controls automatically.
+- Web search adapter: Tavily via the `TAVILY_API_KEY` Worker secret. DuckDuckGo HTML is a best-effort fallback and may be blocked. Until a provider key is configured, the health endpoint reports web search disabled.
+- Training curation is opt-in per message and inserts candidates into D1 with `pending_review`; it does not train a model. Secret-pattern checks are basic and are not a complete PII scrubber.
 
-The Worker is separate from the existing preview and production services. No DNS, production routes, datasets, or existing knowledge files were changed. The request limiter is an in-memory best-effort guard and resets when an isolate restarts; it is not a substitute for a durable rate-limit binding.
+## Integration files
+- `INTEGRATION/qubira-assistant-widget.js`
+- `INTEGRATION/README.md`
 
-## Next model-development steps
-1. Add reviewed, rights-cleared Arabic and multilingual examples to the SFT pipeline.
-2. Build an Arabic held-out benchmark and contamination checks.
-3. Run LoRA training on a CUDA GPU runner.
-4. Evaluate quality, safety, and latency against the base model.
-5. Only after explicit review, attach a trained adapter to a separate staging Worker.
+The live QUBERA homepage still needs the widget script added to its actual source/build pipeline. The backend remains isolated and does not change the `nova` production Worker or DNS.
+
+## Training status
+No LoRA adapter has been trained. The D1 queue contains review candidates only; human review, license checks, deduplication, PII review and held-out evaluation remain mandatory before any sample is promoted to SFT.
