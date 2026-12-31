@@ -49,3 +49,21 @@ Required GitHub Actions secrets:
 - Search fallback can be rate-limited; configure TAVILY_API_KEY for a dedicated search provider.
 - The UI highlight is advisory and does not automate clicks.
 - A live POST end-to-end chat test has not yet been completed; health and GET search were verified, and image inference was tested directly against Workers AI.
+
+
+## Retrieval engine revision (research branch)
+
+The research branch now includes `LAB/retrieval.mjs`, a lightweight BM25F-style ranker used by `LAB/worker.js`:
+- Arabic normalization removes diacritics and normalizes common letter variants and the definite article.
+- Query expansion maps common Arabic product terms to technical English terms and adds bounded domain synonyms.
+- Titles and keywords receive greater weight than summaries and body text; document length is normalized.
+- Attachment text is only a low-weight hint, so a long document cannot overwhelm the user's actual question.
+- Results include score, matched terms and query coverage for debugging and evaluation.
+
+The bilingual regression benchmark is `scripts/lab-retrieval.test.mjs`. These source changes are on `research/bootstrap-knowledge-standard` and are **not deployed** to the live `qubera-ai-lab` Worker yet.
+
+## Source intake gate
+
+`scripts/source-ingest-gate.mjs` audits `SOURCES/registry.json` before an intake cycle. It validates HTTPS URLs and access modes, blocks credentials in URLs, groups duplicate canonical URLs, and reports missing or unresolved license scope for human review. It does not crawl or download source contents.
+
+See [INGESTION.md](./INGESTION.md) for the bounded intake stages, checkpoint strategy, approval gate and private-source requirements.
