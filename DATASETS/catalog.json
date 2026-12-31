@@ -11,7 +11,9 @@
     "each_record_requires_provenance": true,
     "each_record_requires_language_and_quality_labels": true,
     "catalog_entries_are_not_ingested_data": true,
-    "no_claim_of_model_training_without_training_run": true
+    "no_claim_of_model_training_without_training_run": true,
+    "discovered_datasets_downloaded": 0,
+    "discovered_datasets_are_not_approved_for_training": true
   },
   "dataset_tracks": [
     {
@@ -226,6 +228,89 @@
       "quality_rules": [
         "index is not permission to download or redistribute listed datasets",
         "verify every upstream source"
+      ]
+    },
+    {
+      "id": "aya-multilingual-instruction",
+      "name": "Aya Dataset multilingual instruction pairs",
+      "status": "discovered_requires_record_level_privacy_and_license_audit",
+      "source": "https://huggingface.co/datasets/CohereLabs/aya_dataset",
+      "reported_license": "Apache-2.0",
+      "reported_scale": "204K rows; 65 languages (71 including dialects/scripts)",
+      "scope": "Human-annotated multilingual prompt-completion pairs; Arabic language subset",
+      "planned_use": [
+        "Arabic instruction-following candidate data",
+        "multilingual transfer experiments",
+        "language coverage evaluation"
+      ],
+      "quality_rules": [
+        "verify current dataset card and exact revision before download",
+        "exclude annotator demographics and user identifiers",
+        "inspect Arabic rows for dialect, translation artifacts and quality",
+        "deduplicate against existing QUBIRA data",
+        "preserve Apache-2.0 notices and provenance"
+      ],
+      "source_note": "Dataset card reports Apache-2.0 and includes annotator demographics; only necessary prompt/target fields may be considered after privacy review."
+    },
+    {
+      "id": "smolkalam-arabic-sft",
+      "name": "SmolKalam Arabic conversational SFT",
+      "status": "discovered_requires_card_and_sample_review",
+      "source": "https://huggingface.co/datasets/AdaMLLab/smolkalam-arabic-conversational-sft",
+      "reported_license": "Apache-2.0",
+      "reported_scale": "1,790,478 examples; approximately 2.45B tokens as stated by dataset card",
+      "scope": "Arabic instruction tuning, multi-turn dialogue, reasoning and tool-call examples",
+      "planned_use": [
+        "Arabic SFT candidate corpus",
+        "multi-turn dialogue evaluation",
+        "tool-use schema evaluation"
+      ],
+      "quality_rules": [
+        "pin exact dataset revision and inspect dataset card",
+        "verify license applies to all underlying translated sources",
+        "audit translation quality and dialect distribution",
+        "filter unsafe, private and low-quality examples",
+        "never ingest hidden reasoning traces as target behavior without policy review",
+        "keep benchmark/test splits separate"
+      ],
+      "source_note": "Scale and license are dataset-card claims, not independently downloaded or verified in this project."
+    },
+    {
+      "id": "arabicmmlu",
+      "name": "ArabicMMLU benchmark",
+      "status": "evaluation_only_noncommercial_license",
+      "source": "https://huggingface.co/datasets/MBZUAI/ArabicMMLU",
+      "reported_license": "CC-BY-NC-4.0",
+      "reported_scale": "14,575 Arabic questions across 40 tasks",
+      "scope": "Modern Standard Arabic academic and general knowledge multiple-choice evaluation",
+      "planned_use": [
+        "held-out Arabic knowledge benchmark",
+        "subject-wise capability measurement"
+      ],
+      "quality_rules": [
+        "evaluation only; do not put test/dev examples into SFT",
+        "non-commercial license; do not use in commercial training or redistribution",
+        "retain citation and attribution",
+        "check benchmark contamination before reporting results"
+      ]
+    },
+    {
+      "id": "arsyra-arabic-dialects",
+      "name": "ArSyra Arabic dialect instruction tuning",
+      "status": "restricted_access_noncommercial_sharealike_review_required",
+      "source": "https://huggingface.co/datasets/ArSyra/arsyra-instruction-tuning",
+      "reported_license": "CC-BY-NC-SA-4.0",
+      "reported_scale": "Dataset card reports 11,719 records; full dataset requires access/purchase",
+      "scope": "Arabic dialect instruction pairs and dialect variation",
+      "planned_use": [
+        "dialect taxonomy research only until access and terms confirmed",
+        "potential noncommercial evaluation under explicit terms"
+      ],
+      "quality_rules": [
+        "do not bypass gated access",
+        "no commercial training under noncommercial license",
+        "share-alike and attribution obligations require legal review",
+        "do not download or redistribute paid full corpus without permission"
       ]
     }
   ],
