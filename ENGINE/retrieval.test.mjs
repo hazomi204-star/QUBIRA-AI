@@ -55,3 +55,23 @@ test("recognizes privacy, licensing and API docs",()=>{
 test("recognizes broader technical platform topics",()=>{
  for(const q of ["كيف أستخدم Cloudflare Workers؟","اشرح نظام حماية QUBERA","كيف أتعامل مع النطاق والدومين؟","ما أدوات الذكاء الاصطناعي في المنصة؟","كيف تعمل صفحات Cloudflare؟"]) assert.equal(classifyQuberaScope(q,"/"),"in_scope",q);
 });
+
+test("BM25-style ranking favors title and keyword matches over long body repetition",()=>{
+ const docs=[
+  {id:"long",title:"General platform",content:("cloudflare workers platform information ").repeat(80)},
+  {id:"focused",title:"Cloudflare Workers deployment",keywords:["workers","deploy"],summary:"Deploy a Worker safely."}
+ ];
+ assert.equal(searchKnowledge(docs,"Cloudflare Workers deployment")[0].record.id,"focused");
+});
+test("retrieval clamps result limits and returns deterministic scores",()=>{
+ const docs=[...records,...records.map((x,i)=>({...x,id:x.id+"-copy-"+i}))];
+ const a=searchKnowledge(docs,"Cloudflare Worker","",100);
+ const b=searchKnowledge(docs,"Cloudflare Worker","",100);
+ assert.equal(a.length,docs.length);
+ assert.deepEqual(a.map(x=>[x.record.id,x.score]),b.map(x=>[x.record.id,x.score]));
+});
+test("retrieval coverage is based on meaningful query terms",()=>{
+ const hit=searchKnowledge(records,"Cloudflare Workers and deployment")[0];
+ assert.ok(hit);
+ assert.ok(hit.coverage>=0 && hit.coverage<=1);
+});
