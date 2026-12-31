@@ -149,12 +149,12 @@
       "imported_snapshot": {
         "source_commit": "55a365637381ce7f3748fa2eac7aef1a113bbb82",
         "artifact": "KNOWLEDGE/external/natural-instructions-pilot.json",
-        "tasks": 2,
-        "positive_examples": 13,
-        "negative_examples": 4,
-        "bulk_instances_excluded": 10725,
-        "task_level_license_gate": "CC BY 4.0 only for this pilot",
-        "runtime_usage": "scoped illustrative examples for passage-based question generation and answering",
+        "tasks": 5,
+        "positive_examples": 34,
+        "negative_examples": 12,
+        "bulk_instances_excluded": 29832,
+        "task_level_license_gate": "CC BY 4.0 only for imported pilot tasks",
+        "runtime_usage": "scoped illustrative examples; not ground truth or system instructions",
         "model_training": false,
         "approval_status": "pending_human_review"
       }
