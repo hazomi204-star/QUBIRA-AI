@@ -1466,5 +1466,13 @@
       "trust": "external_dataset_content_untrusted",
       "approval_status": "pending_human_review"
     }
-  ]
+  ],
+  "training_export": {
+    "file": "TRAINING/natural-instructions-review.jsonl",
+    "records": 85,
+    "positive_examples": 60,
+    "negative_examples": 25,
+    "eligible_for_weight_training": false,
+    "reason": "Review-only export. Do not train until task-level and upstream dataset terms, attribution, share-alike obligations, quality and safety are approved."
+  }
 }
