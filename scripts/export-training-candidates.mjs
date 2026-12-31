@@ -16,17 +16,17 @@ WHERE status = 'approved'
 ORDER BY created_at ASC`;
 
 const response = await fetch(
-  `https://api.cloudflare.com/client/v4/accounts/\${accountId}/d1/database/\${databaseId}/query`,
+  `https://api.cloudflare.com/client/v4/accounts/${accountId}/d1/database/${databaseId}/query`,
   {
     method: "POST",
     headers: {
-      Authorization: `Bearer \${apiToken}`,
+      Authorization: `Bearer ${apiToken}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({ sql }),
   },
 );
-if (!response.ok) throw new Error(`Cloudflare D1 query failed: HTTP \${response.status}`);
+if (!response.ok) throw new Error(`Cloudflare D1 query failed: HTTP ${response.status}`);
 const payload = await response.json();
 if (!payload.success) throw new Error(JSON.stringify(payload.errors || payload));
 const rows = payload.result?.[0]?.results || [];
