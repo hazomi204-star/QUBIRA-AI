@@ -89,17 +89,33 @@ export function searchKnowledge(records, query, context = "", limit = 5) {
   const { normalized, terms } = expandQuery(query);
   if (!terms.length || !Array.isArray(records)) return [];
   const page = normalizeText(context);
+  const forms = value => {
+    const token = normalizeText(value);
+    const variants = new Set([token]);
+    if (token.startsWith("ال") && token.length > 4) variants.add(token.slice(2));
+    if (token.endsWith("ات") && token.length > 4) variants.add(token.slice(0, -2));
+    if (token.endsWith("ون") || token.endsWith("ين")) variants.add(token.slice(0, -2));
+    if (token.endsWith("ة") && token.length > 4) variants.add(token.slice(0, -1) + "ه");
+    if (token.endsWith("s") && token.length > 4) variants.add(token.slice(0, -1));
+    if (token.endsWith("es") && token.length > 5) variants.add(token.slice(0, -2));
+    return [...variants].filter(Boolean);
+  };
+  const queryForms = new Map(terms.map(term => [term, new Set(forms(term))]));
+  const matches = (token, term) => {
+    const tokenForms = forms(token);
+    const termForms = queryForms.get(term) ?? new Set([term]);
+    return tokenForms.some(item => termForms.has(item));
+  };
   const docs = records.map(record => {
     const fields = [record.title, ...(record.keywords ?? []), record.summary, record.answer, record.explanation, record.content].map(normalizeText);
-    const joined = fields.join(" ");
-    const tokens = joined.split(/[\\s./_-]+/).filter(Boolean);
-    return { record, fields, joined, tokens, length: Math.max(1, tokens.length) };
+    const tokens = fields.map(field => field.split(/[\\s./_-]+/).filter(Boolean));
+    return { record, fields, tokens, joined: fields.join(" "), length: Math.max(1, tokens.flat().length) };
   });
   const averageLength = docs.reduce((sum, doc) => sum + doc.length, 0) / Math.max(1, docs.length);
-  const documentFrequency = new Map();
-  for (const term of terms) {
-    documentFrequency.set(term, docs.filter(doc => doc.tokens.includes(term)).length);
-  }
+  const documentFrequency = new Map(terms.map(term => [
+    term, docs.filter(doc => doc.tokens.some(field => field.some(token => matches(token, term)))).length
+  ]));
+  const meaningfulTerms = terms.filter(term => term.length > 2);
   return docs.map(doc => {
     let score = 0;
     const matched = [];
@@ -107,21 +123,21 @@ export function searchKnowledge(records, query, context = "", limit = 5) {
       const df = documentFrequency.get(term) ?? 0;
       if (!df) continue;
       const idf = Math.log(1 + (docs.length - df + 0.5) / (df + 0.5));
-      const titleHits = doc.fields[0].split(/[\\s./_-]+/).filter(token => token === term).length;
-      const keywordHits = doc.fields.slice(1, 1 + (doc.record.keywords ?? []).length)
-        .reduce((sum, field) => sum + field.split(/[\\s./_-]+/).filter(token => token === term).length, 0);
-      const bodyHits = doc.tokens.filter(token => token === term).length;
-      if (!bodyHits && !doc.joined.includes(term)) continue;
+      const fieldHits = doc.tokens.map(field => field.filter(token => matches(token, term)).length);
+      const totalHits = fieldHits.reduce((sum, count) => sum + count, 0);
+      if (!totalHits) continue;
       matched.push(term);
-      const tf = Math.min(8, bodyHits);
+      const titleHits = fieldHits[0] ?? 0;
+      const keywordHits = fieldHits.slice(1, 1 + (doc.record.keywords ?? []).length).reduce((a,b) => a+b, 0);
+      const tf = Math.min(8, totalHits);
       const lengthNorm = tf * 2.2 / (tf + 1.2 * (0.25 + 0.75 * doc.length / Math.max(1, averageLength)));
-      score += idf * lengthNorm;
-      score += titleHits * 3.2 + keywordHits * 2.0;
-      if (doc.fields[0] === term) score += 5;
+      score += idf * lengthNorm + titleHits * 3.2 + keywordHits * 2.0;
+      if (titleHits && forms(doc.fields[0]).some(item => item === term)) score += 1.5;
     }
     if (normalized && doc.joined.includes(normalized)) score += 4;
-    const queryTokens = terms.filter(term => term.length > 2);
-    const coverage = queryTokens.length ? queryTokens.filter(term => matched.includes(term)).length / queryTokens.length : 0;
+    const coverage = meaningfulTerms.length
+      ? meaningfulTerms.filter(term => matched.includes(term)).length / meaningfulTerms.length
+      : 0;
     score *= 0.55 + 0.45 * coverage;
     if ((doc.record.keywords ?? []).some(keyword => page.includes(normalizeText(keyword)))) score += 0.25;
     return { record: doc.record, score: Number(score.toFixed(4)), matched_terms: matched, coverage };
