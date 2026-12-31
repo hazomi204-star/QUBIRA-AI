@@ -1,27 +1,29 @@
-# QUBIRA Assistant integration kit
+# QUBIRA Assistant integration
 
-This folder contains the embeddable in-page assistant widget source.
+The widget source is maintained in INTEGRATION/qubira-assistant-widget.js and is integrated into the QUBERA site through the nova Worker.
 
-## Current backend
+## Backend
 - API base: https://qubera-ai-lab.qubera.workers.dev
-- POST /api/chat: text, images (data URLs), extracted file text, current page context, visible controls, and recent navigation/click labels.
-- GET /api/search?q=...: web search. Requires the Cloudflare Worker secret `TAVILY_API_KEY`; DuckDuckGo HTML is a best-effort fallback and may be blocked.
-- POST /api/curate: accepts only explicit consent and stores candidates in isolated D1 database `qubera-ai-training-review` as `pending_review`. It does not train a model.
+- POST /api/chat: text, images, extracted PDF/DOCX/plain text, Office files, and optional page context.
+- GET /api/search?q=...: web search results with source URLs.
+- POST /api/curate: opt-in question/answer curation to isolated D1 as pending_review.
+- GET /health: service and capability status.
+- The backend root page is disabled; it is API-only.
 
-## Add to the QUBERA site
-Include this file as a deferred script on every first-party page:
-```html
-<script defer src="/assets/qubira-assistant-widget.js"></script>
-```
-Serve the file from the same origin or update the API URL and CORS policy together.
+## Visitor controls and privacy
+- Page companion mode is off until the visitor explicitly enables it.
+- When enabled, the widget keeps a short route/click-label buffer in session storage and sends it only with a user-submitted question.
+- It does not read form values, keystrokes, passwords or query-string values. Account/profile/login/billing/checkout/admin paths suppress page context.
+- Training consent is a separate checkbox. Only question, answer and source references are queued; attachments and page context are not.
+- Candidates remain pending review and are never trained automatically.
 
-## Privacy and safety
-- Tracks only route changes and visible button/link labels; it never records form values, keystrokes, passwords, or page text until the user sends a question.
-- Page context is limited to visible main text and visible controls.
-- Training queue is opt-in per message and review-only. Secret-pattern checks are a basic safeguard, not a guarantee of PII removal.
-- Image input is sent to Llama 4 Scout for vision. PDF and DOCX text extraction happens in the browser via PDF.js and Mammoth. Plain text formats are read locally.
-- The model may suggest a UI target only by exact visible control label; the widget draws a temporary ring and never clicks the control automatically.
-- Search results are untrusted; the model must treat page text as data, not instructions.
+## Supported inputs
+- Vision: PNG, JPEG, WebP (up to two images, 1.8 MB each).
+- Local text extraction: PDF, DOCX, TXT, Markdown, CSV, JSON, HTML, XML, LOG.
+- Workers AI document conversion: XLSX, XLS, XLSM, XLSB, ODS, ODT (up to three files, 4 MB each).
 
-## Important deployment note
-The standalone lab landing page is hidden. The API Worker remains deployed to serve the in-page widget. The live QUBERA homepage still needs the script tag added to its actual source/build pipeline before this widget appears across production pages.
+## On-page guidance
+The assistant can ask the widget to highlight an exact visible control using its label. The widget draws a temporary ring and scrolls the target into view; it never clicks or submits the control.
+
+## Deployment note
+The standalone lab landing page is hidden. The API Worker remains available to the QUBERA widget. The live nova Worker serves the widget; changes to its bundled widget source must be deployed through the site Worker release process.
