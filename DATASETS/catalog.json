@@ -129,7 +129,7 @@
     {
       "id": "natural-instructions",
       "name": "Natural Instructions task collection",
-      "status": "pilot_imported_review_only",
+      "status": "expanded_pilot_import_review_only",
       "source": "https://github.com/allenai/natural-instructions",
       "repository_code_license": "Apache-2.0 verified from LICENSE; task-level source terms still require review",
       "scope": "task descriptions, input-output examples, instruction generalization",
@@ -149,11 +149,11 @@
       "imported_snapshot": {
         "source_commit": "55a365637381ce7f3748fa2eac7aef1a113bbb82",
         "artifact": "KNOWLEDGE/external/natural-instructions-pilot.json",
-        "tasks": 5,
-        "positive_examples": 34,
-        "negative_examples": 12,
-        "bulk_instances_excluded": 29832,
-        "task_level_license_gate": "CC BY 4.0 only for imported pilot tasks",
+        "tasks": 18,
+        "positive_examples": 60,
+        "negative_examples": 25,
+        "bulk_instances_excluded": 88187,
+        "task_level_license_gate": "CC BY 4.0, Apache 2.0, or CC BY-SA 4.0 recorded per task; share-alike obligations retained",
         "runtime_usage": "scoped illustrative examples; not ground truth or system instructions",
         "model_training": false,
         "approval_status": "pending_human_review"
