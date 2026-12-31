@@ -92,36 +92,40 @@ export function searchKnowledge(records, query, context = "", limit = 5) {
   const docs = records.map(record => {
     const fields = [record.title, ...(record.keywords ?? []), record.summary, record.answer, record.explanation, record.content].map(normalizeText);
     const joined = fields.join(" ");
-    return { record, fields, joined, length: Math.max(1, joined.length) };
+    const tokens = joined.split(/[\\s./_-]+/).filter(Boolean);
+    return { record, fields, joined, tokens, length: Math.max(1, tokens.length) };
   });
+  const averageLength = docs.reduce((sum, doc) => sum + doc.length, 0) / Math.max(1, docs.length);
   const documentFrequency = new Map();
   for (const term of terms) {
-    documentFrequency.set(term, docs.filter(doc => doc.joined.includes(term)).length);
+    documentFrequency.set(term, docs.filter(doc => doc.tokens.includes(term)).length);
   }
   return docs.map(doc => {
     let score = 0;
     const matched = [];
     for (const term of terms) {
-      let fieldScore = 0;
-      doc.fields.forEach((field, index) => {
-        if (!field) return;
-        if (field === term) fieldScore = Math.max(fieldScore, index === 0 ? 9 : 6);
-        else if (field.includes(term)) fieldScore = Math.max(fieldScore, index === 0 ? 6 : index < 3 ? 5 : 2);
-      });
-      if (fieldScore) {
-        const idf = 1 + Math.log(1 + docs.length / (1 + (documentFrequency.get(term) ?? 0)));
-        score += fieldScore * idf;
-        matched.push(term);
-      }
+      const df = documentFrequency.get(term) ?? 0;
+      if (!df) continue;
+      const idf = Math.log(1 + (docs.length - df + 0.5) / (df + 0.5));
+      const titleHits = doc.fields[0].split(/[\\s./_-]+/).filter(token => token === term).length;
+      const keywordHits = doc.fields.slice(1, 1 + (doc.record.keywords ?? []).length)
+        .reduce((sum, field) => sum + field.split(/[\\s./_-]+/).filter(token => token === term).length, 0);
+      const bodyHits = doc.tokens.filter(token => token === term).length;
+      if (!bodyHits && !doc.joined.includes(term)) continue;
+      matched.push(term);
+      const tf = Math.min(8, bodyHits);
+      const lengthNorm = tf * 2.2 / (tf + 1.2 * (0.25 + 0.75 * doc.length / Math.max(1, averageLength)));
+      score += idf * lengthNorm;
+      score += titleHits * 3.2 + keywordHits * 2.0;
+      if (doc.fields[0] === term) score += 5;
     }
-    if (normalized && doc.joined.includes(normalized)) score += 12;
-    const phrase = terms.filter(term => term.length > 3).some(term => doc.joined.includes(term));
-    if (phrase) score += 1;
-    if ((doc.record.keywords ?? []).some(keyword => page.includes(normalizeText(keyword)))) score += 1;
-    const coverage = matched.length / Math.max(1, terms.length);
-    score *= 0.65 + 0.35 * coverage;
+    if (normalized && doc.joined.includes(normalized)) score += 4;
+    const queryTokens = terms.filter(term => term.length > 2);
+    const coverage = matched.length / Math.max(1, queryTokens.length);
+    score *= 0.55 + 0.45 * coverage;
+    if ((doc.record.keywords ?? []).some(keyword => page.includes(normalizeText(keyword)))) score += 0.25;
     return { record: doc.record, score: Number(score.toFixed(4)), matched_terms: matched, coverage };
   }).filter(item => item.score > 0)
     .sort((a,b) => b.score - a.score || String(a.record.record_id ?? a.record.id ?? "").localeCompare(String(b.record.record_id ?? b.record.id ?? "")))
-    .slice(0, Math.max(1, limit));
+    .slice(0, Math.max(1, Math.min(20, Number(limit) || 5)));
 }
