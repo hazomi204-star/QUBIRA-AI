@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "registry_id": "qubira-ai-source-registry",
-  "updated_at": "2026-12-31T06:45:13Z",
+  "updated_at": "2026-12-31T14:07:00Z",
   "sources": [
     {
       "source_id": "github-qubira-ai-repository",
@@ -66,8 +66,8 @@
       "owner_scope": "QUBERA public website",
       "trust_level": "high",
       "access_mode": "authorized_read_only",
-      "observed_at": "2026-12-30T09:39:05.984Z",
-      "notes": "Public homepage identity was inspected in the deployed Worker source."
+      "observed_at": "2026-12-31T14:07:00Z",
+      "notes": "Read-only live check on 2026-12-31: homepage returned QUBERA Technology Group; /api/health reported status=ok and db=ok. robots.txt was reachable; its content-signal declarations were not fully extracted, so no AI-input or AI-training permission is inferred."
     },
     {
       "source_id": "cloudflare-nova-worker-runtime",
@@ -198,8 +198,8 @@
       "owner_scope": "QUBERA public website",
       "trust_level": "high",
       "access_mode": "authorized_read_only",
-      "observed_at": "2026-12-30T10:45:00Z",
-      "notes": "The page advertises 590 tools; the live fetch on 2026-12-30 showed an application startup failure, so individual tool availability remains unverified."
+      "observed_at": "2026-12-31T14:07:00Z",
+      "notes": "Read-only live check on 2026-12-31: /tools/ returned the QUBERA FILE startup-failure screen; individual tools remain unavailable/unverified. This is a known unresolved production issue, not a model retrieval result."
     },
     {
       "source_id": "qubera-sql-page",
@@ -453,6 +453,17 @@
       "observed_at": "2026-12-31T06:45:13Z",
       "license_scope": "API binding documentation; model and provider terms remain separate",
       "notes": "AI binding exposes env.AI.run; remote inference during local development may incur usage charges."
+    },
+    {
+      "source_id": "qubera-sitemap-check-2026-12-31",
+      "source_type": "first_party_public_website_endpoint",
+      "title": "QUBERA sitemap endpoint check",
+      "url": "https://qubera.us.ci/sitemap.xml",
+      "owner_scope": "QUBERA public website",
+      "trust_level": "high",
+      "access_mode": "authorized_read_only",
+      "observed_at": "2026-12-31T14:07:00Z",
+      "notes": "Live read-only request returned HTTP 404 on 2026-12-31; no sitemap content was ingested."
     }
   ]
 }
