@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "index_id": "qubira-ai-knowledge-index",
-  "updated_at": "2026-12-30T14:30:00Z",
+  "updated_at": "2026-12-31T06:45:13Z",
   "records": [
     {
       "record_id": "qubira.platform.infrastructure.snapshot.2026-12-30",
@@ -157,6 +157,23 @@
       "status": "observed",
       "source_ids": [
         "github-qubira-ai-repository"
+      ]
+    },
+    {
+      "record_id": "qubira.research.run.2026-12-31",
+      "path": "RESEARCH/runs/2026-12-31.json",
+      "record_type": "research_run_dataset_and_cloudflare_metadata",
+      "status": "researched",
+      "source_ids": [
+        "hf-openassistant-oasst1",
+        "allenai-natural-instructions",
+        "openbmb-toolbench",
+        "alexa-dialoglue",
+        "salesforce-dialogstudio",
+        "cloudflare-storage-options-2026-12-31",
+        "cloudflare-queues-limits-2026-12-31",
+        "cloudflare-workflows-limits-2026-12-31",
+        "cloudflare-workers-limits-2026-12-31"
       ]
     }
   ]
