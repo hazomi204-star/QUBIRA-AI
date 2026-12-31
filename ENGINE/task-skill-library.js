@@ -3,6 +3,9 @@ import pilot from "../KNOWLEDGE/external/natural-instructions-pilot.json" with {
 const TASK_HINTS = {
   task001_quoref_question_generation: /(?:write|generate|create|formulate|ask|draft|اكتب|انشئ|أنشئ|صغ|كوّن|ولد|ولّد).{0,70}(?:question|questions|سؤال|اسئله|أسئلة)|(?:question|questions|سؤال|أسئلة).{0,70}(?:generate|write|create|اكتب|أنشئ|صغ)/i,
   task002_quoref_answer_generation: /(?:answer|respond|solve|أجب|اجب|جاوب|حل|ما جواب|اعطني الاجابة|أعطني الإجابة).{0,70}(?:question|السؤال|سؤال)|(?:question|السؤال|سؤال).{0,70}(?:answer|أجب|اجب|جاوب|حل)/i
+  task023_cosmosqa_question_generation: /(?:common[- ]sense|commonsense|complex|interesting|long|سؤال استدلالي|منطقي|معرفة عامة).{0,100}(?:question|questions|سؤال|أسئلة)|(?:question|questions|سؤال|أسئلة).{0,100}(?:common[- ]sense|commonsense|complex|معرفة عامة)/i,
+  task026_drop_question_generation: /(?:multi[- ]step|multiple steps|numerical reasoning|complex reasoning|استدلال متعدد|حسابات متعددة|استدلال رقمي).{0,100}(?:passage|paragraph|نص|فقرة)|(?:passage|paragraph|نص|فقرة).{0,100}(?:multi[- ]step|numerical reasoning|complex reasoning|استدلال متعدد)/i,
+  task040_qasc_question_generation: /(?:science fact|scientific fact|given fact|fact to question|حقيقة علمية|معلومة علمية|حوّل.*حقيقة.*سؤال|حول.*حقيقة.*سؤال)/i
 };
 const PASSAGE_HINT = /(?:passage|paragraph|context|provided text|given text|النص|الفقرة|المقطع|السياق|المحتوى التالي)/i;
 
