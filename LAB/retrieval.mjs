@@ -133,6 +133,16 @@ export function rankKnowledge(records, query, context = "", limit = 4) {
     }
 
     if (normalized.length >= 5 && doc.joined.includes(normalized)) score += 4.2;
+    const apiKeyIntent = base.includes("api") && base.some(queryTerm =>
+      (ALIASES.get(queryTerm) || []).some(alias => alias === "key" || alias === "keys"));
+    if (apiKeyIntent && doc.joined.includes("api keys")) {
+      score += 3.2;
+      for (const queryTerm of base) {
+        if ((ALIASES.get(queryTerm) || []).some(alias => alias === "key" || alias === "keys")) {
+          matched.add(queryTerm);
+        }
+      }
+    }
     const titlePhrase = normalizeRetrievalText(doc.fields.title);
     if (normalized.length >= 5 && titlePhrase.includes(normalized)) score += 3.4;
 
