@@ -67,7 +67,7 @@ function parseTask(text, taskId) {
 async function main() {
   const readme = await fetchText(`${BASE}/tasks/README.md`);
   if (!readme) throw new Error("Could not fetch pinned tasks/README.md");
-  const taskIds = [...new Set([...readme.matchAll(/`(task\\d+_[^`]+)`/g)].map(match => match[1]))];
+  const taskIds = [...new Set([...readme.matchAll(/`(task\d+_[^`]+)`/g)].map(match => match[1]))];
   const records = [], rejected = [], errors = [];
   let cursor = 0;
   async function worker() {
