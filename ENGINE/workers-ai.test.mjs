@@ -104,3 +104,25 @@ test("does not inject QUBERA records into unrelated general questions", async ()
   assert.match(payload.messages[1].content, /general_no_platform_retrieval/);
   assert.doesNotMatch(payload.messages[1].content, /أدوات الملفات داخل الموقع/);
 });
+
+
+test("does not attach a LoRA unless its declared base model matches the routed model", async () => {
+  let options;
+  await answerQuberaWithAI({
+    AI: { run: async (model, input) => { options = input; return { response: "A grounded answer." }; } },
+    query: "ما عاصمة اليابان؟", records,
+    model: QUBERA_AI_MODEL, loraId: "test-adapter", loraBaseModel: "@cf/mistral/mistral-7b-instruct-v0.2-lora"
+  });
+  assert.equal(Object.hasOwn(options, "lora"), false);
+});
+
+test("attaches an explicitly configured LoRA only to its matching base model", async () => {
+  let options;
+  const model = "@cf/mistral/mistral-7b-instruct-v0.2-lora";
+  const result = await answerQuberaWithAI({
+    AI: { run: async (actualModel, input) => { options = input; return { response: "A grounded answer." }; } },
+    query: "ما عاصمة اليابان؟", records, model, loraId: "test-adapter", loraBaseModel: model
+  });
+  assert.equal(options.lora, "test-adapter");
+  assert.equal(result.lora_enabled, true);
+});
