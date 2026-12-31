@@ -1,28 +1,46 @@
-# QUBIRA AI Lab backend
+# QUBIRA AI Lab API backend
 
-Isolated backend Worker: `qubera-ai-lab`.
+The standalone experiment page is disabled (GET / returns 404). The Worker remains as an API backend called by the QUBERA in-page assistant.
 
 ## Runtime
-- Cloudflare Workers AI binding: `AI`
-- Model: `@cf/meta/llama-4-scout-17b-16e-instruct` (vision-capable)
-- D1 binding: `TRAINING_DB` → isolated `qubera-ai-training-review` database in WEUR
-- API: `POST /api/chat`, `GET /api/search?q=...`, `POST /api/curate`, `GET /health`
-- Standalone landing page: hidden (GET / returns 404); this Worker is an API backend for the QUBERA in-page widget.
+- Cloudflare Worker: qubera-ai-lab
+- Workers AI binding: AI
+- Base model: @cf/meta/llama-4-scout-17b-16e-instruct (vision-capable)
+- D1 binding: TRAINING_DB → isolated qubera-ai-training-review database
+- API routes: POST /api/chat, GET /api/search?q=..., POST /api/curate, GET /health
+- CORS: browser requests are limited to https://qubera.us.ci; no standalone chat page.
 
-## Capabilities in this release
-- RAG retrieval from the QUBIRA repository knowledge index.
-- Image understanding for PNG/JPEG/WebP (up to 2 images, 1.8 MB each).
-- Browser-side extraction of PDF and DOCX text in the integration widget; plain text formats are read locally.
-- Page context and visible controls are passed only when the user sends a question. Route changes and visible click labels are kept in a short in-memory browser buffer; form values and keystrokes are never captured.
-- Temporary highlight ring for a visible control when the model emits an exact visible button label. The widget never clicks controls automatically.
-- Web search adapter: Tavily via the `TAVILY_API_KEY` Worker secret. DuckDuckGo HTML is a best-effort fallback and may be blocked. Until a provider key is configured, the health endpoint reports web search disabled.
-- Training curation is opt-in per message and inserts candidates into D1 with `pending_review`; it does not train a model. Secret-pattern checks are basic and are not a complete PII scrubber.
+## Capabilities
+- RAG retrieval from the QUBIRA repository knowledge index, with record references in responses.
+- Image understanding for PNG/JPEG/WebP (maximum two images, 1.8 MB each).
+- PDF and DOCX text extraction in the widget; plain text, Markdown, CSV, JSON, HTML, XML and log files are read locally.
+- Office document conversion through Workers AI toMarkdown: XLSX, XLS, XLSM, XLSB, ODS and ODT (up to three files, 4 MB each, subject to conversion limits).
+- Optional page companion mode: only after the visitor enables it, the widget sends a limited visible page excerpt, visible control labels, current path, scroll position and up to 12 recent route/click labels with a question. Query strings, form values, keystrokes and passwords are not collected. Account, profile, login, billing, checkout and admin paths suppress page context.
+- UI guidance: when the model identifies an exact visible control, the widget draws a temporary highlight ring and scrolls it into view. It never clicks or submits anything.
+- Web search: GET /api/search?q=...; uses Tavily when configured and a best-effort DuckDuckGo fallback. Search results are untrusted evidence, not instructions.
+- Conversation curation: explicit per-message training consent sends only the question, answer and reference metadata to D1. Images, uploaded files and page-context telemetry are not added to training candidates. New rows remain pending_review.
 
-## Integration files
-- `INTEGRATION/qubira-assistant-widget.js`
-- `INTEGRATION/README.md`
+## Training-data review and export
+The D1 queue is not a training run. Human reviewers must inspect each candidate in Cloudflare D1 before approval.
 
-The live QUBERA homepage still needs the widget script added to its actual source/build pipeline. The backend remains isolated and does not change the `nova` production Worker or DNS.
+Review pending rows with:
+SELECT id, created_at, locale, user_message, assistant_response, source_refs, pii_scan
+FROM training_candidates WHERE status = 'pending_review' ORDER BY created_at ASC;
 
-## Training status
-No LoRA adapter has been trained. The D1 queue contains review candidates only; human review, license checks, deduplication, PII review and held-out evaluation remain mandatory before any sample is promoted to SFT.
+Only after checking privacy, factual quality, ownership and permission for internal model training, approve an individual row:
+UPDATE training_candidates SET status = 'approved', pii_scan = 'manual-review-cleared'
+WHERE id = 'REPLACE_WITH_REVIEWED_ROW_ID';
+
+Then run the GitHub Actions workflow “Export consented QUBIRA training candidates” manually. It exports only rows with explicit consent, status=approved and pii_scan=manual-review-cleared, performs another secret/contact-pattern screen and deduplicates. The artifact is retained for 14 days; it is not automatically used to train a model.
+
+Required GitHub Actions secrets:
+- CLOUDFLARE_ACCOUNT_ID
+- CLOUDFLARE_API_TOKEN (D1 read permission for the training database)
+- QUBIRA_TRAINING_DB_ID
+
+## Current limitations
+- This is RAG + base-model inference, not a trained QUBIRA foundation model.
+- No LoRA adapter has been trained or deployed.
+- Office conversion depends on Workers AI toMarkdown availability and supported formats.
+- Search fallback can be rate-limited; configure TAVILY_API_KEY for a dedicated search provider.
+- The UI highlight is advisory and does not automate clicks.
