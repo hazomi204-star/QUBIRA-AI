@@ -114,3 +114,8 @@ test("prefers verified evidence over proposed or unknown records", () => {
   assert.ok(ranked.find(x=>x.id==="observed").score > ranked.find(x=>x.id==="proposed").score);
   assert.ok(ranked.find(x=>x.id==="proposed").score > ranked.find(x=>x.id==="unknown").score);
 });
+
+test("does not return documents supported only by broad synonym or page context", () => {
+  const unrelated = [{id:"worker",title:"Cloudflare Workers runtime",keywords:["worker","runtime"],summary:"Edge request execution."}];
+  assert.deepEqual(rankKnowledge(unrelated, "ماذا عن الطقس في باريس؟", "worker runtime", 4), []);
+});
