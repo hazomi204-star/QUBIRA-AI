@@ -173,7 +173,9 @@
         "cloudflare-storage-options-2026-12-31",
         "cloudflare-queues-limits-2026-12-31",
         "cloudflare-workflows-limits-2026-12-31",
-        "cloudflare-workers-limits-2026-12-31"
+        "cloudflare-workers-limits-2026-12-31",
+        "salesforce-dialogstudio-license-2026-12-31",
+        "cloudflare-workers-ai-bindings-2026-12-31"
       ]
     }
   ]
