@@ -20,7 +20,7 @@ const TASK_HINTS = {
   task077_splash_explanation_to_sql: /(?:description|explanation).{0,80}(?:sql statement|sql query)|(?:convert|translate).{0,80}(?:description|explanation).{0,80}sql|(?:حوّل|حول|ترجم).{0,80}(?:وصف|شرح).{0,80}sql/i,
   task107_splash_question_to_sql: /(?:natural language|plain english|question).{0,80}(?:sql query|sql statement)|(?:sql query|sql statement).{0,80}(?:question|natural language)|(?:حوّل|حول).{0,80}(?:سؤال|لغة طبيعية).{0,80}sql/i
 };
-const PASSAGE_HINT = /(?:passage|paragraph|context|provided text|given text|science fact|given fact|fact|commonsense|common sense|answer type|fill in the blank|topic word|keyword|related fact|repeat|copy|squad|reading comprehension|sql|استعلام|حقيقة|معلومة علمية|النص|الفقرة|المقطع|السياق|المحتوى التالي|معرفة عامة|املأ الفراغ|كلمة مفتاحية|كرر|انسخ)/i;
+const PASSAGE_HINT = /(?:passage|paragraph|context|provided text|given text|science fact|given fact|fact|commonsense|common sense|answer type|fill in the blank|fill-in-the-blank|referent|blank|topic word|keyword|related fact|repeat|copy|squad|reading comprehension|sql|استعلام|حقيقة|معلومة علمية|النص|الفقرة|المقطع|السياق|المحتوى التالي|معرفة عامة|املأ الفراغ|كلمة مفتاحية|كرر|انسخ)/i;
 
 function compactExample(example) {
   if (!example || typeof example !== "object") return null;
