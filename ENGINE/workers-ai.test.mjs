@@ -54,7 +54,7 @@ test("selects licensed Natural Instructions examples for passage-based tasks", a
   let payload;
   const result = await answerQuberaWithAI({
     AI: { run: async (model, input) => { payload = input; return { response: "Here are two questions based on the passage." }; } },
-    query: "Write two questions from this passage about the people mentioned.", records
+    query: "Write two questions from this passage about pronouns and coreference.", records
   });
   assert.equal(result.status, "answered");
   const context = JSON.parse(payload.messages[1].content).task_skill_examples;
