@@ -38,7 +38,7 @@ export function normalizeRetrievalText(value) {
 }
 
 function splitTokens(value) {
-  return normalizeRetrievalText(value).split(" ").filter(Boolean).map(token => token.replace(/^(?:و|ف|ب|ل)?ال(?=[\\u0600-\\u06FF]{3,})/u, ""));
+  return normalizeRetrievalText(value).split(" ").filter(Boolean).map(token => token.replace(/^(?:و|ف|ب|ل)?ال(?=[\u0600-\u06FF]{3,})/u, ""));
 }
 
 function frequencies(value) {
