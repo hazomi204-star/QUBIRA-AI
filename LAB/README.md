@@ -10,18 +10,22 @@ The standalone experiment page is disabled (GET / returns 404). The Worker remai
 - API routes: POST /api/chat, GET /api/search?q=..., POST /api/curate, GET /health
 - CORS: browser requests are limited to https://qubera.us.ci; no standalone chat page.
 
-## Capabilities
+## Backend capabilities
 - RAG retrieval from the QUBIRA repository knowledge index, with record references in responses.
-- Image understanding for PNG/JPEG/WebP (maximum two images, 1.8 MB each).
-- PDF and DOCX text extraction in the widget; plain text, Markdown, CSV, JSON, HTML, XML and log files are read locally.
-- Office document conversion through Workers AI toMarkdown: XLSX, XLS, XLSM, XLSB, ODS and ODT (up to three files, 4 MB each, subject to conversion limits).
-- Optional page companion mode: only after the visitor enables it, the widget sends a limited visible page excerpt, visible control labels, current path, scroll position and up to 12 recent route/click labels with a question. Query strings, form values, keystrokes and passwords are not collected. Account, profile, login, billing, checkout and admin paths suppress page context.
-- UI guidance: when the model identifies an exact visible control, the widget draws a temporary highlight ring and scrolls it into view. It never clicks or submits anything.
+- Image input through the Llama 4 Scout vision interface: PNG/JPEG/WebP, maximum two images, 1.8 MB each in the current widget.
+- PDF and DOCX text extraction in the current live widget; plain text, Markdown, CSV, JSON, HTML, XML and log files are read locally.
+- Workers AI toMarkdown conversion has been added for XLSX, XLS, XLSM, XLSB, ODS and ODT (up to three files, 4 MB each) when the updated widget sends the file payload. This path is not yet verified end-to-end.
 - Web search: GET /api/search?q=...; uses Tavily when configured and a best-effort DuckDuckGo fallback. Search results are untrusted evidence, not instructions.
-- Conversation curation: explicit per-message training consent sends only the question, answer and reference metadata to D1. Images, uploaded files and page-context telemetry are not added to training candidates. New rows remain pending_review.
+- UI guidance: the current live widget contains a temporary highlight-ring feature for a model-selected control. It does not click or submit anything.
+
+## Page companion and privacy status
+- The current live widget sends a limited visible page excerpt, visible control labels, current path, scroll position and up to 12 recent route/click labels with a user-submitted question. It does not read form values or keystrokes.
+- The backend removes email/phone patterns and known secret patterns from supplied context and suppresses context for account, profile, login, billing, checkout and admin paths.
+- A new source revision in INTEGRATION/qubira-assistant-widget.js adds an explicit opt-in switch for page companion mode and fixes heading detection. That widget source has passed syntax validation but has not yet been released into the production nova Worker.
+- The live widget is not yet confirmed on every static HTML page. The /tools/ app currently returns a startup-failure message during external QA.
 
 ## Training-data review and export
-The D1 queue is not a training run. Human reviewers must inspect each candidate in Cloudflare D1 before approval.
+The D1 queue is not a training run. The current training_candidates table contains zero rows. Human reviewers must inspect each candidate in Cloudflare D1 before approval.
 
 Review pending rows with:
 SELECT id, created_at, locale, user_message, assistant_response, source_refs, pii_scan
@@ -41,6 +45,7 @@ Required GitHub Actions secrets:
 ## Current limitations
 - This is RAG + base-model inference, not a trained QUBIRA foundation model.
 - No LoRA adapter has been trained or deployed.
-- Office conversion depends on Workers AI toMarkdown availability and supported formats.
+- Office conversion depends on Workers AI toMarkdown availability and is not yet end-to-end verified from the live widget.
 - Search fallback can be rate-limited; configure TAVILY_API_KEY for a dedicated search provider.
 - The UI highlight is advisory and does not automate clicks.
+- A live POST end-to-end chat test has not yet been completed; health and GET search were verified, and image inference was tested directly against Workers AI.
