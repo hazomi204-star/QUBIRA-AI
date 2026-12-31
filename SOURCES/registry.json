@@ -476,6 +476,78 @@
       "observed_at": "2026-12-31T14:30:00Z",
       "license_scope": "Cloudflare model documentation; model terms link to Meta Llama 4 license and acceptable-use terms",
       "notes": "Official model page identifies the model as natively multimodal and vision-capable, describes text/image understanding, and documents data-URL image input in the chat content schema. Used only for capability and request-format metadata; no third-party image dataset downloaded."
+    },
+    {
+      "source_id": "hf-mmmu-dataset",
+      "source_type": "public_dataset_metadata",
+      "title": "MMMU benchmark dataset",
+      "url": "https://huggingface.co/datasets/MMMU/MMMU",
+      "publisher": "Hugging Face dataset repository",
+      "trust_level": "high_for_repository_metadata",
+      "access_mode": "public_read_only",
+      "observed_at": "2026-12-31T14:35:00Z",
+      "license_scope": "Apache-2.0 declared by dataset repository; original image/content provenance still requires review.",
+      "notes": "Metadata-only discovery; no rows, images or files downloaded. Candidate is not approved for training. Check original dataset paper, upstream image rights, and terms before any use."
+    },
+    {
+      "source_id": "hf-mmmu-pro-dataset",
+      "source_type": "public_dataset_metadata",
+      "title": "MMMU-Pro benchmark dataset",
+      "url": "https://huggingface.co/datasets/MMMU/MMMU_Pro",
+      "publisher": "Hugging Face dataset repository",
+      "trust_level": "high_for_repository_metadata",
+      "access_mode": "public_read_only",
+      "observed_at": "2026-12-31T14:35:00Z",
+      "license_scope": "Apache-2.0 declared by dataset repository; original image/content provenance still requires review.",
+      "notes": "Metadata-only discovery; no rows, images or files downloaded. Candidate is not approved for training. Check original dataset paper, upstream image rights, and terms before any use."
+    },
+    {
+      "source_id": "hf-docvqa-dataset",
+      "source_type": "public_dataset_metadata",
+      "title": "DocVQA single-page questions dataset",
+      "url": "https://huggingface.co/datasets/pixparse/docvqa-single-page-questions",
+      "publisher": "Hugging Face dataset repository",
+      "trust_level": "high_for_repository_metadata",
+      "access_mode": "public_read_only",
+      "observed_at": "2026-12-31T14:35:00Z",
+      "license_scope": "MIT declared by dataset repository; original document image/content provenance still requires review.",
+      "notes": "Metadata-only discovery; no rows, images or files downloaded. Candidate is not approved for training. Check original dataset paper, upstream image rights, and terms before any use."
+    },
+    {
+      "source_id": "hf-chartqa-dataset",
+      "source_type": "public_dataset_metadata",
+      "title": "ChartQA visual question answering dataset",
+      "url": "https://huggingface.co/datasets/HuggingFaceM4/ChartQA",
+      "publisher": "Hugging Face dataset repository",
+      "trust_level": "high_for_repository_metadata",
+      "access_mode": "public_read_only",
+      "observed_at": "2026-12-31T14:35:00Z",
+      "license_scope": "GPL-3.0 tag shown by dataset repository; card metadata is sparse and upstream asset terms require manual review.",
+      "notes": "Metadata-only discovery; no rows, images or files downloaded. Candidate is not approved for training. Check original dataset paper, upstream image rights, and terms before any use."
+    },
+    {
+      "source_id": "hf-ai2d-dataset",
+      "source_type": "public_dataset_metadata",
+      "title": "AI2D diagram understanding dataset",
+      "url": "https://huggingface.co/datasets/lmms-lab-encoder/ai2d",
+      "publisher": "Hugging Face dataset repository",
+      "trust_level": "high_for_repository_metadata",
+      "access_mode": "public_read_only",
+      "observed_at": "2026-12-31T14:35:00Z",
+      "license_scope": "No repository license field confirmed in this metadata scan; ingestion prohibited pending rights review.",
+      "notes": "Metadata-only discovery; no rows, images or files downloaded. Candidate is not approved for training. Check original dataset paper, upstream image rights, and terms before any use."
+    },
+    {
+      "source_id": "hf-textvqa-dataset",
+      "source_type": "public_dataset_metadata",
+      "title": "TextVQA visual text question answering dataset",
+      "url": "https://huggingface.co/datasets/lmms-lab-encoder/textvqa",
+      "publisher": "Hugging Face dataset repository",
+      "trust_level": "high_for_repository_metadata",
+      "access_mode": "public_read_only",
+      "observed_at": "2026-12-31T14:35:00Z",
+      "license_scope": "No repository license field confirmed in this metadata scan; ingestion prohibited pending rights review.",
+      "notes": "Metadata-only discovery; no rows, images or files downloaded. Candidate is not approved for training. Check original dataset paper, upstream image rights, and terms before any use."
     }
   ]
 }
