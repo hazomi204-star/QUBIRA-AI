@@ -46,6 +46,8 @@ export async function answerQuberaWithAI({
   pathname = "/",
   records = [],
   model = QUBERA_AI_MODEL,
+  loraId = null,
+  loraBaseModel = null,
 }) {
   const question = String(query ?? "").trim();
   if (!question) return { status: "ambiguous", answer: "اكتب سؤالك وسأحاول مساعدتك." };
@@ -115,7 +117,9 @@ export async function answerQuberaWithAI({
   });
 
   try {
+    const useLora = Boolean(loraId && loraBaseModel === model);
     const result = await AI.run(model, {
+      ...(useLora ? { lora: String(loraId) } : {}),
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         { role: "user", content: userContent }
@@ -149,6 +153,7 @@ export async function answerQuberaWithAI({
       answer: review.answer ?? draft.slice(0, 7000),
       sources,
       model,
+      lora_enabled: useLora,
       review: review.reason,
       warnings: review.warnings ?? [],
       question_was_trimmed: questionWasTrimmed,
