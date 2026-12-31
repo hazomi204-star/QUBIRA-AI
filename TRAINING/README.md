@@ -33,3 +33,12 @@ The Nerve architecture is implemented separately from weight training. It activa
 - Tests: `ENGINE/nerve.test.mjs`
 
 This is not a claim that model weights have been trained or that a new foundation model has been created. It is a concrete, testable knowledge-and-tool orchestration approach. The current response generator still depends on an enabled AI binding; without it, the assistant uses its fallback response policy.
+
+
+## Natural Instructions review corpus
+
+- `natural-instructions-review.jsonl` contains 85 source-attributed task examples exported from the pinned pilot.
+- Each record retains task ID, source file SHA, source commit, definition, language, task-level license, attribution, and positive/negative label.
+- Records are marked `training_eligible: false` and `review_status: pending_human_review`.
+- This is an import and review artifact, not a trained model or verified ground truth.
+- CC BY-SA and Apache-licensed task examples retain their distinct terms. Confirm upstream dataset terms and attribution requirements before any weight-training run.
