@@ -13,7 +13,7 @@ test("homepage assistant launcher renders seven accessible QUBIRA orbs", async (
 
 test("orb launcher is restricted to the homepage and has responsive styling", async () => {
   const source = await readFile(new URL("../INTEGRATION/qubira-assistant-widget.js", import.meta.url), "utf8");
-  assert.match(source, /location\.pathname!=="/"&&location\.pathname!=="/index\.html"/);
+  assert.ok(source.includes('location.pathname!=="/"&&location.pathname!=="/index.html"'));
   assert.match(source, /@media\(max-width:520px\)/);
   assert.match(source, /@keyframes orb-float/);
 });
