@@ -39,7 +39,7 @@ test("Worker uses the tested validator and multimodal content builder", async ()
   assert.match(source, /const imageValidation=validateImageDataUrls\(images\)/);
   assert.match(source, /const userContent=buildVisionContent\(userText,images\)/);
   assert.match(source, /images_received:images\.length/);
-  assert.match(source, /تميّز بوضوح بين ما تراه فعلاً وما تستنتجه/);
+  assert.match(source, /ميّز بوضوح بين ما تراه فعلاً وما تستنتجه/);
 });
 
 test("QUBIRA embedded assistant exposes an image picker and sends selected image data", async () => {
