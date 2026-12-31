@@ -37,6 +37,8 @@ jobs:
           node --check ENGINE/associative-memory.js
           node --check ENGINE/model-router.js
           node --check scripts/prepare-sft-dataset.mjs
+          node --check scripts/audit-corpus.mjs
+          node scripts/audit-corpus.mjs DATASETS/seeds/qubira-arabic-seed.jsonl
           python -m py_compile training/train_lora.py training/evaluate_lora.py
           node --check WORKER/index.js
           node --check WORKER/http.js
