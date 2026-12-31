@@ -140,10 +140,15 @@ export function rankKnowledge(records, query, context = "", limit = 4) {
     score += Math.min(0.7, contextScore);
 
     const coverage = matched.size / Math.max(1, base.length);
-    score *= 0.7 + 0.3 * coverage;
+    const evidenceStatus = String(doc.record.status || "unknown").toLowerCase();
+    const statusWeight = ({ verified: 1.15, observed: 1, inferred: 0.78, proposed: 0.55, unknown: 0.35 })[evidenceStatus] ?? 0.35;
+    const confidence = Number.isFinite(Number(doc.record.confidence)) ? Math.max(0, Math.min(1, Number(doc.record.confidence))) : 0.75;
+    const confidenceWeight = 0.85 + 0.15 * confidence;
+    score *= (0.7 + 0.3 * coverage) * statusWeight * confidenceWeight;
     return {
       ...doc.record,
       score: Number(score.toFixed(5)),
+      evidence_weight: Number((statusWeight * confidenceWeight).toFixed(4)),
       matched_terms: [...matched],
       coverage: Number(coverage.toFixed(4))
     };
