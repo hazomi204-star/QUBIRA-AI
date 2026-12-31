@@ -1,0 +1,84 @@
+name: Train QUBIRA LoRA adapter
+
+on:
+  workflow_dispatch:
+    inputs:
+      model_id:
+        description: "Exact compatible Hugging Face base checkpoint"
+        required: true
+        type: string
+      epochs:
+        description: "Training epochs"
+        required: true
+        default: "2"
+        type: string
+      upload_to_cloudflare:
+        description: "Create and upload a Workers AI fine-tune (requires Cloudflare secrets)"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qubira-lora-training
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: [self-hosted, linux, x64, gpu]
+    timeout-minutes: 720
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build pinned candidate corpus
+        run: node scripts/ingest-natural-instructions.mjs
+      - name: Prepare deduplicated task-level splits
+        run: node scripts/prepare-sft-dataset.mjs artifacts/natural-instructions-sft-candidates.jsonl artifacts/sft
+      - name: Install training dependencies
+        run: python -m pip install -r training/requirements.txt
+      - name: Train LoRA adapter
+        run: python training/train_lora.py --model-id "${{ inputs.model_id }}" --epochs "${{ inputs.epochs }}"
+      - name: Validate adapter files and size
+        run: |
+          test -s training/output/adapter/adapter_config.json
+          test -s training/output/adapter/adapter_model.safetensors
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("training/output/adapter")
+          c=json.loads((p/"adapter_config.json").read_text())
+          w=p/"adapter_model.safetensors"
+          assert c.get("model_type") in {"llama","mistral","gemma"}, f"Unsupported model_type: {c.get('model_type')}"
+          assert int(c.get("r", 999)) <= 32, "LoRA rank exceeds documented limit"
+          assert w.stat().st_size < 300 * 1024 * 1024, "Adapter exceeds Cloudflare's 300MB limit"
+          print(json.dumps({"model_type":c["model_type"],"rank":c["r"],"adapter_bytes":w.stat().st_size}))
+          PY
+      - name: Upload adapter artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: qubira-lora-adapter-${{ github.run_id }}
+          path: |
+            training/output/adapter/adapter_config.json
+            training/output/adapter/adapter_model.safetensors
+            training/output/adapter/evaluation.json
+            artifacts/sft/manifest.json
+          retention-days: 14
+      - name: Create Workers AI fine-tune and upload adapter
+        if: inputs.upload_to_cloudflare
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_BASE_MODEL: ${{ inputs.model_id }}
+        run: |
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          test -n "$CLOUDFLARE_API_TOKEN"
+          echo "Automatic upload is intentionally disabled until the exact Workers AI base model ID is explicitly mapped to this training checkpoint."
+          echo "Review the adapter artifact and Cloudflare model compatibility before creating a fine-tune."
+          exit 1
