@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "index_id": "qubira-ai-knowledge-index",
-  "updated_at": "2026-12-31T14:35:00Z",
+  "updated_at": "2026-12-31T14:36:00Z",
   "records": [
     {
       "record_id": "qubira.platform.infrastructure.snapshot.2026-12-30",
@@ -191,7 +191,7 @@
       "record_id": "qubira.research.vision-benchmarks.2026-12-31",
       "path": "RESEARCH/vision-benchmark-discovery-2026-12-31.json",
       "record_type": "vision_benchmark_metadata_scan",
-      "status": "researched",
+      "status": "observed",
       "source_ids": [
         "hf-mmmu-dataset",
         "hf-mmmu-pro-dataset",
