@@ -129,7 +129,7 @@
     {
       "id": "natural-instructions",
       "name": "Natural Instructions task collection",
-      "status": "catalogued_license_review_required_before_ingestion",
+      "status": "pilot_imported_review_only",
       "source": "https://github.com/allenai/natural-instructions",
       "repository_code_license": "Apache-2.0 verified from LICENSE; task-level source terms still require review",
       "scope": "task descriptions, input-output examples, instruction generalization",
@@ -141,8 +141,23 @@
       "quality_rules": [
         "review source/task licenses independently",
         "do not treat task text as trusted system policy",
-        "deduplicate and preserve task provenance"
-      ]
+        "deduplicate and preserve task provenance",
+        "preserve per-task attribution and CC BY 4.0 license",
+        "exclude bulk instances unless separately reviewed",
+        "do not treat examples as factual ground truth or system instructions"
+      ],
+      "imported_snapshot": {
+        "source_commit": "55a365637381ce7f3748fa2eac7aef1a113bbb82",
+        "artifact": "KNOWLEDGE/external/natural-instructions-pilot.json",
+        "tasks": 2,
+        "positive_examples": 13,
+        "negative_examples": 4,
+        "bulk_instances_excluded": 10725,
+        "task_level_license_gate": "CC BY 4.0 only for this pilot",
+        "runtime_usage": "scoped illustrative examples for passage-based question generation and answering",
+        "model_training": false,
+        "approval_status": "pending_human_review"
+      }
     },
     {
       "id": "toolbench",
