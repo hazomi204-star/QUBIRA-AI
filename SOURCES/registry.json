@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "registry_id": "qubira-ai-source-registry",
-  "updated_at": "2026-12-30T10:52:00Z",
+  "updated_at": "2026-12-31T06:45:13Z",
   "sources": [
     {
       "source_id": "github-qubira-ai-repository",
@@ -321,6 +321,114 @@
       "access_mode": "authorized_read_only",
       "observed_at": "2026-12-30T10:52:00Z",
       "notes": "First-party open-source attribution page listing upstream projects and their licenses."
+    },
+    {
+      "source_id": "hf-openassistant-oasst1",
+      "source_type": "public_official_documentation_or_dataset_metadata",
+      "title": "OpenAssistant OASST1 dataset card",
+      "url": "https://huggingface.co/datasets/OpenAssistant/oasst1",
+      "publisher": "OpenAssistant / LAION",
+      "trust_level": "high_for_source_metadata",
+      "access_mode": "public_read_only",
+      "observed_at": "2026-12-31T06:45:13Z",
+      "license_scope": "source-specific; see research run record; no blanket license assumption",
+      "notes": "Dataset card reports Apache-2.0 and 161,443 messages in 35 languages; payload not downloaded; confirm dataset terms before use."
+    },
+    {
+      "source_id": "allenai-natural-instructions",
+      "source_type": "public_official_documentation_or_dataset_metadata",
+      "title": "Natural Instructions repository and README",
+      "url": "https://github.com/allenai/natural-instructions",
+      "publisher": "AllenAI",
+      "trust_level": "high_for_source_metadata",
+      "access_mode": "public_read_only",
+      "observed_at": "2026-12-31T06:45:13Z",
+      "license_scope": "source-specific; see research run record; no blanket license assumption",
+      "notes": "README states collection data except task instances are Apache-2.0; task instances retain original dataset license."
+    },
+    {
+      "source_id": "openbmb-toolbench",
+      "source_type": "public_official_documentation_or_dataset_metadata",
+      "title": "ToolBench README",
+      "url": "https://github.com/OpenBMB/ToolBench",
+      "publisher": "OpenBMB",
+      "trust_level": "high_for_source_metadata",
+      "access_mode": "public_read_only",
+      "observed_at": "2026-12-31T06:45:13Z",
+      "license_scope": "source-specific; see research run record; no blanket license assumption",
+      "notes": "README states Apache-2.0 and research/educational purpose; API provider terms and data terms remain separate."
+    },
+    {
+      "source_id": "alexa-dialoglue",
+      "source_type": "public_official_documentation_or_dataset_metadata",
+      "title": "DialoGLUE README",
+      "url": "https://github.com/alexa/dialoglue",
+      "publisher": "Amazon Alexa research",
+      "trust_level": "high_for_source_metadata",
+      "access_mode": "public_read_only",
+      "observed_at": "2026-12-31T06:45:13Z",
+      "license_scope": "source-specific; see research run record; no blanket license assumption",
+      "notes": "README lists individual dataset licenses, including Banking77 CC-BY-4.0 and HWU64 CC-BY-SA 3.0; no data downloaded."
+    },
+    {
+      "source_id": "salesforce-dialogstudio",
+      "source_type": "public_official_documentation_or_dataset_metadata",
+      "title": "DialogStudio repository",
+      "url": "https://github.com/salesforce/DialogStudio",
+      "publisher": "Salesforce Research",
+      "trust_level": "high_for_source_metadata",
+      "access_mode": "public_read_only",
+      "observed_at": "2026-12-31T06:45:13Z",
+      "license_scope": "source-specific; see research run record; no blanket license assumption",
+      "notes": "Repository identified for discovery; license and component dataset terms not verified in this run."
+    },
+    {
+      "source_id": "cloudflare-storage-options-2026-12-31",
+      "source_type": "public_official_documentation_or_dataset_metadata",
+      "title": "Cloudflare storage product selection",
+      "url": "https://developers.cloudflare.com/workers/platform/storage-options/",
+      "publisher": "Cloudflare",
+      "trust_level": "high_for_source_metadata",
+      "access_mode": "public_read_only",
+      "observed_at": "2026-12-31T06:45:13Z",
+      "license_scope": "source-specific; see research run record; no blanket license assumption",
+      "notes": "Official current guidance for D1, Queues, KV, R2 and Vectorize; accessed 2026-12-31."
+    },
+    {
+      "source_id": "cloudflare-queues-limits-2026-12-31",
+      "source_type": "public_official_documentation_or_dataset_metadata",
+      "title": "Cloudflare Queues limits",
+      "url": "https://developers.cloudflare.com/queues/platform/limits/",
+      "publisher": "Cloudflare",
+      "trust_level": "high_for_source_metadata",
+      "access_mode": "public_read_only",
+      "observed_at": "2026-12-31T06:45:13Z",
+      "license_scope": "source-specific; see research run record; no blanket license assumption",
+      "notes": "Official limits page; accessed 2026-12-31."
+    },
+    {
+      "source_id": "cloudflare-workflows-limits-2026-12-31",
+      "source_type": "public_official_documentation_or_dataset_metadata",
+      "title": "Cloudflare Workflows limits",
+      "url": "https://developers.cloudflare.com/workflows/reference/limits/",
+      "publisher": "Cloudflare",
+      "trust_level": "high_for_source_metadata",
+      "access_mode": "public_read_only",
+      "observed_at": "2026-12-31T06:45:13Z",
+      "license_scope": "source-specific; see research run record; no blanket license assumption",
+      "notes": "Official limits page; last updated Dec 21 2026; accessed 2026-12-31."
+    },
+    {
+      "source_id": "cloudflare-workers-limits-2026-12-31",
+      "source_type": "public_official_documentation_or_dataset_metadata",
+      "title": "Cloudflare Workers limits",
+      "url": "https://developers.cloudflare.com/workers/platform/limits/",
+      "publisher": "Cloudflare",
+      "trust_level": "high_for_source_metadata",
+      "access_mode": "public_read_only",
+      "observed_at": "2026-12-31T06:45:13Z",
+      "license_scope": "source-specific; see research run record; no blanket license assumption",
+      "notes": "Official Workers invocation and CPU limits; accessed 2026-12-31."
     }
   ]
 }
