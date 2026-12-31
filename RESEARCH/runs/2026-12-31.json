@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "qubira.research.run.2026-12-31",
+  "observed_at": "2026-12-31T06:45:13Z",
+  "publisher": "QUBIRA-AI research process",
+  "version": "2026-12-31",
+  "scope": "public documentation and metadata only; no dataset payloads, model weights, personal data, credentials, or untrusted code executed",
+  "confidence": "high for cited source metadata; medium for compatibility implications",
+  "findings": [
+    {
+      "id": "dataset.oasst1.2026-12-31",
+      "name": "OpenAssistant OASST1",
+      "source_url": "https://huggingface.co/datasets/OpenAssistant/oasst1",
+      "publisher": "OpenAssistant / LAION",
+      "license": "Apache-2.0 as displayed by dataset card; verify dataset-specific terms before ingestion",
+      "license_scope": "dataset card listing; code license is separate",
+      "status": "researched",
+      "metadata": {
+        "messages": 161443,
+        "annotated_quality_ratings": 461292,
+        "languages": 35
+      },
+      "decision": "metadata-only; no payload downloaded",
+      "confidence": "high"
+    },
+    {
+      "id": "dataset.natural-instructions.2026-12-31",
+      "name": "Natural Instructions",
+      "source_url": "https://github.com/allenai/natural-instructions",
+      "publisher": "AllenAI",
+      "license": "Apache-2.0 for collection wrapper; each task instance retains original dataset license",
+      "license_scope": "task data are excluded from blanket repository license",
+      "status": "researched",
+      "decision": "metadata-only; require per-task Instance License review",
+      "confidence": "high"
+    },
+    {
+      "id": "dataset.toolbench.2026-12-31",
+      "name": "ToolBench",
+      "source_url": "https://github.com/OpenBMB/ToolBench",
+      "publisher": "OpenBMB",
+      "license": "Apache-2.0 stated in README; research and educational purpose notice also present",
+      "license_scope": "README dataset statement; check API provider terms and any individual assets separately",
+      "status": "researched",
+      "metadata": {
+        "tool_count": 3451,
+        "api_count": 16464,
+        "instances": 126486,
+        "real_api_calls": 469585
+      },
+      "decision": "do not execute stored traces or call historical APIs; metadata only",
+      "confidence": "high"
+    },
+    {
+      "id": "dataset.dialoglue.2026-12-31",
+      "name": "DialoGLUE",
+      "source_url": "https://github.com/alexa/dialoglue",
+      "publisher": "Amazon Alexa research",
+      "license": "component-specific; repository code license does not override dataset licenses",
+      "license_scope": "benchmark components; Banking77 CC-BY-4.0, HWU64 CC-BY-SA 3.0 per README table",
+      "status": "researched",
+      "decision": "retain benchmark split boundaries; verify every component before ingestion",
+      "confidence": "high"
+    },
+    {
+      "id": "dataset.dialogstudio.2026-12-31",
+      "name": "DialogStudio",
+      "source_url": "https://github.com/salesforce/DialogStudio",
+      "publisher": "Salesforce Research",
+      "license": "not verified in this run",
+      "license_scope": "repository and individual datasets not yet checked",
+      "status": "catalogued",
+      "decision": "no ingestion until repository LICENSE and dataset cards reviewed",
+      "confidence": "low"
+    }
+  ],
+  "cloudflare": [
+    {
+      "id": "cloudflare.storage-options.2026-12-31",
+      "source_url": "https://developers.cloudflare.com/workers/platform/storage-options/",
+      "publisher": "Cloudflare",
+      "license": "official documentation; factual reference",
+      "status": "researched",
+      "summary": "D1 for relational data, Queues for deferred task processing, KV for globally cached low-write data, R2 for object storage, Vectorize for vector search; product selection should follow access and consistency patterns.",
+      "confidence": "high"
+    },
+    {
+      "id": "cloudflare.queues-limits.2026-12-31",
+      "source_url": "https://developers.cloudflare.com/queues/platform/limits/",
+      "publisher": "Cloudflare",
+      "license": "official documentation; factual reference",
+      "status": "researched",
+      "summary": "Queue message size 128 KB; max batch 100; per-queue throughput 5000 messages/sec; retention configurable up to 14 days; consumer wall time 15 minutes.",
+      "confidence": "high"
+    },
+    {
+      "id": "cloudflare.workflows-limits.2026-12-31",
+      "source_url": "https://developers.cloudflare.com/workflows/reference/limits/",
+      "publisher": "Cloudflare",
+      "license": "official documentation; factual reference",
+      "status": "researched",
+      "summary": "Workflow step CPU differs by plan; paid default 30 seconds and configurable to 5 minutes; individual step wall time can be unlimited while CPU limits and step count still apply.",
+      "confidence": "high"
+    },
+    {
+      "id": "cloudflare.workers-limits.2026-12-31",
+      "source_url": "https://developers.cloudflare.com/workers/platform/limits/",
+      "publisher": "Cloudflare",
+      "license": "official documentation; factual reference",
+      "status": "researched",
+      "summary": "Cron and queue consumer invocations have 15-minute wall-time limits; use durable resumable workflows or bounded batches rather than assuming one scheduled invocation can run for four hours.",
+      "confidence": "high"
+    }
+  ],
+  "site_check": {
+    "source_url": "https://qubera.us.ci/",
+    "sitemap_url": "https://qubera.us.ci/sitemap.xml",
+    "robots_url": "https://qubera.us.ci/robots.txt",
+    "status": "blocked_by_public_fetch_in_this_run",
+    "details": "Both sitemap.xml and robots.txt requests returned internal fetch errors; this is not evidence that the site itself is down. Public homepage could not be independently read in this run."
+  },
+  "repository_check": {
+    "repository": "https://github.com/hazomi204-star/QUBIRA-AI",
+    "default_branch": "main",
+    "main_head": "90186ebb07064516ae8e022f7369a0ba2819da11",
+    "research_branch": "research/bootstrap-knowledge-standard",
+    "research_head": "8ac4b8957d81051d609e215b53543f4fe7a890f9",
+    "open_pr": "https://github.com/hazomi204-star/QUBIRA-AI/pull/1",
+    "pr_state": "open",
+    "merged": false,
+    "ci_run": "https://github.com/hazomi204-star/QUBIRA-AI/actions/runs/52769305702",
+    "ci_conclusion": "success",
+    "ci_checks": [
+      "JSON and source-reference validation",
+      "widget JavaScript syntax",
+      "NERVE capability registry syntax",
+      "assistant and Worker JavaScript syntax",
+      "Wrangler Worker dry-run build",
+      "all engine tests"
+    ]
+  },
+  "safety_and_gaps": [
+    "No dataset content or weights downloaded.",
+    "No third-party repository scripts executed.",
+    "No production Cloudflare resources, DNS, bindings, secrets, or deployments changed.",
+    "No training or model-weight update occurred; NERVE is retrieval/knowledge/planning only.",
+    "The research branch contains 85 changed files and 262 commits relative to PR base; review scope is broad and should be reduced or reviewed carefully before merge.",
+    "Site sitemap and robots could not be fetched; a successful bounded site crawl remains unverified.",
+    "DialogStudio repository and per-dataset terms remain unverified."
+  ]
+}
