@@ -50,6 +50,21 @@ test("attempts generation even when retrieval has no evidence for a platform que
   assert.equal(result.status, "answered");
 });
 
+test("selects licensed Natural Instructions examples for passage-based tasks", async () => {
+  let payload;
+  const result = await answerQuberaWithAI({
+    AI: { run: async (model, input) => { payload = input; return { response: "Here are two questions based on the passage." }; } },
+    query: "Write two questions from this passage about the people mentioned.", records
+  });
+  assert.equal(result.status, "answered");
+  const context = JSON.parse(payload.messages[1].content).task_skill_examples;
+  assert.equal(context.status, "review_only_examples_not_model_training");
+  assert.equal(context.selected_skills[0].skill_id, "task001_quoref_question_generation");
+  assert.equal(context.selected_skills[0].license, "CC BY 4.0");
+  assert.equal(context.selected_skills[0].positive_examples.length, 1);
+  assert.equal(context.selected_skills[0].negative_examples.length, 1);
+});
+
 test("provides a useful fallback when model binding is unavailable", async () => {
   const result = await answerQuberaWithAI({ query: "كيف أستخدم QUBERA FILE؟", records });
   assert.equal(result.status, "model_unavailable");
