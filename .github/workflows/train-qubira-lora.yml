@@ -75,10 +75,21 @@ jobs:
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CF_BASE_MODEL: ${{ inputs.model_id }}
+          CF_MODEL: "@cf/mistral/mistral-7b-instruct-v0.2-lora"
         run: |
           test -n "$CLOUDFLARE_ACCOUNT_ID"
           test -n "$CLOUDFLARE_API_TOKEN"
-          echo "Automatic upload is intentionally disabled until the exact Workers AI base model ID is explicitly mapped to this training checkpoint."
-          echo "Review the adapter artifact and Cloudflare model compatibility before creating a fine-tune."
-          exit 1
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          config=json.loads(Path("training/output/adapter/adapter_config.json").read_text())
+          assert config.get("model_type") == "mistral", "This upload route is pinned to Mistral architecture."
+          assert int(config.get("r", 99)) <= 32, "Unsupported LoRA rank."
+          PY
+          CREATE=$(curl --fail-with-body --silent --show-error "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/finetunes" --request POST --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" --header "Content-Type: application/json" --data "{\"model\":\"$CF_MODEL\",\"name\":\"qubira-nerve-${{ github.run_id }}\",\"description\":\"QUBIRA NERVE reviewed SFT LoRA adapter\"}")
+          FINETUNE_ID=$(echo "$CREATE" | jq -r '.result.id // empty')
+          test -n "$FINETUNE_ID"
+          for FILE in adapter_config.json adapter_model.safetensors; do
+            curl --fail-with-body --silent --show-error "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/finetunes/$FINETUNE_ID/finetune-assets/" --request POST --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" --form "file_name=$FILE" --form "file=@training/output/adapter/$FILE"
+          done
+          echo "Created Workers AI fine-tune: $FINETUNE_ID"
