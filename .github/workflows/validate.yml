@@ -23,7 +23,11 @@ jobs:
           node --check WIDGET/assistant.js
           node --check INTEGRATION/qubira-assistant-widget.js
           node --check LAB/worker.js
+          node --check LAB/retrieval.mjs
+          node --check scripts/source-ingest-gate.mjs
           node --check scripts/export-training-candidates.mjs
+      - name: Audit registered source intake policy
+        run: node scripts/source-ingest-gate.mjs
       - name: Check NERVE capability registry syntax
         run: node --check ENGINE/capability-registry.js
       - name: Check assistant and Worker JavaScript syntax
