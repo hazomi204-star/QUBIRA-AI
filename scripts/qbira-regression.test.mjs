@@ -21,3 +21,18 @@ test("page companion requires explicit opt-in and excludes sensitive routes", as
   assert.match(source, /page_context:pageContext\(\)/);
   assert.match(source, /const currentHeading=\(\)=>/);
 });
+
+test("chat page context uses the query-free path and redacts current headings on sensitive routes", async () => {
+  const source = await readFile(new URL("../LAB/worker.js", import.meta.url), "utf8");
+  assert.match(source, /currentHeading=sensitivePage\?"":safeContext\(d\.current_heading,120\)/);
+  assert.match(source, /pagePath\+"\\nموضع التمرير:/);
+  assert.doesNotMatch(source, /String\(d\.page_path\|\|"\/"\)\+"\\nموضع التمرير:/);
+});
+
+test("curation screens reference metadata and excludes sensitive page paths", async () => {
+  const source = await readFile(new URL("../LAB/worker.js", import.meta.url), "utf8");
+  assert.match(source, /sensitiveCandidatePath=/);
+  assert.match(source, /refsJson=JSON\.stringify\(refs\)/);
+  assert.match(source, /secretLike\(refsJson\).*personalLike\(refsJson\)/);
+  assert.match(source, /safeContext\(String\(d\.page_path\|\|"\/"\)\.split\("\?"\)\[0\],200\)/);
+});
