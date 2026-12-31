@@ -47,16 +47,23 @@ def main():
             text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=False)
         else:
             text = "\\n".join(f'{m["role"].upper()}: {m["content"]}' for m in messages) + tokenizer.eos_token
-        return {"text": text}
+        prompt_messages = messages[:-1]
+        if hasattr(tokenizer, "apply_chat_template") and tokenizer.chat_template:
+            prompt_text = tokenizer.apply_chat_template(prompt_messages, tokenize=False, add_generation_prompt=True)
+        else:
+            prompt_text = "\n".join(str(m["role"]).upper() + ": " + str(m["content"]) for m in prompt_messages) + "\nASSISTANT:"
+        return {"text": text, "prompt_text": prompt_text}
 
     dataset = dataset.map(render)
 
     def tokenize(batch):
         encoded = tokenizer(batch["text"], truncation=True, max_length=args.max_length, padding="max_length")
-        encoded["labels"] = [
-            [token if mask else -100 for token, mask in zip(ids, attention)]
-            for ids, attention in zip(encoded["input_ids"], encoded["attention_mask"])
-        ]
+        prompt_encoded = tokenizer(batch["prompt_text"], truncation=True, max_length=args.max_length, padding=False)
+        labels = []
+        for ids, attention, prompt_ids in zip(encoded["input_ids"], encoded["attention_mask"], prompt_encoded["input_ids"]):
+            prompt_length = min(len(prompt_ids), len(ids))
+            labels.append([token if (position >= prompt_length and mask) else -100 for position, (token, mask) in enumerate(zip(ids, attention))])
+        encoded["labels"] = labels
         return encoded
 
     tokenized = dataset.map(tokenize, batched=True, remove_columns=dataset["train"].column_names)
