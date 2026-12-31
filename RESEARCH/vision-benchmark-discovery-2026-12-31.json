@@ -107,5 +107,29 @@
     "text in natural scenes",
     "multidisciplinary visual reasoning"
   ],
-  "evaluation_policy": "Use a held-out evaluation split; do not train on benchmark evaluation/test rows. Record the exact dataset revision, license, source attribution and sample IDs before any download."
+  "evaluation_policy": "Use a held-out evaluation split; do not train on benchmark evaluation/test rows. Record the exact dataset revision, license, source attribution and sample IDs before any download.",
+  "record_id": "qubira.research.vision-benchmarks.2026-12-31",
+  "record_type": "vision_benchmark_metadata_scan",
+  "title": "QUBIRA visual benchmark discovery and license review",
+  "status": "observed",
+  "summary": "Metadata-only scan of six public Hugging Face image and document benchmark repositories. Three declare Apache-2.0 or MIT, one declares GPL-3.0 with sparse metadata, and two have no repository license field confirmed. No dataset rows or images were downloaded and none are approved for training.",
+  "owner_scope": "QUBIRA AI visual evaluation research",
+  "confidence": 0.9,
+  "observed_at": "2026-12-31T14:35:00Z",
+  "source_ids": [
+    "hf-mmmu-dataset",
+    "hf-mmmu-pro-dataset",
+    "hf-docvqa-dataset",
+    "hf-chartqa-dataset",
+    "hf-ai2d-dataset",
+    "hf-textvqa-dataset"
+  ],
+  "tags": [
+    "qubira",
+    "vision",
+    "multimodal",
+    "dataset-discovery",
+    "license-review",
+    "evaluation"
+  ]
 }
