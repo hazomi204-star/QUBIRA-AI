@@ -125,7 +125,11 @@ export function rankKnowledge(records, query, context = "", limit = 4) {
       const lengthNorm = 1 - b + b * (doc.bodyLength / averageLength);
       const saturation = (weightedTf * (k1 + 1)) / (weightedTf + k1 * lengthNorm);
       score += idf * saturation * queryWeight;
-      if (base.includes(term)) matched.add(term);
+      for (const queryTerm of base) {
+        if (term === queryTerm || (ALIASES.get(queryTerm) || []).includes(term)) {
+          matched.add(queryTerm);
+        }
+      }
     }
 
     if (normalized.length >= 5 && doc.joined.includes(normalized)) score += 4.2;
