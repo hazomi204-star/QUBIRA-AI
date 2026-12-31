@@ -20,6 +20,8 @@ jobs:
         run: node scripts/validate.mjs
       - name: Check widget JavaScript syntax
         run: node --check WIDGET/assistant.js
+          node --check INTEGRATION/qubira-assistant-widget.js
+          node --check LAB/worker.js
       - name: Check NERVE capability registry syntax
         run: node --check ENGINE/capability-registry.js
       - name: Check assistant and Worker JavaScript syntax
