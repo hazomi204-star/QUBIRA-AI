@@ -1,0 +1,99 @@
+name: Train QUBIRA LoRA adapter
+
+on:
+  workflow_dispatch:
+    inputs:
+      model_id:
+        description: "Exact compatible Hugging Face base checkpoint"
+        required: true
+        type: string
+      epochs:
+        description: "Training epochs"
+        required: true
+        default: "2"
+        type: string
+      upload_to_cloudflare:
+        description: "Create and upload a Workers AI fine-tune (requires Cloudflare secrets)"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qubira-lora-training
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: [self-hosted, linux, x64, gpu]
+    timeout-minutes: 720
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build pinned candidate corpus
+        run: node scripts/ingest-natural-instructions.mjs
+      - name: Prepare deduplicated task-level splits
+        run: node scripts/prepare-sft-dataset.mjs artifacts/natural-instructions-sft-candidates.jsonl artifacts/sft
+      - name: Install training dependencies
+        run: python -m pip install -r training/requirements.txt
+      - name: Train LoRA adapter
+        run: python training/train_lora.py --model-id "${{ inputs.model_id }}" --epochs "${{ inputs.epochs }}"
+      - name: Generate held-out test predictions
+        run: python training/evaluate_lora.py --model-id "${{ inputs.model_id }}"
+      - name: Validate adapter files and size
+        run: |
+          test -s training/output/adapter/adapter_config.json
+          test -s training/output/adapter/adapter_model.safetensors
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("training/output/adapter")
+          c=json.loads((p/"adapter_config.json").read_text())
+          w=p/"adapter_model.safetensors"
+          assert c.get("model_type") in {"llama","mistral","gemma"}, f"Unsupported model_type: {c.get('model_type')}"
+          assert int(c.get("r", 999)) <= 32, "LoRA rank exceeds documented limit"
+          assert w.stat().st_size < 300 * 1024 * 1024, "Adapter exceeds Cloudflare's 300MB limit"
+          print(json.dumps({"model_type":c["model_type"],"rank":c["r"],"adapter_bytes":w.stat().st_size}))
+          PY
+      - name: Upload adapter artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: qubira-lora-adapter-${{ github.run_id }}
+          path: |
+            training/output/adapter/adapter_config.json
+            training/output/adapter/adapter_model.safetensors
+            training/output/adapter/evaluation.json
+            training/output/adapter/test-generations.jsonl
+            artifacts/sft/manifest.json
+          retention-days: 14
+      - name: Create Workers AI fine-tune and upload adapter
+        if: inputs.upload_to_cloudflare
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_MODEL: "@cf/mistral/mistral-7b-instruct-v0.2-lora"
+        run: |
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          test -n "$CLOUDFLARE_API_TOKEN"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          config=json.loads(Path("training/output/adapter/adapter_config.json").read_text())
+          assert config.get("model_type") == "mistral", "This upload route is pinned to Mistral architecture."
+          assert "${{ inputs.model_id }}" == "mistralai/Mistral-7B-Instruct-v0.2", "Upload is pinned to the exact Mistral 7B v0.2 checkpoint."
+          assert int(config.get("r", 99)) <= 32, "Unsupported LoRA rank."
+          PY
+          CREATE=$(curl --fail-with-body --silent --show-error "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/finetunes" --request POST --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" --header "Content-Type: application/json" --data "{\"model\":\"$CF_MODEL\",\"name\":\"qubira-nerve-${{ github.run_id }}\",\"description\":\"QUBIRA NERVE reviewed SFT LoRA adapter\"}")
+          FINETUNE_ID=$(echo "$CREATE" | jq -r '.result.id // empty')
+          test -n "$FINETUNE_ID"
+          for FILE in adapter_config.json adapter_model.safetensors; do
+            curl --fail-with-body --silent --show-error "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/finetunes/$FINETUNE_ID/finetune-assets/" --request POST --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" --form "file_name=$FILE" --form "file=@training/output/adapter/$FILE"
+          done
+          echo "Created Workers AI fine-tune: $FINETUNE_ID"

@@ -1,0 +1,15 @@
+name = "qubera-assistant-preview"
+main = "WORKER/index.js"
+compatibility_date = "2026-12-30"
+workers_dev = true
+
+[ai]
+binding = "AI"
+
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "78124509"
+
+[ratelimits.simple]
+limit = 20
+period = 60

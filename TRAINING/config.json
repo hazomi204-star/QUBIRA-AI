@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "supervised fine-tuning data preparation",
+  "status": "dataset_preparation_only",
+  "format": "jsonl_chat_messages",
+  "language": "ar",
+  "base_model": null,
+  "training_backend": null,
+  "examples_file": "TRAINING/sft-seed.jsonl",
+  "evaluation_split_required": true,
+  "safety_requirements": [
+    "remove secrets and personal data",
+    "deduplicate near-identical samples",
+    "verify every factual answer against current first-party sources",
+    "split train validation and test by topic",
+    "evaluate Arabic and English separately",
+    "run prompt-injection and secret-leakage tests"
+  ],
+  "training_requirements": [
+    "select a compatible open-weight model and license",
+    "confirm hardware and memory requirements",
+    "configure tokenizer and chat template",
+    "run a small pilot before full fine-tuning",
+    "save checkpoints and training metrics",
+    "compare against baseline before deployment"
+  ],
+  "note": "Configuration prepares reviewable datasets only. Natural Instructions review corpus is explicitly excluded from weight training until human and license review, dataset splits, and evaluation are complete. No training run or weight update is implied.",
+  "review_corpora": [
+    {
+      "file": "TRAINING/natural-instructions-review.jsonl",
+      "source": "allenai/natural-instructions",
+      "source_commit": "55a365637381ce7f3748fa2eac7aef1a113bbb82",
+      "records": 85,
+      "status": "review_only",
+      "training_eligible": false,
+      "license_policy": "preserve task-level CC BY 4.0, CC BY-SA 4.0 and Apache 2.0 distinctions; verify upstream dataset and share-alike obligations before training"
+    }
+  ]
+}

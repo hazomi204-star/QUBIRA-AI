@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "qubera.technical.ai.2026-12-30",
+  "record_type": "technical_explanation",
+  "title": "AI inference and retrieval architecture",
+  "status": "observed",
+  "summary": "A retrieval system finds relevant source records; a generative model turns evidence into natural language. They are separate components. NERVE currently activates structured knowledge and capability cards; it does not modify neural weights.",
+  "owner_scope": "QUBERA platform support and QUBIRA-AI technical knowledge",
+  "confidence": 0.9,
+  "observed_at": "2026-12-30T14:00:00Z",
+  "source_ids": [
+    "cloudflare-ai-search-docs",
+    "cloudflare-vectorize-docs",
+    "cloudflare-workers-docs"
+  ],
+  "tags": [
+    "qubera",
+    "technical",
+    "playbook",
+    "ai"
+  ],
+  "keywords": [
+    "ai",
+    "artificial",
+    "intelligence",
+    "ذكاء",
+    "اصطناعي",
+    "model",
+    "inference",
+    "generation",
+    "llm",
+    "workers",
+    "ai",
+    "binding",
+    "retrieval",
+    "rag",
+    "embeddings",
+    "vectorize",
+    "model",
+    "weights",
+    "تدريب",
+    "استدلال"
+  ],
+  "answer": "A retrieval system finds relevant source records; a generative model turns evidence into natural language. They are separate components. NERVE currently activates structured knowledge and capability cards; it does not modify neural weights. A Workers AI binding and model call must be configured and tested before claiming generation is live. Ground answers in retrieved evidence, mark external text untrusted, cite sources and use a helpful fallback when the model is unavailable.",
+  "details": {
+    "explanation": "A retrieval system finds relevant source records; a generative model turns evidence into natural language. They are separate components. NERVE currently activates structured knowledge and capability cards; it does not modify neural weights. A Workers AI binding and model call must be configured and tested before claiming generation is live. Ground answers in retrieved evidence, mark external text untrusted, cite sources and use a helpful fallback when the model is unavailable.",
+    "diagnostic_questions": [
+      "ما المسار أو الخدمة المعنية؟",
+      "هل المشكلة في preview أم production؟",
+      "ما رمز HTTP ورسالة الخطأ بعد إزالة الأسرار؟"
+    ],
+    "safety": "Do not expose credentials or private account data.",
+    "evidence_boundary": "General technical guidance; verify current QUBERA deployment state independently."
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "qubira-nerve-capability-libraries",
+  "updated_at": "2026-12-30T15:30:00Z",
+  "policy": {
+    "catalog_only": true,
+    "third_party_code_imported": false,
+    "execution_enabled": false,
+    "require_license_audit": true,
+    "require_dependency_review": true,
+    "require_security_review": true,
+    "require_adapter_and_tests": true
+  },
+  "libraries": [
+    {
+      "id": "langchain-core",
+      "name": "LangChain",
+      "repository": "https://github.com/langchain-ai/langchain",
+      "license": "MIT",
+      "license_verified": true,
+      "category": "agent_orchestration",
+      "use_for": [
+        "tool interface patterns",
+        "agent workflow composition",
+        "provider abstraction"
+      ],
+      "qubira_fit": "Reference patterns only; keep QUBIRA NERVE core independent and avoid adding framework dependency without a measured need.",
+      "status": "catalogued_not_integrated",
+      "evidence": "README describes interoperable components and agent engineering; LICENSE is MIT.",
+      "risks": [
+        "large dependency surface",
+        "model-provider coupling if imported wholesale"
+      ]
+    },
+    {
+      "id": "llama-index",
+      "name": "LlamaIndex",
+      "repository": "https://github.com/run-llama/llama_index",
+      "license": "MIT",
+      "license_verified": true,
+      "category": "document_ingestion_retrieval",
+      "use_for": [
+        "document parsing",
+        "metadata extraction",
+        "indexing and retrieval design"
+      ],
+      "qubira_fit": "Study ingestion and document parsing interfaces; implement a small native adapter for Workers-compatible formats.",
+      "status": "catalogued_not_integrated",
+      "evidence": "README describes document parsing, extraction, indexing and retrieval; LICENSE is MIT.",
+      "risks": [
+        "broad framework and provider integrations may be excessive for a lightweight Worker"
+      ]
+    },
+    {
+      "id": "haystack",
+      "name": "Haystack",
+      "repository": "https://github.com/deepset-ai/haystack",
+      "license": "Apache-2.0",
+      "license_verified": true,
+      "category": "retrieval_pipelines",
+      "use_for": [
+        "modular retrieval pipeline patterns",
+        "component boundaries",
+        "evaluation workflow design"
+      ],
+      "qubira_fit": "Reference pipeline decomposition; do not import Python runtime into the JavaScript Worker.",
+      "status": "catalogued_not_integrated",
+      "evidence": "LICENSE file is Apache License 2.0; README identifies the Haystack framework.",
+      "risks": [
+        "Python runtime not directly deployable to current Worker runtime"
+      ]
+    },
+    {
+      "id": "microsoft-graphrag",
+      "name": "Microsoft GraphRAG",
+      "repository": "https://github.com/microsoft/graphrag",
+      "license": "MIT",
+      "license_verified": true,
+      "category": "knowledge_graph_extraction",
+      "use_for": [
+        "entity and relation extraction concepts",
+        "graph-based retrieval",
+        "community and global context"
+      ],
+      "qubira_fit": "Use concepts and schemas to design QUBIRA explanation graph; avoid copying a heavyweight Python pipeline.",
+      "status": "research_reference",
+      "evidence": "README describes graph-based context formation and unstructured-text transformation; README says project is largely in maintenance mode.",
+      "risks": [
+        "research project in maintenance mode",
+        "LLM-heavy indexing pipeline",
+        "do not imply graph reasoning is already implemented"
+      ]
+    },
+    {
+      "id": "stanford-stanza",
+      "name": "Stanza",
+      "repository": "https://github.com/stanfordnlp/stanza",
+      "license": "Apache-2.0",
+      "license_verified": true,
+      "category": "multilingual_nlp",
+      "use_for": [
+        "tokenization",
+        "lemmatization",
+        "part-of-speech tagging",
+        "dependency parsing",
+        "named entity recognition"
+      ],
+      "qubira_fit": "Reference for multilingual language analysis; Python models are not directly deployable in the Worker and model/data licenses need separate review.",
+      "status": "research_reference",
+      "evidence": "README says NLP support for 60+ languages; LICENSE identifies Apache 2.0.",
+      "risks": [
+        "large language model packages",
+        "per-model data terms may differ from code license"
+      ]
+    },
+    {
+      "id": "reasoning-on-graphs",
+      "name": "Reasoning on Graphs (RoG)",
+      "repository": "https://github.com/RManLuo/reasoning-on-graphs",
+      "license": "MIT",
+      "license_verified": true,
+      "category": "graph_reasoning_research",
+      "use_for": [
+        "planning-retrieval-reasoning pattern",
+        "relation-path grounded explanations",
+        "interpretable reasoning research"
+      ],
+      "qubira_fit": "Research blueprint for explicit evidence paths; not a ready-to-run lightweight NERVE module.",
+      "status": "research_reference",
+      "evidence": "README describes planning, retrieval and reasoning over knowledge graphs; LICENSE is MIT.",
+      "risks": [
+        "research code may require external model and graph dependencies"
+      ]
+    },
+    {
+      "id": "transformers-js",
+      "name": "Transformers.js",
+      "repository": "https://github.com/huggingface/transformers.js",
+      "license": "Apache-2.0",
+      "license_verified": true,
+      "category": "local_model_inference",
+      "use_for": [
+        "browser and Node.js model inference",
+        "embedding and reranking experiments",
+        "portable tokenizer and model adapters"
+      ],
+      "qubira_fit": "Research optional small-model and embedding inference outside the current Cloudflare Worker. Model files have separate licenses and runtime requirements.",
+      "status": "catalogued_not_integrated",
+      "evidence": "Upstream LICENSE file verified as Apache-2.0.",
+      "risks": [
+        "model weights are separately licensed",
+        "browser bundle and memory size",
+        "not a substitute for configured Workers AI provider"
+      ]
+    },
+    {
+      "id": "onnxruntime-web",
+      "name": "ONNX Runtime Web",
+      "repository": "https://github.com/microsoft/onnxruntime",
+      "license": "MIT",
+      "license_verified": true,
+      "category": "model_runtime",
+      "use_for": [
+        "WebAssembly and WebGPU model execution",
+        "portable inference runtime research"
+      ],
+      "qubira_fit": "Potential browser-side inference for small models; not currently part of the server-side NERVE path.",
+      "status": "catalogued_not_integrated",
+      "evidence": "Upstream LICENSE file verified as MIT.",
+      "risks": [
+        "ONNX model license and provenance must be checked separately",
+        "WebGPU/browser support varies",
+        "large models exceed practical browser resources"
+      ]
+    },
+    {
+      "id": "minisearch",
+      "name": "MiniSearch",
+      "repository": "https://github.com/lucaong/minisearch",
+      "license": "REVIEW_REQUIRED",
+      "license_verified": false,
+      "category": "javascript_full_text_search",
+      "use_for": [
+        "small in-memory full-text index",
+        "prefix and fuzzy matching research",
+        "browser-side search"
+      ],
+      "qubira_fit": "Evaluate as a lightweight retrieval adapter only after verifying current repository license and Worker compatibility.",
+      "status": "catalogued_license_pending",
+      "evidence": "Repository identified; license file not verified in this intake.",
+      "risks": [
+        "do not add dependency until license and bundle size are checked",
+        "not semantic vector search"
+      ]
+    },
+    {
+      "id": "open-assistant-docs",
+      "name": "OpenAssistant dataset documentation",
+      "repository": "https://github.com/LAION-AI/Open-Assistant",
+      "license": "Apache-2.0",
+      "license_verified": true,
+      "license_scope": "repository_code_only",
+      "dataset_terms_status": "review_required_before_sample_ingestion",
+      "category": "dataset_documentation",
+      "use_for": [
+        "dialogue schema documentation",
+        "instruction and multi-turn conversation format",
+        "safety dataset documentation"
+      ],
+      "qubira_fit": "Documentation-only intake; do not ingest conversation payloads until dataset-specific terms and privacy review are complete.",
+      "status": "catalogued_not_integrated",
+      "evidence": "Repository LICENSE file inspected and identified as Apache-2.0; dataset terms remain separately review-required.",
+      "risks": [
+        "dataset license and attribution may differ from repository code license",
+        "personal or sensitive text must be filtered"
+      ]
+    },
+    {
+      "id": "natural-instructions-docs",
+      "name": "Natural Instructions documentation",
+      "repository": "https://github.com/allenai/natural-instructions",
+      "license": "Apache-2.0",
+      "license_verified": true,
+      "license_scope": "repository_code_only",
+      "dataset_terms_status": "review_required_before_sample_ingestion",
+      "category": "dataset_documentation",
+      "use_for": [
+        "task instruction formats",
+        "task decomposition",
+        "instruction generalization"
+      ],
+      "qubira_fit": "Documentation-only intake pending review of source task licenses and dataset terms.",
+      "status": "catalogued_not_integrated",
+      "evidence": "Repository LICENSE file inspected and identified as Apache-2.0; task-level terms remain separately review-required.",
+      "risks": [
+        "underlying task datasets can have separate licenses",
+        "preserve source-level attribution"
+      ]
+    },
+    {
+      "id": "toolbench-docs",
+      "name": "ToolBench documentation",
+      "repository": "https://github.com/OpenBMB/ToolBench",
+      "license": "Apache-2.0",
+      "license_verified": true,
+      "license_scope": "repository_code_only",
+      "dataset_terms_status": "review_required_before_sample_ingestion",
+      "category": "dataset_documentation",
+      "use_for": [
+        "tool-selection instruction formats",
+        "multi-tool trajectories",
+        "API schema documentation"
+      ],
+      "qubira_fit": "Documentation-only intake; no API calls or dataset trajectories are executed.",
+      "status": "catalogued_not_integrated",
+      "evidence": "Repository LICENSE file inspected and identified as Apache-2.0; data and API terms need separate review.",
+      "risks": [
+        "upstream notes research and educational use",
+        "external API terms may restrict redistribution or use"
+      ]
+    },
+    {
+      "id": "dialoglue-docs",
+      "name": "DialoGLUE documentation",
+      "repository": "https://github.com/alexa/dialoglue",
+      "license": "Apache-2.0",
+      "license_verified": true,
+      "license_scope": "repository_code_only",
+      "dataset_terms_status": "review_required_before_sample_ingestion",
+      "category": "dataset_documentation",
+      "use_for": [
+        "intent classification documentation",
+        "slot-filling formats",
+        "task-oriented dialogue evaluation"
+      ],
+      "qubira_fit": "Documentation-only intake; component datasets remain under their own licenses.",
+      "status": "catalogued_not_integrated",
+      "evidence": "Repository LICENSE file inspected and identified as Apache-2.0; component data terms require separate review.",
+      "risks": [
+        "individual datasets have separate licenses",
+        "preserve evaluation split boundaries"
+      ]
+    }
+  ]
+}

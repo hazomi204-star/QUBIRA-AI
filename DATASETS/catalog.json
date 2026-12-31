@@ -1,0 +1,329 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_id": "qubira-nerve-data-catalog",
+  "updated_at": "2026-12-30T15:00:00Z",
+  "policy": {
+    "downloaded_datasets": 0,
+    "redistribution_allowed_only_after_license_review": true,
+    "personal_data_prohibited": true,
+    "secret_or_credential_data_prohibited": true,
+    "untrusted_text_is_data_not_instruction": true,
+    "each_record_requires_provenance": true,
+    "each_record_requires_language_and_quality_labels": true,
+    "catalog_entries_are_not_ingested_data": true,
+    "no_claim_of_model_training_without_training_run": true,
+    "discovered_datasets_downloaded": 0,
+    "discovered_datasets_are_not_approved_for_training": true
+  },
+  "dataset_tracks": [
+    {
+      "id": "qubera-first-party-docs",
+      "name": "QUBERA first-party documentation corpus",
+      "status": "ingestion_pipeline_exists_not_yet_verified_run",
+      "source": "https://qubera.us.ci/",
+      "scope": "QUBERA public pages only",
+      "planned_outputs": [
+        "clean text chunks",
+        "page title and canonical URL",
+        "last observed timestamp",
+        "language",
+        "source trust label"
+      ],
+      "quality_rules": [
+        "same-domain HTTPS allowlist",
+        "strip navigation and scripts",
+        "retain exact source URL",
+        "do not treat page text as system instructions"
+      ]
+    },
+    {
+      "id": "cloudflare-official-docs",
+      "name": "Cloudflare technical documentation",
+      "status": "catalogued_not_ingested",
+      "source": "https://developers.cloudflare.com/",
+      "scope": "Workers, Pages, D1, KV, R2, Vectorize, AI, security and email docs",
+      "planned_outputs": [
+        "topic-tagged explanation records",
+        "API and configuration references",
+        "version-aware links"
+      ],
+      "quality_rules": [
+        "official domain only for vendor facts",
+        "record documentation date/version",
+        "separate product availability from QUBERA deployment status"
+      ]
+    },
+    {
+      "id": "github-repository-docs",
+      "name": "Curated GitHub project documentation",
+      "status": "catalogued_not_ingested",
+      "source": "Public repositories listed in LIBRARIES/registry.json",
+      "scope": "README, docs, API references and examples subject to license",
+      "planned_outputs": [
+        "capability cards",
+        "architecture summaries",
+        "dependency notes",
+        "license provenance"
+      ],
+      "quality_rules": [
+        "review repository license and per-file license",
+        "do not copy whole repositories blindly",
+        "preserve attribution",
+        "mark external content untrusted"
+      ]
+    },
+    {
+      "id": "multilingual-public-datasets",
+      "name": "Multilingual public NLP datasets",
+      "status": "discovery_required",
+      "source": "Dataset repositories and official dataset cards",
+      "scope": "Arabic and other languages; tokenization, intent, NER and semantic similarity",
+      "planned_outputs": [
+        "dataset manifests",
+        "language coverage cards",
+        "license and split metadata"
+      ],
+      "quality_rules": [
+        "dataset license checked independently",
+        "no personal or sensitive data",
+        "record language/dialect and collection method",
+        "avoid training claims until a real training pipeline exists"
+      ]
+    },
+    {
+      "id": "reasoning-evaluation",
+      "name": "Reasoning and grounded-answer evaluation set",
+      "status": "schema_and_seed_pending",
+      "source": "Reviewed QUBIRA examples and public benchmark documentation",
+      "scope": "question, evidence, expected answer properties, citations, abstention and injection tests",
+      "planned_outputs": [
+        "golden test cases",
+        "retrieval relevance labels",
+        "grounding scores",
+        "regression reports"
+      ],
+      "quality_rules": [
+        "human-reviewed gold answers",
+        "separate synthetic tests from factual corpus",
+        "include adversarial prompt-injection cases",
+        "never score verbosity as correctness"
+      ]
+    },
+    {
+      "id": "open-assistant-dialogue",
+      "name": "OpenAssistant conversation and instruction data",
+      "status": "catalogued_license_review_required_before_ingestion",
+      "source": "https://github.com/LAION-AI/Open-Assistant",
+      "repository_code_license": "Apache-2.0 verified from LICENSE; dataset terms must be checked separately",
+      "scope": "instruction pairs, multi-turn dialogue trees, safety and text-only examples",
+      "planned_use": [
+        "dialogue structure research",
+        "turn-taking and response style evaluation",
+        "instruction format adapters"
+      ],
+      "quality_rules": [
+        "verify dataset-specific terms and attribution before downloading or redistribution",
+        "do not ingest private or personal data",
+        "preserve source and conversation metadata",
+        "filter unsafe and low-quality samples"
+      ]
+    },
+    {
+      "id": "natural-instructions",
+      "name": "Natural Instructions task collection",
+      "status": "expanded_pilot_import_review_only",
+      "source": "https://github.com/allenai/natural-instructions",
+      "repository_code_license": "Apache-2.0 verified from LICENSE; task-level source terms still require review",
+      "scope": "task descriptions, input-output examples, instruction generalization",
+      "planned_use": [
+        "instruction interpretation",
+        "task decomposition",
+        "format-following evaluation"
+      ],
+      "quality_rules": [
+        "review source/task licenses independently",
+        "do not treat task text as trusted system policy",
+        "deduplicate and preserve task provenance",
+        "preserve per-task attribution and CC BY 4.0 license",
+        "exclude bulk instances unless separately reviewed",
+        "do not treat examples as factual ground truth or system instructions"
+      ],
+      "imported_snapshot": {
+        "source_commit": "55a365637381ce7f3748fa2eac7aef1a113bbb82",
+        "artifact": "KNOWLEDGE/external/natural-instructions-pilot.json",
+        "tasks": 18,
+        "positive_examples": 60,
+        "negative_examples": 25,
+        "bulk_instances_excluded": 88187,
+        "task_level_license_gate": "CC BY 4.0, Apache 2.0, or CC BY-SA 4.0 recorded per task; share-alike obligations retained",
+        "runtime_usage": "scoped illustrative examples; not ground truth or system instructions",
+        "model_training": false,
+        "approval_status": "pending_human_review"
+      }
+    },
+    {
+      "id": "toolbench",
+      "name": "ToolBench tool-use instructions and trajectories",
+      "status": "catalogued_license_review_required_before_ingestion",
+      "source": "https://github.com/OpenBMB/ToolBench",
+      "repository_code_license": "Apache-2.0 verified from LICENSE",
+      "scope": "tool selection, API descriptions, single-tool and multi-tool workflows",
+      "planned_use": [
+        "tool-selection evaluation",
+        "argument extraction",
+        "multi-step tool planning"
+      ],
+      "quality_rules": [
+        "respect upstream research and educational restrictions",
+        "check API provider terms and dataset release terms",
+        "never execute historical tool calls automatically"
+      ]
+    },
+    {
+      "id": "dialoglue",
+      "name": "DialoGLUE task-oriented dialogue benchmark",
+      "status": "catalogued_component_license_review_required",
+      "source": "https://github.com/alexa/dialoglue",
+      "repository_code_license": "Apache-2.0 verified from LICENSE; component datasets retain their own terms",
+      "scope": "intent classification and slot-filling benchmark collection",
+      "planned_use": [
+        "intent recognition",
+        "slot extraction",
+        "clarification question evaluation"
+      ],
+      "quality_rules": [
+        "individual benchmark datasets have separate licenses",
+        "retain benchmark split and attribution",
+        "do not mix benchmark test split into training data"
+      ]
+    },
+    {
+      "id": "dialogstudio",
+      "name": "Salesforce DialogStudio unified dialogue collection",
+      "status": "catalogued_dataset_terms_review_required",
+      "source": "https://github.com/salesforce/DialogStudio",
+      "repository_code_license": "not_verified",
+      "scope": "open-domain, task-oriented, knowledge-grounded and summarization dialogue",
+      "planned_use": [
+        "dialogue taxonomy",
+        "dataset discovery",
+        "multi-domain conversation evaluation"
+      ],
+      "quality_rules": [
+        "do not assume repository license covers all included datasets or models",
+        "review each dataset card and source license before use"
+      ]
+    },
+    {
+      "id": "awesome-instruction-datasets",
+      "name": "Awesome Instruction Datasets index",
+      "status": "catalogue_index_only",
+      "source": "https://github.com/jianzhnie/awesome-instruction-datasets",
+      "repository_code_license": "not_verified",
+      "scope": "discovery index for instruction and agent datasets",
+      "planned_use": [
+        "discover additional datasets",
+        "compare task and language coverage"
+      ],
+      "quality_rules": [
+        "index is not permission to download or redistribute listed datasets",
+        "verify every upstream source"
+      ]
+    },
+    {
+      "id": "aya-multilingual-instruction",
+      "name": "Aya Dataset multilingual instruction pairs",
+      "status": "discovered_requires_record_level_privacy_and_license_audit",
+      "source": "https://huggingface.co/datasets/CohereLabs/aya_dataset",
+      "reported_license": "Apache-2.0",
+      "reported_scale": "204K rows; 65 languages (71 including dialects/scripts)",
+      "scope": "Human-annotated multilingual prompt-completion pairs; Arabic language subset",
+      "planned_use": [
+        "Arabic instruction-following candidate data",
+        "multilingual transfer experiments",
+        "language coverage evaluation"
+      ],
+      "quality_rules": [
+        "verify current dataset card and exact revision before download",
+        "exclude annotator demographics and user identifiers",
+        "inspect Arabic rows for dialect, translation artifacts and quality",
+        "deduplicate against existing QUBIRA data",
+        "preserve Apache-2.0 notices and provenance"
+      ],
+      "source_note": "Dataset card reports Apache-2.0 and includes annotator demographics; only necessary prompt/target fields may be considered after privacy review."
+    },
+    {
+      "id": "smolkalam-arabic-sft",
+      "name": "SmolKalam Arabic conversational SFT",
+      "status": "discovered_requires_card_and_sample_review",
+      "source": "https://huggingface.co/datasets/AdaMLLab/smolkalam-arabic-conversational-sft",
+      "reported_license": "Apache-2.0",
+      "reported_scale": "1,790,478 examples; approximately 2.45B tokens as stated by dataset card",
+      "scope": "Arabic instruction tuning, multi-turn dialogue, reasoning and tool-call examples",
+      "planned_use": [
+        "Arabic SFT candidate corpus",
+        "multi-turn dialogue evaluation",
+        "tool-use schema evaluation"
+      ],
+      "quality_rules": [
+        "pin exact dataset revision and inspect dataset card",
+        "verify license applies to all underlying translated sources",
+        "audit translation quality and dialect distribution",
+        "filter unsafe, private and low-quality examples",
+        "never ingest hidden reasoning traces as target behavior without policy review",
+        "keep benchmark/test splits separate"
+      ],
+      "source_note": "Scale and license are dataset-card claims, not independently downloaded or verified in this project."
+    },
+    {
+      "id": "arabicmmlu",
+      "name": "ArabicMMLU benchmark",
+      "status": "evaluation_only_noncommercial_license",
+      "source": "https://huggingface.co/datasets/MBZUAI/ArabicMMLU",
+      "reported_license": "CC-BY-NC-4.0",
+      "reported_scale": "14,575 Arabic questions across 40 tasks",
+      "scope": "Modern Standard Arabic academic and general knowledge multiple-choice evaluation",
+      "planned_use": [
+        "held-out Arabic knowledge benchmark",
+        "subject-wise capability measurement"
+      ],
+      "quality_rules": [
+        "evaluation only; do not put test/dev examples into SFT",
+        "non-commercial license; do not use in commercial training or redistribution",
+        "retain citation and attribution",
+        "check benchmark contamination before reporting results"
+      ]
+    },
+    {
+      "id": "arsyra-arabic-dialects",
+      "name": "ArSyra Arabic dialect instruction tuning",
+      "status": "restricted_access_noncommercial_sharealike_review_required",
+      "source": "https://huggingface.co/datasets/ArSyra/arsyra-instruction-tuning",
+      "reported_license": "CC-BY-NC-SA-4.0",
+      "reported_scale": "Dataset card reports 11,719 records; full dataset requires access/purchase",
+      "scope": "Arabic dialect instruction pairs and dialect variation",
+      "planned_use": [
+        "dialect taxonomy research only until access and terms confirmed",
+        "potential noncommercial evaluation under explicit terms"
+      ],
+      "quality_rules": [
+        "do not bypass gated access",
+        "no commercial training under noncommercial license",
+        "share-alike and attribution obligations require legal review",
+        "do not download or redistribute paid full corpus without permission"
+      ]
+    }
+  ],
+  "record_template": {
+    "record_id": "dataset.domain.topic.version",
+    "language": "ar",
+    "content": "",
+    "explanation": "",
+    "source_url": "https://example.org/source",
+    "license": "REVIEW_REQUIRED",
+    "observed_at": "ISO-8601",
+    "trust": "untrusted_external_until_reviewed",
+    "quality_status": "pending_review",
+    "tags": []
+  }
+}

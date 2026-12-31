@@ -1,0 +1,769 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "qubira.site.knowledge.catalog.2026-12-30",
+  "record_type": "site_knowledge_catalog",
+  "title": "QUBERA public site and services knowledge catalog",
+  "status": "observed",
+  "summary": "A source-grounded starter catalog of 30 QUBERA website and service topics. It is not a complete service inventory and does not claim a generative model is connected.",
+  "owner_scope": "QUBERA public website; Cloudflare Worker nova; QUBIRA-AI knowledge project",
+  "confidence": 0.94,
+  "observed_at": "2026-12-30T09:41:41.121Z",
+  "source_ids": [
+    "qubera-live-site",
+    "cloudflare-nova-worker-runtime",
+    "github-nova-repository",
+    "cloudflare-workers-docs",
+    "cloudflare-d1-docs",
+    "cloudflare-kv-docs",
+    "cloudflare-r2-docs",
+    "cloudflare-ai-search-docs",
+    "cloudflare-vectorize-docs",
+    "cloudflare-workers-secrets-docs",
+    "cloudflare-email-service-docs",
+    "github-qubira-ai-repository",
+    "qubera-about-page",
+    "qubera-tools-page",
+    "qubera-sql-page",
+    "qubera-verify-page",
+    "qubera-runtime-page",
+    "qubera-docs-page",
+    "qubera-status-page",
+    "qubera-api-reference",
+    "qubera-sql-examples",
+    "qubera-verify-docs",
+    "qubera-verify-demo",
+    "qubera-privacy-page-live",
+    "qubera-licenses-page"
+  ],
+  "tags": [
+    "qubira",
+    "qubera",
+    "website",
+    "services",
+    "assistant",
+    "retrieval"
+  ],
+  "details": {
+    "evidence_note": "Refresh live observations before operational decisions.",
+    "entries": [
+      {
+        "id": "qubira.about",
+        "title": "QUBERA Technology Group",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "qubira",
+          "qubera",
+          "technology group",
+          "ماذا يقدم الموقع",
+          "خدمات الموقع",
+          "مميزات المنصة",
+          "what does this site offer",
+          "كيوبيرا",
+          "المنصة"
+        ],
+        "answer": "QUBERA Technology Group هي منصة تقنية عربية موحّدة تجمع أدوات الملفات والإنتاجية والبيانات والذكاء الاصطناعي والسحابة والحماية. تعرض الصفحة الرئيسية ستة منتجات بحالات مختلفة؛ لذلك نفرّق دائماً بين المتاح وقيد الدمج وقيد التطوير والمخطط.",
+        "source_ids": [
+          "qubera-live-site"
+        ]
+      },
+      {
+        "id": "qubira.file",
+        "title": "QUBERA FILE",
+        "status": "observed",
+        "confidence": 0.99,
+        "keywords": [
+          "file",
+          "ملفات",
+          "pdf",
+          "word",
+          "docx",
+          "convert",
+          "تحويل وورد",
+          "تحويل المستندات",
+          "بي دي اف",
+          "صور",
+          "فيديو",
+          "صوت",
+          "tools"
+        ],
+        "answer": "QUBERA FILE هو مركز أدوات الملفات على المسار /tools/. يذكر توثيق المنصة 590 أداة ضمن 28 تصنيفاً للـPDF والصور والفيديو والصوت وأدوات المطورين. لكن آخر فحص مباشر لصفحة /tools/ أظهر أن التطبيق لم يكتمل تحميله؛ لذلك لا أؤكد عمل أداة بعينها أو تحويل Word إلى PDF قبل اختبارها من داخل الصفحة.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.accounts",
+        "title": "Accounts and profile",
+        "status": "observed",
+        "confidence": 0.88,
+        "keywords": [
+          "account",
+          "login",
+          "profile",
+          "حساب",
+          "تسجيل الدخول",
+          "كلمة المرور"
+        ],
+        "answer": "تتضمن المنصة صفحات تسجيل الدخول وإنشاء الحساب والملف الشخصي والإعدادات. استخدم صفحات الحساب الرسمية لإدارة بياناتك؛ لا يستطيع المساعد العام عرض بيانات حسابك الخاصة أو تنفيذ تغييرات نيابة عنك.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.worker",
+        "title": "Cloudflare Worker",
+        "status": "observed",
+        "confidence": 0.99,
+        "keywords": [
+          "cloudflare",
+          "worker",
+          "workers",
+          "كلاودفلير",
+          "ووركر"
+        ],
+        "answer": "النطاق qubera.us.ci مرتبط بعامل Cloudflare باسم nova، ويتولى العامل توجيه طلبات الموقع والواجهات الخلفية. هذه معلومة بنيوية من فحص الإعدادات وليست ضماناً بأن كل خدمة فرعية تعمل حالياً.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.d1",
+        "title": "D1 database binding",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "d1",
+          "database",
+          "قاعدة البيانات",
+          "sql"
+        ],
+        "answer": "إعدادات العامل التي فُحصت تتضمن ربط قاعدة Cloudflare D1 باسم DB. لم تُقرأ جداول المستخدمين أو بياناتهم؛ وحالة الاتصال الحالية يجب التحقق منها من صفحة حالة النظام.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime",
+          "cloudflare-d1-docs"
+        ]
+      },
+      {
+        "id": "qubira.kv",
+        "title": "KV binding",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "kv",
+          "key value",
+          "تخزين"
+        ],
+        "answer": "إعدادات العامل التي فُحصت تتضمن مخزن Cloudflare KV باسم KV. لم تُقرأ قيم المخزن أو تُنسخ إلى قاعدة معرفة المساعد.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime",
+          "cloudflare-kv-docs"
+        ]
+      },
+      {
+        "id": "qubira.email",
+        "title": "Email delivery",
+        "status": "observed",
+        "confidence": 0.91,
+        "keywords": [
+          "email",
+          "بريد",
+          "smtp",
+          "verification",
+          "رمز تحقق"
+        ],
+        "answer": "يحتوي مصدر العامل على مسارات اختيارية لإرسال البريد ورموز التحقق، لكن فحص الإعدادات لم يؤكد وجود ربط إرسال بريد فعال. لذلك لا أقول إن رسائل التحقق أو الاسترداد تصل فعلياً قبل اختبار التسليم.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime",
+          "cloudflare-email-service-docs"
+        ]
+      },
+      {
+        "id": "qubira.ai",
+        "title": "AI provider status",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "ai",
+          "ذكاء اصطناعي",
+          "gemini",
+          "grok",
+          "openai",
+          "model",
+          "نموذج"
+        ],
+        "answer": "تظهر QUBERA AI في الصفحة الرئيسية بحالة قيد الدمج. كما أن نسخة المساعد الحالية تعمل باسترجاع معلومات موثقة ولا يوجد في آخر فحص ربط نموذج توليدي فعّال؛ لذلك لا أدّعي أن الدردشة الحالية متصلة بـGemini أو Grok أو نموذج آخر.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime",
+          "cloudflare-workers-docs"
+        ]
+      },
+      {
+        "id": "qubira.knowledge",
+        "title": "External knowledge base",
+        "status": "verified",
+        "confidence": 0.99,
+        "keywords": [
+          "knowledge base",
+          "قاعدة المعرفة",
+          "retrieval",
+          "استرجاع",
+          "rag"
+        ],
+        "answer": "مستودع QUBIRA-AI يحفظ قاعدة معرفة خارجية موثقة وسياسات المساعد واختباراته. هذه الملفات ليست أوزان نموذج لغوي ولا تعني أن نموذجاً أساسياً قد جرى تدريبه أو تغييره.",
+        "source_ids": [
+          "github-qubira-ai-repository"
+        ]
+      },
+      {
+        "id": "qubira.big-corpus",
+        "title": "Large knowledge storage",
+        "status": "proposed",
+        "confidence": 0.98,
+        "keywords": [
+          "3gb",
+          "3 جيجا",
+          "large corpus",
+          "r2",
+          "vectorize",
+          "ai search"
+        ],
+        "answer": "هذه خطة مقترحة لتوسيع قاعدة المعرفة: تخزين الملفات الأصلية في R2، والبيانات الوصفية والإصدارات في D1، ثم تقسيم النصوص وفهرستها واسترجاع المقاطع ذات الصلة عبر AI Search أو Vectorize. هذه بنية مقترحة وليست خدمة تخزين ضخمة مفعّلة حالياً.",
+        "source_ids": [
+          "cloudflare-r2-docs",
+          "cloudflare-ai-search-docs",
+          "cloudflare-vectorize-docs"
+        ]
+      },
+      {
+        "id": "qubira.secrets",
+        "title": "Secret handling",
+        "status": "verified",
+        "confidence": 0.99,
+        "keywords": [
+          "secret",
+          "api key",
+          "مفتاح",
+          "مفاتيح",
+          "token",
+          "password"
+        ],
+        "answer": "يجب حفظ مفاتيح المزودين والرموز السرية في أسرار Worker على الخادم فقط، وعدم وضعها في JavaScript أو HTML العام أو مستودع GitHub. لا ترسل كلمة مرورك أو مفتاح API إلى المساعد.",
+        "source_ids": [
+          "cloudflare-workers-secrets-docs"
+        ]
+      },
+      {
+        "id": "qubira.deploy",
+        "title": "Version and deployment",
+        "status": "verified",
+        "confidence": 0.99,
+        "keywords": [
+          "deploy",
+          "deployment",
+          "نشر",
+          "إصدار",
+          "version"
+        ],
+        "answer": "رفع إصدار جديد من Worker لا يعني أنه أصبح الإصدار النشط على النطاق. يجب اختبار الإصدار أولاً ثم نشره بشكل منفصل، والتحقق من الاستجابة الحية بعد النشر.",
+        "source_ids": [
+          "cloudflare-workers-docs"
+        ]
+      },
+      {
+        "id": "qubira.privacy",
+        "title": "Assistant privacy",
+        "status": "proposed",
+        "confidence": 0.99,
+        "keywords": [
+          "privacy",
+          "خصوصية",
+          "tracking",
+          "تتبع",
+          "chat history"
+        ],
+        "answer": "نسخة المساعد الأولية مصممة للبحث في كتالوج معرفة عام داخل المتصفح، من دون إرسال السؤال إلى نموذج خارجي أو حفظ سجل محادثات. هذه هي آلية النسخة الحالية كما يصفها تصميم المشروع، وليست بديلاً عن سياسة الخصوصية المنشورة.",
+        "source_ids": [
+          "github-qubira-ai-repository"
+        ]
+      },
+      {
+        "id": "qubira.support",
+        "title": "Support and troubleshooting",
+        "status": "proposed",
+        "confidence": 0.99,
+        "keywords": [
+          "support",
+          "دعم",
+          "مشكلة",
+          "خطأ",
+          "error",
+          "bug"
+        ],
+        "answer": "للمساعدة في مشكلة، اذكر اسم الصفحة، والخطوة التي نفذتها، ورسالة الخطأ الظاهرة. لا ترسل كلمة المرور أو رمز التحقق أو مفاتيح API أو ملفات خاصة.",
+        "source_ids": [
+          "github-qubira-ai-repository"
+        ]
+      },
+      {
+        "id": "qubira.github",
+        "title": "GitHub repositories",
+        "status": "verified",
+        "confidence": 0.99,
+        "keywords": [
+          "github",
+          "repository",
+          "مستودع",
+          "جيت هاب"
+        ],
+        "answer": "مستودع QUBIRA-AI مخصص لقاعدة معرفة مساعد QUBERA وسياساته واختباراته. مستودع NOVA مشروع منفصل، ولا ينبغي الخلط بين المشروعين.",
+        "source_ids": [
+          "github-qubira-ai-repository",
+          "github-nova-repository"
+        ]
+      },
+      {
+        "id": "qubira.sql-lab",
+        "title": "SQL data lab",
+        "status": "observed",
+        "confidence": 0.98,
+        "keywords": [
+          "sql",
+          "database lab",
+          "مختبر البيانات",
+          "قواعد البيانات"
+        ],
+        "answer": "مختبر SQL على /sql يشغّل SQLite داخل المتصفح عبر WebAssembly. يمكنك فتح ملفات .db و.sql، وتشغيل الاستعلامات، واستعراض بنية الجداول، والبدء بأمثلة جاهزة، ثم حفظ مشروعك في حسابك أو مشاركته. اختصارات مفيدة: Ctrl/⌘+Enter للتشغيل، Ctrl/⌘+O لفتح ملف، وCtrl/⌘+S للحفظ. بحسب وصف الصفحة، تبقى بيانات الاستعلام محلياً ما لم تحفظها صراحة في حسابك.",
+        "source_ids": [
+          "qubera-sql-page",
+          "qubera-sql-examples",
+          "qubera-docs-page"
+        ]
+      },
+      {
+        "id": "qubira.verify",
+        "title": "Website verification and protection",
+        "status": "observed",
+        "confidence": 0.98,
+        "keywords": [
+          "verify",
+          "verification",
+          "حماية",
+          "التحقق",
+          "captcha",
+          "challenge"
+        ],
+        "answer": "صفحة /verify تعرض نظام CAPTCHA بإثبات العمل: يطلب الودجت تحدياً، يحلّه المتصفح في الخلفية، ثم يستبدل الحل برمز تحقق أحادي الاستخدام. يرسل خادم موقعك الرمز إلى /api/verify/siteverify باستخدام سرّ المفتاح. توجد وثائق للمطورين وتجربة حية، لكن تشغيل التجربة يحتاج مفتاح موقع من حساب مسجل الدخول. لا أصف النظام بأنه حماية مكتملة قبل اختبار أمني مستقل.",
+        "source_ids": [
+          "qubera-verify-page",
+          "qubera-verify-docs",
+          "qubera-verify-demo"
+        ]
+      },
+      {
+        "id": "qubira.developer-center",
+        "title": "Developer center and API documentation",
+        "status": "observed",
+        "confidence": 0.98,
+        "keywords": [
+          "developer",
+          "api",
+          "مطورين",
+          "واجهات برمجة التطبيقات",
+          "docs"
+        ],
+        "answer": "مركز المطورين متاح عبر /runtime، ومرجع واجهات API عبر /runtime/api، والتوثيق العام عبر /docs. مستكشف API يجمع واجهات النظام والحساب والتحقق ومختبر SQL والإدارة، ويعرض طريقة الطلب والمسار والوصف ومتطلبات المصادقة. زر «جرّب» ينفّذ طلب GET حقيقياً للواجهات العامة التي يدعمها المستكشف.",
+        "source_ids": [
+          "qubera-runtime-page",
+          "qubera-api-reference",
+          "qubera-docs-page"
+        ]
+      },
+      {
+        "id": "qubira.service-status",
+        "title": "Service status page",
+        "status": "observed",
+        "confidence": 0.98,
+        "keywords": [
+          "status",
+          "service status",
+          "حالة الخدمات",
+          "uptime"
+        ],
+        "answer": "صفحة /status مخصصة لعرض حالة النظام وفحوصات حية عند فتح الصفحة، وتشمل المنصة وقاعدة البيانات وقياسات الاستجابة. وجود الصفحة لا يثبت وحده توافر كل خدمة أو وجود اتفاقية زمن تشغيل.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.about-page",
+        "title": "About QUBERA page",
+        "status": "observed",
+        "confidence": 0.99,
+        "keywords": [
+          "about",
+          "عن كيوبيرا",
+          "عن المنصة"
+        ],
+        "answer": "يمكنك معرفة خلفية المنصة ومبادئها من صفحة «عن QUBERA» على /about. تذكر الصفحة أن المشروع يجمع بوابة الأدوات ومختبر SQLite ونظام التحقق وبيئة تشغيل workerd.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.privacy-page",
+        "title": "Privacy page",
+        "status": "observed",
+        "confidence": 0.99,
+        "keywords": [
+          "privacy",
+          "سياسة الخصوصية",
+          "بيانات"
+        ],
+        "answer": "توضح سياسة الخصوصية المنشورة أن أدوات الملفات ومختبر SQL يعملان محلياً في المتصفح، وأن الملفات والاستعلامات لا تُرفع إلا إذا حفظ المستخدم مشروع SQL أو تفضيلاً صراحة. كما تصف بيانات الحساب والجلسات ورموز التحقق وسجلات الأمان، وتقول إن المنصة لا تعرض إعلانات ولا تبيع البيانات ولا تستخدم متتبعات طرف ثالث. هذه ملخصات لما تقوله السياسة المنشورة، وليست تدقيقاً تقنياً مستقلاً.",
+        "source_ids": [
+          "qubera-privacy-page-live"
+        ]
+      },
+      {
+        "id": "qubira.licenses",
+        "title": "Licenses and third-party notices",
+        "status": "observed",
+        "confidence": 0.99,
+        "keywords": [
+          "licenses",
+          "license",
+          "التراخيص",
+          "open source"
+        ],
+        "answer": "تذكر صفحة التراخيص أن مختبر SQL مبني على Sqlime بترخيص MIT، وأدوات الملفات على OpenFile بترخيص MIT، والتحقق على Cap بترخيص Apache-2.0، وبيئة التشغيل على workerd من Cloudflare بترخيص Apache-2.0. راجع صفحة /licenses لإشعارات حقوق النشر وشروط إعادة التوزيع والإسناد.",
+        "source_ids": [
+          "qubera-licenses-page"
+        ]
+      },
+      {
+        "id": "qubira.user-dashboard",
+        "title": "User dashboard and profile",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "dashboard",
+          "profile",
+          "settings",
+          "لوحة العمل",
+          "الملف الشخصي",
+          "الإعدادات"
+        ],
+        "answer": "بعد تسجيل الدخول، تتضمن المنصة صفحات لوحة العمل /dashboard والملف الشخصي /profile والإعدادات /settings. هذه مناطق خاصة بالحساب؛ يمكنني إرشادك إليها لكن لا أعرض بياناتها الخاصة.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.account-security",
+        "title": "Account security controls",
+        "status": "observed",
+        "confidence": 0.98,
+        "keywords": [
+          "sessions",
+          "password change",
+          "step up",
+          "أمان الحساب",
+          "الجلسات"
+        ],
+        "answer": "توضح واجهات API وجود تسجيل حساب ودخول وخروج، وتحديث الملف الشخصي، وتغيير كلمة المرور، وعرض الجلسات وإنهائها، وسجل نشاط الحساب، وإدارة رموز API الشخصية. إنشاء بعض الرموز يتطلب تأكيداً إضافياً وقد يُعرض السر مرة واحدة فقط. نفّذ العمليات من حسابك المحمي، ولا ترسل كلمة المرور أو الرمز السري إلى المساعد.",
+        "source_ids": [
+          "qubera-api-reference",
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.email-verification",
+        "title": "Email verification and password recovery",
+        "status": "observed",
+        "confidence": 0.96,
+        "keywords": [
+          "email verification",
+          "password reset",
+          "تأكيد البريد",
+          "استعادة كلمة المرور"
+        ],
+        "answer": "تتضمن واجهات QUBERA طلب وتأكيد رموز توثيق البريد واستعادة كلمة المرور والتحقق الإضافي. تذكر وثائق التحقق أن الرمز مكوّن من 6 أرقام، صالح 10 دقائق، وله حد للمحاولات وفترة تهدئة وحد للإرسال. لكن وجود هذه المسارات والضوابط في الوثائق لا يثبت أن تسليم البريد يعمل الآن؛ يلزم اختبار وصول الرسائل فعلياً.",
+        "source_ids": [
+          "qubera-api-reference",
+          "qubera-verify-docs",
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.api-tokens",
+        "title": "Personal API tokens",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "api token",
+          "api key",
+          "رموز api",
+          "مفاتيح api"
+        ],
+        "answer": "تتضمن واجهات الحساب إمكانية عرض رموز API الشخصية وإنشائها وإلغائها. قد يُعرض السر الجديد مرة واحدة فقط؛ احتفظ به بأمان ولا تلصقه في المحادثة أو في صفحات عامة.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.admin-boundary",
+        "title": "Administrator-only controls",
+        "status": "observed",
+        "confidence": 0.99,
+        "keywords": [
+          "admin",
+          "administrator",
+          "إدارة",
+          "مشرف",
+          "users",
+          "audit"
+        ],
+        "answer": "يحتوي مصدر العامل على مسارات إدارية لإحصاءات المنصة وإدارة المستخدمين وسجلات التدقيق والبريد الصادر. هذه الوظائف للمسؤولين المصرح لهم فقط وليست أدوات عامة للمساعد.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.sql-sharing",
+        "title": "Sharing SQL workspaces",
+        "status": "observed",
+        "confidence": 0.96,
+        "keywords": [
+          "share sql",
+          "sql share",
+          "مشاركة مشروع",
+          "رابط مشاركة"
+        ],
+        "answer": "تتيح واجهات SQL حفظ مساحة عمل، ونسخ مشروع إلى مشروع جديد (fork)، وقراءة مشروع تمت مشاركته برابط للقراءة فقط. لا يعني ذلك أن كل المشاريع عامة؛ المشاركة يجب أن يفعّلها صاحب المشروع.",
+        "source_ids": [
+          "qubera-api-reference",
+          "qubera-sql-page"
+        ]
+      },
+      {
+        "id": "qubira.health-endpoint",
+        "title": "Platform health endpoint",
+        "status": "observed",
+        "confidence": 0.98,
+        "keywords": [
+          "health",
+          "health check",
+          "فحص الصحة",
+          "api health"
+        ],
+        "answer": "يتضمن العامل مسار GET /api/health لفحص صحة الخدمة. وجود المسار في الكود لا يثبت أن الخدمة سليمة الآن؛ يلزم طلب حي حديث قبل إعطاء حالة تشغيل.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.runtime-status",
+        "title": "Runtime status endpoint",
+        "status": "observed",
+        "confidence": 0.98,
+        "keywords": [
+          "runtime status",
+          "حالة بيئة التشغيل",
+          "runtime"
+        ],
+        "answer": "يتضمن العامل مسار GET /api/runtime/status وصفحة /runtime لعرض معلومات بيئة التشغيل. افحص الاستجابة الحالية قبل تأكيد حالة قاعدة البيانات أو زمن الاستجابة.",
+        "source_ids": [
+          "cloudflare-nova-worker-runtime"
+        ]
+      },
+      {
+        "id": "qubira.platform-overview",
+        "title": "نظرة عامة على منتجات QUBERA",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "ماذا تقدم المنصة",
+          "ما هي كيوبيرا",
+          "ما هي QUBERA",
+          "خدمات الموقع",
+          "مميزات المنصة",
+          "منتجات كيوبيرا",
+          "what does qubera do",
+          "what does this site offer"
+        ],
+        "answer": "QUBERA منصة عربية موحّدة تجمع أدوات الملفات والإنتاجية والبيانات والحماية. تشمل الصفحات التي فُحصت: QUBERA FILE للأدوات، مختبر SQL لتشغيل SQLite محلياً، التحقق والحماية بإثبات العمل، مركز المطورين ومستكشف API، بيئة التشغيل، التوثيق، حالة النظام، الحسابات والخصوصية والتراخيص. وتعرض الصفحة الرئيسية QUBERA DATABASE وQUBERA AI بحالة قيد الدمج، وQUBERA SHIELD قيد التطوير، وQUBERA API كمخطط. أما بطاقة QUBERA CLOUD فتقود إلى لوحة Cloudflare لإدارة الموارد، ولا تثبت وجود خدمة سحابية مستقلة مكتملة داخل QUBERA. تختلف حالة كل منتج، لذلك لا أعدّ جميع البطاقات خدمات مكتملة.",
+        "source_ids": [
+          "qubera-live-site",
+          "qubera-about-page",
+          "qubera-docs-page",
+          "qubera-api-reference",
+          "qubera-verify-page",
+          "qubera-sql-page"
+        ]
+      },
+      {
+        "id": "qubira.identity",
+        "title": "هوية مساعد QUBERA AI",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "من أنت",
+          "من انت",
+          "مين انت",
+          "ما اسمك",
+          "من طورك",
+          "من صنعك",
+          "من صممك",
+          "who are you",
+          "who developed you",
+          "who made you",
+          "what can you do"
+        ],
+        "answer": "أنا QUBERA AI، المساعد الإرشادي داخل منصة QUBERA. أساعد الزوار على فهم خدمات المنصة والتنقل بين صفحاتها واستخدام أدواتها وحساباتهم. تم إعداد المساعد ضمن مشروع QUBIRA-AI؛ ولا تذكر الصفحات التي فُحصت اسم مطوّر فردي أو فريق محدد.",
+        "source_ids": [
+          "github-qubira-ai-repository",
+          "qubera-live-site"
+        ]
+      },
+      {
+        "id": "qubira.conversation",
+        "title": "المحادثة والترحيب",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "مرحبا",
+          "أهلا",
+          "السلام عليكم",
+          "كيف حالك",
+          "شكرا",
+          "hello",
+          "hi",
+          "how are you",
+          "thank you"
+        ],
+        "answer": "يرحّب مساعد QUBERA بالزائر ويجيب عن أسئلة التعارف والشكر باختصار، ثم يوجّه الحديث إلى خدمات المنصة. تبقى الأسئلة المعرفية العامة الخارجة عن QUBERA خارج نطاق المساعد.",
+        "source_ids": [
+          "qubera-live-site"
+        ]
+      },
+      {
+        "id": "qubira.api-reference",
+        "title": "مستكشف واجهات QUBERA API",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "api",
+          "api reference",
+          "endpoint",
+          "مستكشف api",
+          "واجهات برمجة التطبيقات",
+          "مسارات api",
+          "المصادقة"
+        ],
+        "answer": "يضم مستكشف /runtime/api مجموعات واجهات النظام والحساب ورموز التحقق وSQL والإدارة. يوضح لكل واجهة طريقة HTTP والمسار والوصف ومتطلبات المصادقة. الواجهات العامة للفحص تشمل GET /api/health وGET /api/runtime/status؛ أما بيانات الحساب فتحتاج جلسة، ومفاتيح API قد تحتاج تأكيداً، وواجهات الإدارة للمشرفين فقط.",
+        "source_ids": [
+          "qubera-api-reference"
+        ]
+      },
+      {
+        "id": "qubira.account-api",
+        "title": "الحساب والجلسات ورموز API",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "تسجيل حساب",
+          "تسجيل الدخول",
+          "تسجيل الخروج",
+          "الملف الشخصي",
+          "الجلسات النشطة",
+          "رموز api",
+          "مفاتيح api",
+          "استعادة كلمة المرور"
+        ],
+        "answer": "يوثق مستكشف API إنشاء الحساب وتسجيل الدخول والخروج، وقراءة الحساب الحالي، وتحديث الملف الشخصي، وتغيير كلمة المرور، وعرض الجلسات وإنهاء جلسة، ومراجعة النشاط وإدارة رموز API. هذه واجهات محمية؛ لا تشارك كلمات المرور أو رموز الجلسات أو مفاتيح API مع المساعد.",
+        "source_ids": [
+          "qubera-api-reference"
+        ]
+      },
+      {
+        "id": "qubira.verify-details",
+        "title": "تفاصيل رموز التحقق والبريد",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "رمز تحقق",
+          "ستة أرقام",
+          "٦ أرقام",
+          "hmac",
+          "مدة الرمز",
+          "عشر دقائق",
+          "step up",
+          "حد المحاولات"
+        ],
+        "answer": "تذكر وثائق QUBERA أن رموز التحقق من 6 أرقام، تُخزّن بصيغة مجزّأة باستخدام HMAC، وصلاحيتها 10 دقائق، مع حد 5 محاولات، وتهدئة 60 ثانية بين الإرسالات، وحد 5 رموز في الساعة لكل بريد وغرض. هذه ضوابط موصوفة في الوثائق؛ لا تعني أن إرسال البريد قد اجتاز اختبار التسليم.",
+        "source_ids": [
+          "qubera-verify-docs"
+        ]
+      },
+      {
+        "id": "qubira.privacy-practices",
+        "title": "ممارسات الخصوصية المنشورة",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "الخصوصية",
+          "ما البيانات التي تجمعونها",
+          "هل ترفع ملفاتي",
+          "هل تبيعون البيانات",
+          "التتبع",
+          "ملفات المستخدم"
+        ],
+        "answer": "وفق سياسة الخصوصية المنشورة، تعمل أدوات الملفات ومختبر SQL على جهاز المستخدم داخل المتصفح، ولا تُرفع الملفات أو الاستعلامات إلا عند حفظها صراحة. وتقول السياسة إن المنصة لا تبيع البيانات ولا تعرض إعلانات أو متتبعات طرف ثالث. كما تصف بيانات الحساب وسجلات الأمان. اقرأ /privacy للتفاصيل، وتذكّر أن هذا نقل لما تقوله السياسة وليس تدقيقاً تقنياً مستقلاً.",
+        "source_ids": [
+          "qubera-privacy-page-live"
+        ]
+      },
+      {
+        "id": "qubira.open-source-licenses",
+        "title": "المشاريع المفتوحة المصدر والإسناد",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "التراخيص",
+          "license",
+          "MIT",
+          "Apache",
+          "Sqlime",
+          "OpenFile",
+          "Cap",
+          "workerd",
+          "من طور مكونات المنصة"
+        ],
+        "answer": "تعرض صفحة /licenses الإسناد للمشاريع المفتوحة المصدر: Sqlime لمختبر SQL وOpenFile لأدوات الملفات بترخيص MIT، وCap للتحقق وworkerd لبيئة التشغيل بترخيص Apache-2.0. هذه أسماء المشاريع الأصلية وتراخيصها، وليست دليلاً على هوية المطور الفردي لمنصة QUBERA أو لمساعدها.",
+        "source_ids": [
+          "qubera-licenses-page"
+        ]
+      },
+      {
+        "id": "qubira.sql-examples",
+        "title": "أمثلة SQL الجاهزة",
+        "status": "observed",
+        "confidence": 0.97,
+        "keywords": [
+          "أمثلة sql",
+          "قواعد بيانات تعليمية",
+          "بيانات تجريبية",
+          "تمارين sql",
+          "sql examples"
+        ],
+        "answer": "تحتوي صفحة /sql/examples على قواعد بيانات تعليمية جاهزة تُفتح مباشرة في مختبر SQL، ويمكنك تعديلها وتشغيل الاستعلامات ثم حفظ نسخة خاصة بك.",
+        "source_ids": [
+          "qubera-sql-examples",
+          "qubera-sql-page"
+        ]
+      }
+    ]
+  },
+  "updated_at": "2026-12-30T10:55:00Z"
+}

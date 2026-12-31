@@ -1,0 +1,25 @@
+name: Refresh curated GitHub documentation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Test ingestion policy before network access
+        run: node --test scripts/ingest-github-docs.test.mjs
+      - name: Collect bounded public documentation
+        run: node scripts/ingest-github-docs.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qubira-curated-github-docs
+          path: KNOWLEDGE/external/github-docs.json
+          retention-days: 14

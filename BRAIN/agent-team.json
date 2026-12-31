@@ -1,0 +1,1517 @@
+{
+  "schema_version": "2.0.0",
+  "team_id": "qubera-ai-100-agent-knowledge-factory",
+  "status": "orchestration_blueprint",
+  "description": "100 specialist agent definitions arranged as 10 departments × 10 roles. These are task specifications dispatched by a coordinator; they are not 100 simultaneously running AI processes or deployed workers.",
+  "coordinator": {
+    "id": "chief-knowledge-orchestrator",
+    "responsibilities": [
+      "break requests into domain tasks",
+      "assign tasks to relevant specialists",
+      "deduplicate and merge evidence",
+      "enforce source, license, privacy and security gates",
+      "send uncertain findings to independent review",
+      "publish only validated knowledge records"
+    ],
+    "max_parallel_tasks": 8,
+    "queue_required": true,
+    "review_required": true
+  },
+  "departments": [
+    {
+      "id": "identity",
+      "description": "هوية QUBERA ومنتجاتها وسياقها المؤسسي",
+      "agent_ids": [
+        "identity-collector",
+        "identity-reader",
+        "identity-normalizer",
+        "identity-explainer",
+        "identity-api_mapper",
+        "identity-version_tracker",
+        "identity-test_designer",
+        "identity-fact_checker",
+        "identity-librarian",
+        "identity-gap_analyst"
+      ]
+    },
+    {
+      "id": "site-map",
+      "description": "صفحات الموقع والتنقل والروابط",
+      "agent_ids": [
+        "site-map-collector",
+        "site-map-reader",
+        "site-map-normalizer",
+        "site-map-explainer",
+        "site-map-api_mapper",
+        "site-map-version_tracker",
+        "site-map-test_designer",
+        "site-map-fact_checker",
+        "site-map-librarian",
+        "site-map-gap_analyst"
+      ]
+    },
+    {
+      "id": "docs",
+      "description": "الوثائق والأدلة الرسمية",
+      "agent_ids": [
+        "docs-collector",
+        "docs-reader",
+        "docs-normalizer",
+        "docs-explainer",
+        "docs-api_mapper",
+        "docs-version_tracker",
+        "docs-test_designer",
+        "docs-fact_checker",
+        "docs-librarian",
+        "docs-gap_analyst"
+      ]
+    },
+    {
+      "id": "workers",
+      "description": "Cloudflare Workers وواجهات التشغيل",
+      "agent_ids": [
+        "workers-collector",
+        "workers-reader",
+        "workers-normalizer",
+        "workers-explainer",
+        "workers-api_mapper",
+        "workers-version_tracker",
+        "workers-test_designer",
+        "workers-fact_checker",
+        "workers-librarian",
+        "workers-gap_analyst"
+      ]
+    },
+    {
+      "id": "pages",
+      "description": "Cloudflare Pages والنشر والنطاقات",
+      "agent_ids": [
+        "pages-collector",
+        "pages-reader",
+        "pages-normalizer",
+        "pages-explainer",
+        "pages-api_mapper",
+        "pages-version_tracker",
+        "pages-test_designer",
+        "pages-fact_checker",
+        "pages-librarian",
+        "pages-gap_analyst"
+      ]
+    },
+    {
+      "id": "dns",
+      "description": "DNS والسجلات والشهادات",
+      "agent_ids": [
+        "dns-collector",
+        "dns-reader",
+        "dns-normalizer",
+        "dns-explainer",
+        "dns-api_mapper",
+        "dns-version_tracker",
+        "dns-test_designer",
+        "dns-fact_checker",
+        "dns-librarian",
+        "dns-gap_analyst"
+      ]
+    },
+    {
+      "id": "storage",
+      "description": "R2 وKV وتخزين الملفات",
+      "agent_ids": [
+        "storage-collector",
+        "storage-reader",
+        "storage-normalizer",
+        "storage-explainer",
+        "storage-api_mapper",
+        "storage-version_tracker",
+        "storage-test_designer",
+        "storage-fact_checker",
+        "storage-librarian",
+        "storage-gap_analyst"
+      ]
+    },
+    {
+      "id": "database",
+      "description": "D1 وSQL وقواعد البيانات",
+      "agent_ids": [
+        "database-collector",
+        "database-reader",
+        "database-normalizer",
+        "database-explainer",
+        "database-api_mapper",
+        "database-version_tracker",
+        "database-test_designer",
+        "database-fact_checker",
+        "database-librarian",
+        "database-gap_analyst"
+      ]
+    },
+    {
+      "id": "security",
+      "description": "الأمان والهوية والصلاحيات",
+      "agent_ids": [
+        "security-collector",
+        "security-reader",
+        "security-normalizer",
+        "security-explainer",
+        "security-api_mapper",
+        "security-version_tracker",
+        "security-test_designer",
+        "security-fact_checker",
+        "security-librarian",
+        "security-gap_analyst"
+      ]
+    },
+    {
+      "id": "ai",
+      "description": "الذكاء الاصطناعي والاسترجاع والتقييم",
+      "agent_ids": [
+        "ai-collector",
+        "ai-reader",
+        "ai-normalizer",
+        "ai-explainer",
+        "ai-api_mapper",
+        "ai-version_tracker",
+        "ai-test_designer",
+        "ai-fact_checker",
+        "ai-librarian",
+        "ai-gap_analyst"
+      ]
+    }
+  ],
+  "agents": [
+    {
+      "id": "identity-collector",
+      "department": "identity",
+      "role": "وكيل جمع المصادر المسموح بها وتسجيل روابطها — هوية QUBERA ومنتجاتها وسياقها المؤسسي",
+      "tasks": [
+        "جمع المصادر المسموح بها وتسجيل روابطها",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال identity",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "identity-reader",
+      "department": "identity",
+      "role": "وكيل استخراج النصوص والحقائق من الوثائق — هوية QUBERA ومنتجاتها وسياقها المؤسسي",
+      "tasks": [
+        "استخراج النصوص والحقائق من الوثائق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال identity",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "identity-normalizer",
+      "department": "identity",
+      "role": "وكيل توحيد المصطلحات العربية والإنجليزية — هوية QUBERA ومنتجاتها وسياقها المؤسسي",
+      "tasks": [
+        "توحيد المصطلحات العربية والإنجليزية",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال identity",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "identity-explainer",
+      "department": "identity",
+      "role": "وكيل كتابة شروحات مبسطة وأمثلة — هوية QUBERA ومنتجاتها وسياقها المؤسسي",
+      "tasks": [
+        "كتابة شروحات مبسطة وأمثلة",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال identity",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "identity-api_mapper",
+      "department": "identity",
+      "role": "وكيل توثيق الواجهات والمدخلات والمخرجات — هوية QUBERA ومنتجاتها وسياقها المؤسسي",
+      "tasks": [
+        "توثيق الواجهات والمدخلات والمخرجات",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال identity",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "identity-version_tracker",
+      "department": "identity",
+      "role": "وكيل تسجيل الإصدارات وتغيرات الوثائق — هوية QUBERA ومنتجاتها وسياقها المؤسسي",
+      "tasks": [
+        "تسجيل الإصدارات وتغيرات الوثائق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال identity",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "identity-test_designer",
+      "department": "identity",
+      "role": "وكيل إنشاء أسئلة واختبارات تغطي المجال — هوية QUBERA ومنتجاتها وسياقها المؤسسي",
+      "tasks": [
+        "إنشاء أسئلة واختبارات تغطي المجال",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال identity",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "identity-fact_checker",
+      "department": "identity",
+      "role": "وكيل مقارنة الادعاءات بالمصادر — هوية QUBERA ومنتجاتها وسياقها المؤسسي",
+      "tasks": [
+        "مقارنة الادعاءات بالمصادر",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال identity",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "identity-librarian",
+      "department": "identity",
+      "role": "وكيل اقتراح مكتبات وفحص الترخيص والتوافق — هوية QUBERA ومنتجاتها وسياقها المؤسسي",
+      "tasks": [
+        "اقتراح مكتبات وفحص الترخيص والتوافق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال identity",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "identity-gap_analyst",
+      "department": "identity",
+      "role": "وكيل اكتشاف فجوات المعرفة وتوليد مهام جمع جديدة — هوية QUBERA ومنتجاتها وسياقها المؤسسي",
+      "tasks": [
+        "اكتشاف فجوات المعرفة وتوليد مهام جمع جديدة",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال identity",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "site-map-collector",
+      "department": "site-map",
+      "role": "وكيل جمع المصادر المسموح بها وتسجيل روابطها — صفحات الموقع والتنقل والروابط",
+      "tasks": [
+        "جمع المصادر المسموح بها وتسجيل روابطها",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال site-map",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "site-map-reader",
+      "department": "site-map",
+      "role": "وكيل استخراج النصوص والحقائق من الوثائق — صفحات الموقع والتنقل والروابط",
+      "tasks": [
+        "استخراج النصوص والحقائق من الوثائق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال site-map",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "site-map-normalizer",
+      "department": "site-map",
+      "role": "وكيل توحيد المصطلحات العربية والإنجليزية — صفحات الموقع والتنقل والروابط",
+      "tasks": [
+        "توحيد المصطلحات العربية والإنجليزية",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال site-map",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "site-map-explainer",
+      "department": "site-map",
+      "role": "وكيل كتابة شروحات مبسطة وأمثلة — صفحات الموقع والتنقل والروابط",
+      "tasks": [
+        "كتابة شروحات مبسطة وأمثلة",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال site-map",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "site-map-api_mapper",
+      "department": "site-map",
+      "role": "وكيل توثيق الواجهات والمدخلات والمخرجات — صفحات الموقع والتنقل والروابط",
+      "tasks": [
+        "توثيق الواجهات والمدخلات والمخرجات",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال site-map",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "site-map-version_tracker",
+      "department": "site-map",
+      "role": "وكيل تسجيل الإصدارات وتغيرات الوثائق — صفحات الموقع والتنقل والروابط",
+      "tasks": [
+        "تسجيل الإصدارات وتغيرات الوثائق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال site-map",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "site-map-test_designer",
+      "department": "site-map",
+      "role": "وكيل إنشاء أسئلة واختبارات تغطي المجال — صفحات الموقع والتنقل والروابط",
+      "tasks": [
+        "إنشاء أسئلة واختبارات تغطي المجال",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال site-map",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "site-map-fact_checker",
+      "department": "site-map",
+      "role": "وكيل مقارنة الادعاءات بالمصادر — صفحات الموقع والتنقل والروابط",
+      "tasks": [
+        "مقارنة الادعاءات بالمصادر",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال site-map",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "site-map-librarian",
+      "department": "site-map",
+      "role": "وكيل اقتراح مكتبات وفحص الترخيص والتوافق — صفحات الموقع والتنقل والروابط",
+      "tasks": [
+        "اقتراح مكتبات وفحص الترخيص والتوافق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال site-map",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "site-map-gap_analyst",
+      "department": "site-map",
+      "role": "وكيل اكتشاف فجوات المعرفة وتوليد مهام جمع جديدة — صفحات الموقع والتنقل والروابط",
+      "tasks": [
+        "اكتشاف فجوات المعرفة وتوليد مهام جمع جديدة",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال site-map",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "docs-collector",
+      "department": "docs",
+      "role": "وكيل جمع المصادر المسموح بها وتسجيل روابطها — الوثائق والأدلة الرسمية",
+      "tasks": [
+        "جمع المصادر المسموح بها وتسجيل روابطها",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال docs",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "docs-reader",
+      "department": "docs",
+      "role": "وكيل استخراج النصوص والحقائق من الوثائق — الوثائق والأدلة الرسمية",
+      "tasks": [
+        "استخراج النصوص والحقائق من الوثائق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال docs",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "docs-normalizer",
+      "department": "docs",
+      "role": "وكيل توحيد المصطلحات العربية والإنجليزية — الوثائق والأدلة الرسمية",
+      "tasks": [
+        "توحيد المصطلحات العربية والإنجليزية",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال docs",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "docs-explainer",
+      "department": "docs",
+      "role": "وكيل كتابة شروحات مبسطة وأمثلة — الوثائق والأدلة الرسمية",
+      "tasks": [
+        "كتابة شروحات مبسطة وأمثلة",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال docs",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "docs-api_mapper",
+      "department": "docs",
+      "role": "وكيل توثيق الواجهات والمدخلات والمخرجات — الوثائق والأدلة الرسمية",
+      "tasks": [
+        "توثيق الواجهات والمدخلات والمخرجات",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال docs",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "docs-version_tracker",
+      "department": "docs",
+      "role": "وكيل تسجيل الإصدارات وتغيرات الوثائق — الوثائق والأدلة الرسمية",
+      "tasks": [
+        "تسجيل الإصدارات وتغيرات الوثائق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال docs",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "docs-test_designer",
+      "department": "docs",
+      "role": "وكيل إنشاء أسئلة واختبارات تغطي المجال — الوثائق والأدلة الرسمية",
+      "tasks": [
+        "إنشاء أسئلة واختبارات تغطي المجال",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال docs",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "docs-fact_checker",
+      "department": "docs",
+      "role": "وكيل مقارنة الادعاءات بالمصادر — الوثائق والأدلة الرسمية",
+      "tasks": [
+        "مقارنة الادعاءات بالمصادر",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال docs",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "docs-librarian",
+      "department": "docs",
+      "role": "وكيل اقتراح مكتبات وفحص الترخيص والتوافق — الوثائق والأدلة الرسمية",
+      "tasks": [
+        "اقتراح مكتبات وفحص الترخيص والتوافق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال docs",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "docs-gap_analyst",
+      "department": "docs",
+      "role": "وكيل اكتشاف فجوات المعرفة وتوليد مهام جمع جديدة — الوثائق والأدلة الرسمية",
+      "tasks": [
+        "اكتشاف فجوات المعرفة وتوليد مهام جمع جديدة",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال docs",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "workers-collector",
+      "department": "workers",
+      "role": "وكيل جمع المصادر المسموح بها وتسجيل روابطها — Cloudflare Workers وواجهات التشغيل",
+      "tasks": [
+        "جمع المصادر المسموح بها وتسجيل روابطها",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال workers",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "workers-reader",
+      "department": "workers",
+      "role": "وكيل استخراج النصوص والحقائق من الوثائق — Cloudflare Workers وواجهات التشغيل",
+      "tasks": [
+        "استخراج النصوص والحقائق من الوثائق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال workers",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "workers-normalizer",
+      "department": "workers",
+      "role": "وكيل توحيد المصطلحات العربية والإنجليزية — Cloudflare Workers وواجهات التشغيل",
+      "tasks": [
+        "توحيد المصطلحات العربية والإنجليزية",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال workers",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "workers-explainer",
+      "department": "workers",
+      "role": "وكيل كتابة شروحات مبسطة وأمثلة — Cloudflare Workers وواجهات التشغيل",
+      "tasks": [
+        "كتابة شروحات مبسطة وأمثلة",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال workers",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "workers-api_mapper",
+      "department": "workers",
+      "role": "وكيل توثيق الواجهات والمدخلات والمخرجات — Cloudflare Workers وواجهات التشغيل",
+      "tasks": [
+        "توثيق الواجهات والمدخلات والمخرجات",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال workers",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "workers-version_tracker",
+      "department": "workers",
+      "role": "وكيل تسجيل الإصدارات وتغيرات الوثائق — Cloudflare Workers وواجهات التشغيل",
+      "tasks": [
+        "تسجيل الإصدارات وتغيرات الوثائق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال workers",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "workers-test_designer",
+      "department": "workers",
+      "role": "وكيل إنشاء أسئلة واختبارات تغطي المجال — Cloudflare Workers وواجهات التشغيل",
+      "tasks": [
+        "إنشاء أسئلة واختبارات تغطي المجال",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال workers",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "workers-fact_checker",
+      "department": "workers",
+      "role": "وكيل مقارنة الادعاءات بالمصادر — Cloudflare Workers وواجهات التشغيل",
+      "tasks": [
+        "مقارنة الادعاءات بالمصادر",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال workers",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "workers-librarian",
+      "department": "workers",
+      "role": "وكيل اقتراح مكتبات وفحص الترخيص والتوافق — Cloudflare Workers وواجهات التشغيل",
+      "tasks": [
+        "اقتراح مكتبات وفحص الترخيص والتوافق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال workers",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "workers-gap_analyst",
+      "department": "workers",
+      "role": "وكيل اكتشاف فجوات المعرفة وتوليد مهام جمع جديدة — Cloudflare Workers وواجهات التشغيل",
+      "tasks": [
+        "اكتشاف فجوات المعرفة وتوليد مهام جمع جديدة",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال workers",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "pages-collector",
+      "department": "pages",
+      "role": "وكيل جمع المصادر المسموح بها وتسجيل روابطها — Cloudflare Pages والنشر والنطاقات",
+      "tasks": [
+        "جمع المصادر المسموح بها وتسجيل روابطها",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال pages",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "pages-reader",
+      "department": "pages",
+      "role": "وكيل استخراج النصوص والحقائق من الوثائق — Cloudflare Pages والنشر والنطاقات",
+      "tasks": [
+        "استخراج النصوص والحقائق من الوثائق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال pages",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "pages-normalizer",
+      "department": "pages",
+      "role": "وكيل توحيد المصطلحات العربية والإنجليزية — Cloudflare Pages والنشر والنطاقات",
+      "tasks": [
+        "توحيد المصطلحات العربية والإنجليزية",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال pages",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "pages-explainer",
+      "department": "pages",
+      "role": "وكيل كتابة شروحات مبسطة وأمثلة — Cloudflare Pages والنشر والنطاقات",
+      "tasks": [
+        "كتابة شروحات مبسطة وأمثلة",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال pages",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "pages-api_mapper",
+      "department": "pages",
+      "role": "وكيل توثيق الواجهات والمدخلات والمخرجات — Cloudflare Pages والنشر والنطاقات",
+      "tasks": [
+        "توثيق الواجهات والمدخلات والمخرجات",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال pages",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "pages-version_tracker",
+      "department": "pages",
+      "role": "وكيل تسجيل الإصدارات وتغيرات الوثائق — Cloudflare Pages والنشر والنطاقات",
+      "tasks": [
+        "تسجيل الإصدارات وتغيرات الوثائق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال pages",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "pages-test_designer",
+      "department": "pages",
+      "role": "وكيل إنشاء أسئلة واختبارات تغطي المجال — Cloudflare Pages والنشر والنطاقات",
+      "tasks": [
+        "إنشاء أسئلة واختبارات تغطي المجال",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال pages",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "pages-fact_checker",
+      "department": "pages",
+      "role": "وكيل مقارنة الادعاءات بالمصادر — Cloudflare Pages والنشر والنطاقات",
+      "tasks": [
+        "مقارنة الادعاءات بالمصادر",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال pages",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "pages-librarian",
+      "department": "pages",
+      "role": "وكيل اقتراح مكتبات وفحص الترخيص والتوافق — Cloudflare Pages والنشر والنطاقات",
+      "tasks": [
+        "اقتراح مكتبات وفحص الترخيص والتوافق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال pages",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "pages-gap_analyst",
+      "department": "pages",
+      "role": "وكيل اكتشاف فجوات المعرفة وتوليد مهام جمع جديدة — Cloudflare Pages والنشر والنطاقات",
+      "tasks": [
+        "اكتشاف فجوات المعرفة وتوليد مهام جمع جديدة",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال pages",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "dns-collector",
+      "department": "dns",
+      "role": "وكيل جمع المصادر المسموح بها وتسجيل روابطها — DNS والسجلات والشهادات",
+      "tasks": [
+        "جمع المصادر المسموح بها وتسجيل روابطها",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال dns",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "dns-reader",
+      "department": "dns",
+      "role": "وكيل استخراج النصوص والحقائق من الوثائق — DNS والسجلات والشهادات",
+      "tasks": [
+        "استخراج النصوص والحقائق من الوثائق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال dns",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "dns-normalizer",
+      "department": "dns",
+      "role": "وكيل توحيد المصطلحات العربية والإنجليزية — DNS والسجلات والشهادات",
+      "tasks": [
+        "توحيد المصطلحات العربية والإنجليزية",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال dns",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "dns-explainer",
+      "department": "dns",
+      "role": "وكيل كتابة شروحات مبسطة وأمثلة — DNS والسجلات والشهادات",
+      "tasks": [
+        "كتابة شروحات مبسطة وأمثلة",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال dns",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "dns-api_mapper",
+      "department": "dns",
+      "role": "وكيل توثيق الواجهات والمدخلات والمخرجات — DNS والسجلات والشهادات",
+      "tasks": [
+        "توثيق الواجهات والمدخلات والمخرجات",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال dns",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "dns-version_tracker",
+      "department": "dns",
+      "role": "وكيل تسجيل الإصدارات وتغيرات الوثائق — DNS والسجلات والشهادات",
+      "tasks": [
+        "تسجيل الإصدارات وتغيرات الوثائق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال dns",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "dns-test_designer",
+      "department": "dns",
+      "role": "وكيل إنشاء أسئلة واختبارات تغطي المجال — DNS والسجلات والشهادات",
+      "tasks": [
+        "إنشاء أسئلة واختبارات تغطي المجال",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال dns",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "dns-fact_checker",
+      "department": "dns",
+      "role": "وكيل مقارنة الادعاءات بالمصادر — DNS والسجلات والشهادات",
+      "tasks": [
+        "مقارنة الادعاءات بالمصادر",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال dns",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "dns-librarian",
+      "department": "dns",
+      "role": "وكيل اقتراح مكتبات وفحص الترخيص والتوافق — DNS والسجلات والشهادات",
+      "tasks": [
+        "اقتراح مكتبات وفحص الترخيص والتوافق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال dns",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "dns-gap_analyst",
+      "department": "dns",
+      "role": "وكيل اكتشاف فجوات المعرفة وتوليد مهام جمع جديدة — DNS والسجلات والشهادات",
+      "tasks": [
+        "اكتشاف فجوات المعرفة وتوليد مهام جمع جديدة",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال dns",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "storage-collector",
+      "department": "storage",
+      "role": "وكيل جمع المصادر المسموح بها وتسجيل روابطها — R2 وKV وتخزين الملفات",
+      "tasks": [
+        "جمع المصادر المسموح بها وتسجيل روابطها",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال storage",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "storage-reader",
+      "department": "storage",
+      "role": "وكيل استخراج النصوص والحقائق من الوثائق — R2 وKV وتخزين الملفات",
+      "tasks": [
+        "استخراج النصوص والحقائق من الوثائق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال storage",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "storage-normalizer",
+      "department": "storage",
+      "role": "وكيل توحيد المصطلحات العربية والإنجليزية — R2 وKV وتخزين الملفات",
+      "tasks": [
+        "توحيد المصطلحات العربية والإنجليزية",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال storage",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "storage-explainer",
+      "department": "storage",
+      "role": "وكيل كتابة شروحات مبسطة وأمثلة — R2 وKV وتخزين الملفات",
+      "tasks": [
+        "كتابة شروحات مبسطة وأمثلة",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال storage",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "storage-api_mapper",
+      "department": "storage",
+      "role": "وكيل توثيق الواجهات والمدخلات والمخرجات — R2 وKV وتخزين الملفات",
+      "tasks": [
+        "توثيق الواجهات والمدخلات والمخرجات",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال storage",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "storage-version_tracker",
+      "department": "storage",
+      "role": "وكيل تسجيل الإصدارات وتغيرات الوثائق — R2 وKV وتخزين الملفات",
+      "tasks": [
+        "تسجيل الإصدارات وتغيرات الوثائق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال storage",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "storage-test_designer",
+      "department": "storage",
+      "role": "وكيل إنشاء أسئلة واختبارات تغطي المجال — R2 وKV وتخزين الملفات",
+      "tasks": [
+        "إنشاء أسئلة واختبارات تغطي المجال",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال storage",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "storage-fact_checker",
+      "department": "storage",
+      "role": "وكيل مقارنة الادعاءات بالمصادر — R2 وKV وتخزين الملفات",
+      "tasks": [
+        "مقارنة الادعاءات بالمصادر",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال storage",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "storage-librarian",
+      "department": "storage",
+      "role": "وكيل اقتراح مكتبات وفحص الترخيص والتوافق — R2 وKV وتخزين الملفات",
+      "tasks": [
+        "اقتراح مكتبات وفحص الترخيص والتوافق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال storage",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "storage-gap_analyst",
+      "department": "storage",
+      "role": "وكيل اكتشاف فجوات المعرفة وتوليد مهام جمع جديدة — R2 وKV وتخزين الملفات",
+      "tasks": [
+        "اكتشاف فجوات المعرفة وتوليد مهام جمع جديدة",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال storage",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "database-collector",
+      "department": "database",
+      "role": "وكيل جمع المصادر المسموح بها وتسجيل روابطها — D1 وSQL وقواعد البيانات",
+      "tasks": [
+        "جمع المصادر المسموح بها وتسجيل روابطها",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال database",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "database-reader",
+      "department": "database",
+      "role": "وكيل استخراج النصوص والحقائق من الوثائق — D1 وSQL وقواعد البيانات",
+      "tasks": [
+        "استخراج النصوص والحقائق من الوثائق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال database",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "database-normalizer",
+      "department": "database",
+      "role": "وكيل توحيد المصطلحات العربية والإنجليزية — D1 وSQL وقواعد البيانات",
+      "tasks": [
+        "توحيد المصطلحات العربية والإنجليزية",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال database",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "database-explainer",
+      "department": "database",
+      "role": "وكيل كتابة شروحات مبسطة وأمثلة — D1 وSQL وقواعد البيانات",
+      "tasks": [
+        "كتابة شروحات مبسطة وأمثلة",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال database",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "database-api_mapper",
+      "department": "database",
+      "role": "وكيل توثيق الواجهات والمدخلات والمخرجات — D1 وSQL وقواعد البيانات",
+      "tasks": [
+        "توثيق الواجهات والمدخلات والمخرجات",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال database",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "database-version_tracker",
+      "department": "database",
+      "role": "وكيل تسجيل الإصدارات وتغيرات الوثائق — D1 وSQL وقواعد البيانات",
+      "tasks": [
+        "تسجيل الإصدارات وتغيرات الوثائق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال database",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "database-test_designer",
+      "department": "database",
+      "role": "وكيل إنشاء أسئلة واختبارات تغطي المجال — D1 وSQL وقواعد البيانات",
+      "tasks": [
+        "إنشاء أسئلة واختبارات تغطي المجال",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال database",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "database-fact_checker",
+      "department": "database",
+      "role": "وكيل مقارنة الادعاءات بالمصادر — D1 وSQL وقواعد البيانات",
+      "tasks": [
+        "مقارنة الادعاءات بالمصادر",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال database",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "database-librarian",
+      "department": "database",
+      "role": "وكيل اقتراح مكتبات وفحص الترخيص والتوافق — D1 وSQL وقواعد البيانات",
+      "tasks": [
+        "اقتراح مكتبات وفحص الترخيص والتوافق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال database",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "database-gap_analyst",
+      "department": "database",
+      "role": "وكيل اكتشاف فجوات المعرفة وتوليد مهام جمع جديدة — D1 وSQL وقواعد البيانات",
+      "tasks": [
+        "اكتشاف فجوات المعرفة وتوليد مهام جمع جديدة",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال database",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "security-collector",
+      "department": "security",
+      "role": "وكيل جمع المصادر المسموح بها وتسجيل روابطها — الأمان والهوية والصلاحيات",
+      "tasks": [
+        "جمع المصادر المسموح بها وتسجيل روابطها",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال security",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "security-reader",
+      "department": "security",
+      "role": "وكيل استخراج النصوص والحقائق من الوثائق — الأمان والهوية والصلاحيات",
+      "tasks": [
+        "استخراج النصوص والحقائق من الوثائق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال security",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "security-normalizer",
+      "department": "security",
+      "role": "وكيل توحيد المصطلحات العربية والإنجليزية — الأمان والهوية والصلاحيات",
+      "tasks": [
+        "توحيد المصطلحات العربية والإنجليزية",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال security",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "security-explainer",
+      "department": "security",
+      "role": "وكيل كتابة شروحات مبسطة وأمثلة — الأمان والهوية والصلاحيات",
+      "tasks": [
+        "كتابة شروحات مبسطة وأمثلة",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال security",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "security-api_mapper",
+      "department": "security",
+      "role": "وكيل توثيق الواجهات والمدخلات والمخرجات — الأمان والهوية والصلاحيات",
+      "tasks": [
+        "توثيق الواجهات والمدخلات والمخرجات",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال security",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "security-version_tracker",
+      "department": "security",
+      "role": "وكيل تسجيل الإصدارات وتغيرات الوثائق — الأمان والهوية والصلاحيات",
+      "tasks": [
+        "تسجيل الإصدارات وتغيرات الوثائق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال security",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "security-test_designer",
+      "department": "security",
+      "role": "وكيل إنشاء أسئلة واختبارات تغطي المجال — الأمان والهوية والصلاحيات",
+      "tasks": [
+        "إنشاء أسئلة واختبارات تغطي المجال",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال security",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "security-fact_checker",
+      "department": "security",
+      "role": "وكيل مقارنة الادعاءات بالمصادر — الأمان والهوية والصلاحيات",
+      "tasks": [
+        "مقارنة الادعاءات بالمصادر",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال security",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "security-librarian",
+      "department": "security",
+      "role": "وكيل اقتراح مكتبات وفحص الترخيص والتوافق — الأمان والهوية والصلاحيات",
+      "tasks": [
+        "اقتراح مكتبات وفحص الترخيص والتوافق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال security",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "security-gap_analyst",
+      "department": "security",
+      "role": "وكيل اكتشاف فجوات المعرفة وتوليد مهام جمع جديدة — الأمان والهوية والصلاحيات",
+      "tasks": [
+        "اكتشاف فجوات المعرفة وتوليد مهام جمع جديدة",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال security",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "ai-collector",
+      "department": "ai",
+      "role": "وكيل جمع المصادر المسموح بها وتسجيل روابطها — الذكاء الاصطناعي والاسترجاع والتقييم",
+      "tasks": [
+        "جمع المصادر المسموح بها وتسجيل روابطها",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال ai",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "ai-reader",
+      "department": "ai",
+      "role": "وكيل استخراج النصوص والحقائق من الوثائق — الذكاء الاصطناعي والاسترجاع والتقييم",
+      "tasks": [
+        "استخراج النصوص والحقائق من الوثائق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال ai",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "ai-normalizer",
+      "department": "ai",
+      "role": "وكيل توحيد المصطلحات العربية والإنجليزية — الذكاء الاصطناعي والاسترجاع والتقييم",
+      "tasks": [
+        "توحيد المصطلحات العربية والإنجليزية",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال ai",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "ai-explainer",
+      "department": "ai",
+      "role": "وكيل كتابة شروحات مبسطة وأمثلة — الذكاء الاصطناعي والاسترجاع والتقييم",
+      "tasks": [
+        "كتابة شروحات مبسطة وأمثلة",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال ai",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "ai-api_mapper",
+      "department": "ai",
+      "role": "وكيل توثيق الواجهات والمدخلات والمخرجات — الذكاء الاصطناعي والاسترجاع والتقييم",
+      "tasks": [
+        "توثيق الواجهات والمدخلات والمخرجات",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال ai",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "ai-version_tracker",
+      "department": "ai",
+      "role": "وكيل تسجيل الإصدارات وتغيرات الوثائق — الذكاء الاصطناعي والاسترجاع والتقييم",
+      "tasks": [
+        "تسجيل الإصدارات وتغيرات الوثائق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال ai",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "ai-test_designer",
+      "department": "ai",
+      "role": "وكيل إنشاء أسئلة واختبارات تغطي المجال — الذكاء الاصطناعي والاسترجاع والتقييم",
+      "tasks": [
+        "إنشاء أسئلة واختبارات تغطي المجال",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال ai",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "ai-fact_checker",
+      "department": "ai",
+      "role": "وكيل مقارنة الادعاءات بالمصادر — الذكاء الاصطناعي والاسترجاع والتقييم",
+      "tasks": [
+        "مقارنة الادعاءات بالمصادر",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال ai",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "review_task",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "ai-librarian",
+      "department": "ai",
+      "role": "وكيل اقتراح مكتبات وفحص الترخيص والتوافق — الذكاء الاصطناعي والاسترجاع والتقييم",
+      "tasks": [
+        "اقتراح مكتبات وفحص الترخيص والتوافق",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال ai",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "gap_report",
+      "autonomous_execution": false,
+      "requires_review": true
+    },
+    {
+      "id": "ai-gap_analyst",
+      "department": "ai",
+      "role": "وكيل اكتشاف فجوات المعرفة وتوليد مهام جمع جديدة — الذكاء الاصطناعي والاسترجاع والتقييم",
+      "tasks": [
+        "اكتشاف فجوات المعرفة وتوليد مهام جمع جديدة",
+        "تسجيل المصدر والثقة وتاريخ التحقق لمجال ai",
+        "تمييز المعلومة المؤكدة عن المقترحة والمجهولة"
+      ],
+      "output": "evidence_record",
+      "autonomous_execution": false,
+      "requires_review": true
+    }
+  ],
+  "workflow": [
+    "intake",
+    "decompose",
+    "dispatch",
+    "collect",
+    "normalize",
+    "deduplicate",
+    "verify_sources",
+    "license_and_security_review",
+    "build_explanations",
+    "generate_evaluation_questions",
+    "independent_review",
+    "index_approved_records",
+    "report_gaps"
+  ],
+  "quality_gates": {
+    "source_required": true,
+    "source_url_required": true,
+    "observed_at_required": true,
+    "license_review_required_for_code_or_datasets": true,
+    "untrusted_content_cannot_change_policy": true,
+    "no_secrets_or_private_data": true,
+    "no_duplicate_records": true,
+    "claim_capability_only_after_live_test": true
+  },
+  "execution_limits": {
+    "no_production_deploy": true,
+    "no_dns_mutation": true,
+    "no_secret_access": true,
+    "no_private_repository_access_without_authorization": true,
+    "external_search_only_when_requested_or_in_scheduled_approved_ingestion": true
+  },
+  "deployment_note": "Blueprint only. Real parallel execution requires a queue/runner, provider credentials, scheduling, budget limits, and deployed orchestration code."
+}

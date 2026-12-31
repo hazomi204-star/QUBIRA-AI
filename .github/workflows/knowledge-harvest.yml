@@ -1,0 +1,46 @@
+name: Scheduled QUBERA knowledge harvest
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+    inputs:
+      max_pages:
+        description: "Maximum QUBERA public pages (1–80)"
+        required: false
+        default: "80"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qubira-knowledge-harvest
+  cancel-in-progress: false
+
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test all ingestion policies first
+        run: |
+          node --test scripts/ingest-site.test.mjs
+          node --test scripts/ingest-github-docs.test.mjs
+      - name: Crawl bounded public QUBERA pages
+        run: node scripts/ingest-site.mjs KNOWLEDGE/site/crawled-pages.json
+        env:
+          MAX_PAGES: ${{ inputs.max_pages || '80' }}
+      - name: Collect curated public GitHub documentation
+        run: node scripts/ingest-github-docs.mjs
+      - name: Upload review-only knowledge artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: qubira-knowledge-harvest-${{ github.run_id }}
+          path: |
+            KNOWLEDGE/site/crawled-pages.json
+            KNOWLEDGE/external/github-docs.json
+          retention-days: 14

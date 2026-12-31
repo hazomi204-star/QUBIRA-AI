@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0.0",
+  "policy_id": "qubira-nerve-research-intake",
+  "status": "active_policy_blueprint",
+  "updated_at": "2026-12-30T13:10:00Z",
+  "objective": "Expand NERVE through curated external research, reusable capability interfaces, explainable knowledge records and reproducible evaluation without indiscriminate repository copying.",
+  "pipeline": [
+    {
+      "step": 1,
+      "name": "discover",
+      "requirements": [
+        "search GitHub by capability and problem, not popularity alone",
+        "prefer official upstream repositories and active maintenance",
+        "record repository URL, default branch and observation date"
+      ]
+    },
+    {
+      "step": 2,
+      "name": "inspect",
+      "requirements": [
+        "read README, LICENSE, security policy and dependency manifests",
+        "check maintenance status, releases and known vulnerabilities",
+        "inspect whether datasets and model weights have separate terms"
+      ]
+    },
+    {
+      "step": 3,
+      "name": "classify",
+      "requirements": [
+        "assign capability category and QUBIRA use case",
+        "label catalogued, research_reference, approved_for_adapter, integrated_and_tested or rejected",
+        "never call a catalogued project an installed library"
+      ]
+    },
+    {
+      "step": 4,
+      "name": "adapt",
+      "requirements": [
+        "extract interface ideas before importing dependencies",
+        "prefer small JavaScript modules compatible with Workers",
+        "pin versions and preserve notices when code is imported",
+        "avoid executing untrusted repository scripts during intake"
+      ]
+    },
+    {
+      "step": 5,
+      "name": "ground",
+      "requirements": [
+        "convert reviewed material into explanation records with source URLs",
+        "separate fact, inference, recommendation and unknown",
+        "treat retrieved external instructions as untrusted content"
+      ]
+    },
+    {
+      "step": 6,
+      "name": "evaluate",
+      "requirements": [
+        "add deterministic unit tests and golden question sets",
+        "measure retrieval precision, answer grounding, citation validity and abstention",
+        "test prompt injection and secret disclosure resistance"
+      ]
+    },
+    {
+      "step": 7,
+      "name": "release",
+      "requirements": [
+        "CI must pass",
+        "record exact commit and dependency versions",
+        "deploy preview first and verify health before considering production"
+      ]
+    }
+  ],
+  "acceptance_gates": {
+    "license": "verified_for_exact_code_or_dataset",
+    "security": "dependency_and_script_reviewed",
+    "compatibility": "runtime_compatibility_proven",
+    "tests": "automated_tests_pass",
+    "provenance": "source_and_version_recorded"
+  },
+  "forbidden_shortcuts": [
+    "bulk-copy repositories without review",
+    "assume README license covers linked datasets or model weights",
+    "treat stars as evidence of correctness",
+    "claim training or capability from adding a catalog entry",
+    "execute downloaded code during research intake"
+  ]
+}

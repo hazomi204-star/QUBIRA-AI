@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "qubira-natural-instructions-review-candidates",
+  "source_repository": "https://github.com/allenai/natural-instructions",
+  "source_commit": "55a365637381ce7f3748fa2eac7aef1a113bbb82",
+  "generated_from": "KNOWLEDGE/external/natural-instructions-pilot.json",
+  "status": "review_only_not_trained",
+  "counts": {
+    "tasks": 18,
+    "sft_candidates": 60,
+    "negative_eval_candidates": 25,
+    "bulk_instances_excluded": 88187
+  },
+  "licenses": [
+    "CC BY 4.0",
+    "Apache 2.0",
+    "CC BY-SA 4.0"
+  ],
+  "requirements": [
+    "retain per-row attribution and source SHA",
+    "review each license before redistribution or training",
+    "human-review task semantics and examples",
+    "deduplicate and split by source task",
+    "negative examples are not correct SFT targets"
+  ],
+  "model_weights_changed": false
+}

@@ -1,0 +1,57 @@
+name: Validate knowledge base
+
+on:
+  push:
+    branches: ["main", "research/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate JSON and source references
+        run: node scripts/validate.mjs
+      - name: Check widget and lab JavaScript syntax
+        run: |
+          node --check WIDGET/assistant.js
+          node --check INTEGRATION/qubira-assistant-widget.js
+          node --check LAB/worker.js
+          node --check LAB/retrieval.mjs
+          node --check LAB/vision.mjs
+          node --check scripts/source-ingest-gate.mjs
+          node --check scripts/export-training-candidates.mjs
+      - name: Audit registered source intake policy
+        run: node scripts/source-ingest-gate.mjs
+      - name: Check NERVE capability registry syntax
+        run: node --check ENGINE/capability-registry.js
+      - name: Check assistant and Worker JavaScript syntax
+        run: |
+          node --check ENGINE/retrieval.js
+          node --check ENGINE/workers-ai.js
+          node --check ENGINE/session-token.js
+          node --check ENGINE/web-search.js
+          node --check ENGINE/assistant-tools.js
+          node --check ENGINE/review-gate.js
+          node --check ENGINE/nerve.js
+          node --check ENGINE/agent-orchestrator.js
+          node --check ENGINE/agent-runner.js
+          node --check ENGINE/reasoning-engine.js
+          node --check ENGINE/associative-memory.js
+          node --check ENGINE/model-router.js
+          node --check scripts/prepare-sft-dataset.mjs
+          node --check scripts/audit-corpus.mjs
+          node scripts/audit-corpus.mjs DATASETS/seeds/qubira-arabic-seed.jsonl
+          python -m py_compile training/train_lora.py training/evaluate_lora.py
+          node --check WORKER/index.js
+          node --check WORKER/http.js
+      - name: Build Worker without deploying
+        run: npx --yes wrangler@4.36.0 deploy --dry-run --outdir=/tmp/qubira-worker-dry-run
+      - name: Run all engine tests
+        run: node --test ENGINE/*.test.mjs WORKER/*.test.mjs scripts/*.test.mjs

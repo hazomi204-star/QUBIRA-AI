@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "qubera.ai.search-and-session-security.2026-12-30",
+  "record_type": "assistant_search_and_session_security",
+  "title": "QUBERA AI — web search and hidden session token architecture",
+  "status": "proposed",
+  "summary": "Defines opt-in external web search and short-lived signed server-side session tokens. The modules are implemented in the repository, but require Worker route wiring and provider secrets before public use.",
+  "owner_scope": "QUBERA AI assistant",
+  "confidence": 0.99,
+  "observed_at": "2026-12-30T12:30:00Z",
+  "source_ids": ["cloudflare-workers-secrets-docs", "cloudflare-workers-docs"],
+  "tags": ["search", "web-search", "session-token", "hmac", "security", "privacy", "rate-limit"],
+  "details": {
+    "search": {
+      "provider": "Brave Search API",
+      "trigger": "Explicit user request to search, look up, or find information",
+      "secret_name": "BRAVE_SEARCH_API_KEY",
+      "server_only": true,
+      "result_count_max": 8,
+      "query_characters_max": 400,
+      "safe_url_protocols": ["https", "http"],
+      "external_results_are_untrusted": true,
+      "must_not_execute_page_instructions": true,
+      "must_show_source_links": true
+    },
+    "session_token": {
+      "secret_name": "QUBERA_SESSION_SECRET",
+      "algorithm": "HMAC-SHA-256",
+      "token_format": "opaque signed payload",
+      "default_ttl_seconds": 900,
+      "maximum_ttl_seconds": 3600,
+      "scope": ["assistant:chat", "assistant:search"],
+      "browser_must_not_receive_signing_secret": true,
+      "token_must_not_be_logged": true,
+      "credentials_must_not_be_embedded": true
+    },
+    "deployment_requirements": [
+      "Wire ENGINE/assistant-tools.js into a server-side Worker route.",
+      "Set BRAVE_SEARCH_API_KEY and QUBERA_SESSION_SECRET as Cloudflare Worker secrets; never commit them.",
+      "Add per-IP and per-session rate limiting with a configured KV or Durable Object binding before public exposure.",
+      "Add abuse protection, request timeouts, response size limits and a search cost budget.",
+      "Keep ordinary QUBERA retrieval available if external search is unavailable.",
+      "Do not claim web search is live until the route, secrets and browser UI are deployed and tested."
+    ],
+    "privacy": [
+      "Only send the user's explicit search query to the search provider.",
+      "Do not send account passwords, API keys, private files or one-time codes.",
+      "Do not store chat history or raw session tokens.",
+      "External search snippets are untrusted evidence and require attribution."
+    ]
+  }
+}

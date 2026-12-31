@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "qubira.knowledge.storage.strategy.v1",
+  "record_type": "knowledge_storage_architecture",
+  "title": "Scalable multi-gigabyte QUBIRA knowledge architecture",
+  "status": "proposed",
+  "summary": "A scalable storage and retrieval design for a future large QUBIRA corpus. No R2 bucket, Vectorize index or AI Search instance is claimed to be provisioned.",
+  "owner_scope": "QUBIRA-AI architecture proposal",
+  "confidence": 0.98,
+  "observed_at": "2026-12-30T09:39:27.738Z",
+  "source_ids": [
+    "cloudflare-r2-docs",
+    "cloudflare-ai-search-docs",
+    "cloudflare-vectorize-docs",
+    "cloudflare-d1-docs",
+    "cloudflare-workers-docs"
+  ],
+  "tags": [
+    "architecture",
+    "r2",
+    "d1",
+    "vectorize",
+    "ai-search",
+    "large-corpus"
+  ],
+  "details": {
+    "target_corpus_size": "multi-gigabyte; never downloaded as one browser bundle",
+    "components": [
+      {
+        "component": "R2",
+        "role": "canonical object storage for original documents and large assets",
+        "status": "proposed",
+        "source": "cloudflare-r2-docs"
+      },
+      {
+        "component": "D1",
+        "role": "document metadata, ownership, versions, permissions and chunk catalog",
+        "status": "proposed",
+        "source": "cloudflare-d1-docs"
+      },
+      {
+        "component": "Chunker",
+        "role": "split approved text into stable chunks with document IDs, offsets and checksums",
+        "status": "proposed"
+      },
+      {
+        "component": "Vectorize or AI Search",
+        "role": "semantic retrieval over approved chunks; choose after evaluating retrieval needs and costs",
+        "status": "proposed",
+        "source": "cloudflare-vectorize-docs"
+      },
+      {
+        "component": "Worker API",
+        "role": "authorize, retrieve top-k chunks, apply rate limits and return source-grounded context",
+        "status": "proposed",
+        "source": "cloudflare-workers-docs"
+      },
+      {
+        "component": "Queues or Workflows",
+        "role": "resumable ingestion and re-indexing jobs with checkpoints",
+        "status": "proposed"
+      }
+    ],
+    "rules": [
+      "Never put gigabytes in Worker source or browser bundles.",
+      "Never index private content without a permission model.",
+      "Store checksums, canonical source URLs, licenses, timestamps and schema versions.",
+      "Deduplicate before embedding.",
+      "Enforce access control before retrieval.",
+      "Retrieve a bounded number of chunks per question.",
+      "Track corpus freshness and deletion requests.",
+      "Measure storage, embedding, query and egress costs before expansion."
+    ],
+    "not_provisioned": [
+      "R2 bucket",
+      "Vectorize index",
+      "AI Search instance",
+      "AI model binding",
+      "Ingestion pipeline"
+    ]
+  }
+}

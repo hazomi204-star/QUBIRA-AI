@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0.0",
+  "scan_id": "qubira-vision-benchmark-discovery-2026-12-31",
+  "scanned_at": "2026-12-31T14:35:00Z",
+  "scope": "Public Hugging Face dataset metadata discovery for evaluating QUBIRA image understanding. Metadata only; no image files or dataset rows downloaded.",
+  "candidates": [
+    {
+      "id": "MMMU/MMMU",
+      "url": "https://huggingface.co/datasets/MMMU/MMMU",
+      "purpose": "Broad multidisciplinary visual reasoning and expert-level question answering",
+      "visibility": "public",
+      "gated": false,
+      "declared_license": "apache-2.0",
+      "languages": [
+        "en"
+      ],
+      "size_category": "10K<n<100K",
+      "downloads_30d": 89071,
+      "likes": 343,
+      "decision": "candidate_for_benchmark_after_original-content-rights_review"
+    },
+    {
+      "id": "MMMU/MMMU_Pro",
+      "url": "https://huggingface.co/datasets/MMMU/MMMU_Pro",
+      "purpose": "More robust multidisciplinary visual reasoning benchmark",
+      "visibility": "public",
+      "gated": false,
+      "declared_license": "apache-2.0",
+      "languages": [
+        "en"
+      ],
+      "size_category": "1K<n<10K",
+      "downloads_30d": 41278,
+      "likes": 107,
+      "decision": "candidate_for_benchmark_after_original-content-rights_review"
+    },
+    {
+      "id": "pixparse/docvqa-single-page-questions",
+      "url": "https://huggingface.co/datasets/pixparse/docvqa-single-page-questions",
+      "purpose": "Question answering over document images and OCR-like visual reading",
+      "visibility": "public",
+      "gated": false,
+      "declared_license": "mit",
+      "languages": [
+        "en"
+      ],
+      "size_category": "10K<n<100K",
+      "downloads_30d": 7193,
+      "likes": 13,
+      "card_summary": "Dataset card describes about 50,000 questions over 12,000+ document images.",
+      "decision": "candidate_for_benchmark_after_original-content-rights_review"
+    },
+    {
+      "id": "HuggingFaceM4/ChartQA",
+      "url": "https://huggingface.co/datasets/HuggingFaceM4/ChartQA",
+      "purpose": "Chart and graph interpretation, numerical and visual reasoning",
+      "visibility": "public",
+      "gated": false,
+      "declared_license": "gpl-3.0",
+      "languages": [],
+      "size_category": "10K<n<100K",
+      "downloads_30d": 47999,
+      "likes": 72,
+      "card_quality": "metadata sparse; card requests more information",
+      "decision": "hold_for_manual_license_and_upstream-provenance_review"
+    },
+    {
+      "id": "lmms-lab-encoder/ai2d",
+      "url": "https://huggingface.co/datasets/lmms-lab-encoder/ai2d",
+      "purpose": "Scientific diagram understanding and relational reasoning",
+      "visibility": "public",
+      "gated": false,
+      "declared_license": null,
+      "languages": [],
+      "size_category": "1K<n<10K",
+      "downloads_30d": 22363,
+      "likes": 27,
+      "decision": "do_not_ingest_until_license_and_original-source-terms_verified"
+    },
+    {
+      "id": "lmms-lab-encoder/textvqa",
+      "url": "https://huggingface.co/datasets/lmms-lab-encoder/textvqa",
+      "purpose": "Reading text embedded in natural images",
+      "visibility": "public",
+      "gated": false,
+      "declared_license": null,
+      "languages": [],
+      "size_category": "10K<n<100K",
+      "downloads_30d": 58696,
+      "likes": 28,
+      "decision": "do_not_ingest_until_license_and_original-source-terms_verified"
+    }
+  ],
+  "controls": {
+    "metadata_only": true,
+    "downloaded_rows": 0,
+    "downloaded_images": 0,
+    "approved_for_training": 0,
+    "approved_for_benchmark": 0,
+    "human_review_required": true,
+    "rationale": "A repository license tag is not proof that every embedded image, annotation, or upstream source asset can be redistributed or used for model training. Preserve source-specific rights and split evaluation from training."
+  },
+  "recommended_evaluation_slices": [
+    "document question answering",
+    "chart and table reading",
+    "scientific diagram understanding",
+    "text in natural scenes",
+    "multidisciplinary visual reasoning"
+  ],
+  "evaluation_policy": "Use a held-out evaluation split; do not train on benchmark evaluation/test rows. Record the exact dataset revision, license, source attribution and sample IDs before any download.",
+  "record_id": "qubira.research.vision-benchmarks.2026-12-31",
+  "record_type": "vision_benchmark_metadata_scan",
+  "title": "QUBIRA visual benchmark discovery and license review",
+  "status": "observed",
+  "summary": "Metadata-only scan of six public Hugging Face image and document benchmark repositories. Three declare Apache-2.0 or MIT, one declares GPL-3.0 with sparse metadata, and two have no repository license field confirmed. No dataset rows or images were downloaded and none are approved for training.",
+  "owner_scope": "QUBIRA AI visual evaluation research",
+  "confidence": 0.9,
+  "observed_at": "2026-12-31T14:35:00Z",
+  "source_ids": [
+    "hf-mmmu-dataset",
+    "hf-mmmu-pro-dataset",
+    "hf-docvqa-dataset",
+    "hf-chartqa-dataset",
+    "hf-ai2d-dataset",
+    "hf-textvqa-dataset"
+  ],
+  "tags": [
+    "qubira",
+    "vision",
+    "multimodal",
+    "dataset-discovery",
+    "license-review",
+    "evaluation"
+  ]
+}

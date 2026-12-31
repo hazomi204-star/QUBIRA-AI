@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "qubera.technical.d1.2026-12-30",
+  "record_type": "technical_explanation",
+  "title": "Cloudflare D1 relational database",
+  "status": "observed",
+  "summary": "D1 is a serverless SQLite-compatible relational database. Use prepared statements and bound parameters, design explicit schemas, add indexes for common filters, and use migrations to version schema changes. Do not expose admin SQL or databa",
+  "owner_scope": "QUBERA platform support and QUBIRA-AI technical knowledge",
+  "confidence": 0.9,
+  "observed_at": "2026-12-30T14:00:00Z",
+  "source_ids": [
+    "cloudflare-d1-docs",
+    "cloudflare-d1-migrations"
+  ],
+  "tags": [
+    "qubera",
+    "technical",
+    "playbook",
+    "d1"
+  ],
+  "keywords": [
+    "d1",
+    "database",
+    "sql",
+    "sqlite",
+    "قاعدة",
+    "البيانات",
+    "قواعد",
+    "بيانات",
+    "schema",
+    "migrations",
+    "migration",
+    "prepared",
+    "statements",
+    "queries",
+    "indexes",
+    "جداول"
+  ],
+  "answer": "D1 is a serverless SQLite-compatible relational database. Use prepared statements and bound parameters, design explicit schemas, add indexes for common filters, and use migrations to version schema changes. Do not expose admin SQL or database credentials in browser code. A configured DB binding is not proof that a particular query or table exists; verify migrations and query results through an authorized server-side path.",
+  "details": {
+    "explanation": "D1 is a serverless SQLite-compatible relational database. Use prepared statements and bound parameters, design explicit schemas, add indexes for common filters, and use migrations to version schema changes. Do not expose admin SQL or database credentials in browser code. A configured DB binding is not proof that a particular query or table exists; verify migrations and query results through an authorized server-side path.",
+    "diagnostic_questions": [
+      "ما المسار أو الخدمة المعنية؟",
+      "هل المشكلة في preview أم production؟",
+      "ما رمز HTTP ورسالة الخطأ بعد إزالة الأسرار؟"
+    ],
+    "safety": "Do not expose credentials or private account data.",
+    "evidence_boundary": "General technical guidance; verify current QUBERA deployment state independently."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "name": "QUBIRA Nerve",
+  "codename": "NERVE",
+  "status": "runtime_architecture_prototype",
+  "purpose": "Build useful task competence by activating structured explanations, verified knowledge and reusable capability libraries at runtime instead of requiring every fact to be stored in model weights.",
+  "principle": "The nerve is a lightweight orchestration and retrieval layer. It is not, by itself, a trained neural network or a replacement for a language model.",
+  "layers": [
+    {"id":"nerve-core","role":"normalize intent, identify task and activate relevant knowledge records"},
+    {"id":"explanation-data","role":"store reviewed explanations, procedures, examples, preconditions and expected outcomes"},
+    {"id":"capability-library","role":"index reusable code modules, API descriptions, schemas, tests and tool contracts"},
+    {"id":"evidence-memory","role":"retain provenance, freshness, confidence, status and source links"},
+    {"id":"reasoning-controller","role":"compose bounded context, compare evidence, ask for missing inputs and check results"},
+    {"id":"review-gate","role":"detect unsupported claims, secrets, unsafe actions and execution claims"}
+  ],
+  "record_contract": {
+    "required": ["id", "title", "keywords", "status", "sources"],
+    "recommended": ["explanation", "answer", "library_refs", "confidence", "updated_at", "preconditions", "expected_outcome", "tests"],
+    "status_values": ["verified", "observed", "proposed", "inferred", "unknown"]
+  },
+  "runtime_flow": ["understand_query", "activate_nerve", "retrieve_explanations", "resolve_library_refs", "compose_bounded_context", "generate_or_template_answer", "review_answer", "return_sources_and_uncertainty"],
+  "resource_strategy": {
+    "large_corpus_in_browser": false,
+    "retrieve_only_relevant_records": true,
+    "lazy_load_library_modules": true,
+    "cache_public_immutable_indexes": true,
+    "keep_secrets_out_of_knowledge": true,
+    "no_gpu_required_for_retrieval_layer": true
+  },
+  "evaluation": ["answer_accuracy", "source_traceability", "task_completion", "latency", "memory_footprint", "prompt_injection_resistance", "secret_leakage"],
+  "limitations": [
+    "Knowledge activation does not create new language understanding or general reasoning weights.",
+    "A small generator or a deterministic response engine is still required to compose fluent answers.",
+    "Quality depends on reviewed explanations, correct library implementations and evaluation coverage."
+  ]
+}

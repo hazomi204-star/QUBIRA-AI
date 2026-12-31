@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "multilingual_capability_blueprint",
+  "status": "implemented_as_instruction_profile_not_trained_model",
+  "language_policy": "Respond in the user's language when the model supports it; preserve code, identifiers, paths, commands and error strings exactly. If uncertain about a language, state the limitation and ask one focused clarification rather than silently translating technical tokens.",
+  "natural_languages": [
+    {
+      "name": "Arabic",
+      "code": "ar",
+      "coverage": "Modern Standard Arabic; Levantine, Gulf, Egyptian variants"
+    },
+    {
+      "name": "English",
+      "code": "en",
+      "coverage": "US, UK, international technical English"
+    },
+    {
+      "name": "French",
+      "code": "fr",
+      "coverage": "French"
+    },
+    {
+      "name": "Spanish",
+      "code": "es",
+      "coverage": "Spanish"
+    },
+    {
+      "name": "German",
+      "code": "de",
+      "coverage": "German"
+    },
+    {
+      "name": "Portuguese",
+      "code": "pt",
+      "coverage": "Brazilian and European Portuguese"
+    },
+    {
+      "name": "Italian",
+      "code": "it",
+      "coverage": "Italian"
+    },
+    {
+      "name": "Dutch",
+      "code": "nl",
+      "coverage": "Dutch"
+    },
+    {
+      "name": "Turkish",
+      "code": "tr",
+      "coverage": "Turkish"
+    },
+    {
+      "name": "Persian",
+      "code": "fa",
+      "coverage": "Persian"
+    },
+    {
+      "name": "Urdu",
+      "code": "ur",
+      "coverage": "Urdu"
+    },
+    {
+      "name": "Hindi",
+      "code": "hi",
+      "coverage": "Hindi"
+    },
+    {
+      "name": "Bengali",
+      "code": "bn",
+      "coverage": "Bengali"
+    },
+    {
+      "name": "Indonesian",
+      "code": "id",
+      "coverage": "Indonesian"
+    },
+    {
+      "name": "Malay",
+      "code": "ms",
+      "coverage": "Malay"
+    },
+    {
+      "name": "Chinese Simplified",
+      "code": "zh-Hans",
+      "coverage": "Simplified Chinese"
+    },
+    {
+      "name": "Chinese Traditional",
+      "code": "zh-Hant",
+      "coverage": "Traditional Chinese"
+    },
+    {
+      "name": "Japanese",
+      "code": "ja",
+      "coverage": "Japanese"
+    },
+    {
+      "name": "Korean",
+      "code": "ko",
+      "coverage": "Korean"
+    },
+    {
+      "name": "Russian",
+      "code": "ru",
+      "coverage": "Russian"
+    },
+    {
+      "name": "Ukrainian",
+      "code": "uk",
+      "coverage": "Ukrainian"
+    },
+    {
+      "name": "Swahili",
+      "code": "sw",
+      "coverage": "Swahili"
+    }
+  ],
+  "technical_languages": [
+    "JavaScript",
+    "TypeScript",
+    "Python",
+    "Rust",
+    "Go",
+    "C",
+    "C++",
+    "C#",
+    "Java",
+    "Kotlin",
+    "Swift",
+    "PHP",
+    "Ruby",
+    "Elixir",
+    "Erlang",
+    "Scala",
+    "Dart",
+    "R",
+    "Julia",
+    "SQL",
+    "Bash",
+    "PowerShell",
+    "Lua",
+    "Haskell",
+    "OCaml",
+    "Zig",
+    "Solidity",
+    "WebAssembly Text"
+  ],
+  "formats_and_protocols": [
+    "JSON",
+    "JSONL",
+    "YAML",
+    "TOML",
+    "XML",
+    "HTML",
+    "CSS",
+    "Markdown",
+    "GraphQL",
+    "OpenAPI",
+    "HTTP",
+    "WebSocket",
+    "gRPC",
+    "OAuth 2.0",
+    "OIDC",
+    "JWT",
+    "DNS",
+    "TLS"
+  ],
+  "capabilities": [
+    "language_detection",
+    "technical_token_preservation",
+    "code_explanation",
+    "code_review",
+    "error_diagnosis",
+    "translation_on_request",
+    "multilingual_response",
+    "uncertainty_disclosure"
+  ],
+  "limitations": [
+    "This file is a capability and evaluation specification, not proof that all listed languages are equally fluent.",
+    "Actual language quality depends on the enabled model and must be benchmarked.",
+    "No model weights are trained or modified by adding this file."
+  ]
+}
