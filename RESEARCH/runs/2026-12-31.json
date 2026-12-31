@@ -67,11 +67,22 @@
       "name": "DialogStudio",
       "source_url": "https://github.com/salesforce/DialogStudio",
       "publisher": "Salesforce Research",
-      "license": "not verified in this run",
-      "license_scope": "repository and individual datasets not yet checked",
-      "status": "catalogued",
-      "decision": "no ingestion until repository LICENSE and dataset cards reviewed",
-      "confidence": "low"
+      "license": "Apache-2.0 for code; modified datasets vary: some Apache-2.0, some retain original licenses, and some have no explicit license but cite papers",
+      "license_scope": "repository code is Apache-2.0; each dataset folder's original license and modification terms must be checked individually",
+      "status": "researched",
+      "decision": "metadata-only; per-dataset license audit required before ingestion",
+      "confidence": "high"
+    },
+    {
+      "id": "cloudflare.workers-ai-binding.2026-12-31",
+      "name": "Workers AI binding and inference",
+      "source_url": "https://developers.cloudflare.com/workers-ai/configuration/bindings/",
+      "publisher": "Cloudflare",
+      "license": "official documentation; model weights and provider terms remain model-specific",
+      "license_scope": "Workers AI API binding; model availability and billing are separate",
+      "status": "researched",
+      "summary": "Workers AI requires an explicit AI binding; inference uses env.AI.run. Local development can still execute remote inference and incur usage charges, so CI should mock the binding and production inference must remain opt-in.",
+      "confidence": "high"
     }
   ],
   "cloudflare": [
@@ -146,6 +157,6 @@
     "No training or model-weight update occurred; NERVE is retrieval/knowledge/planning only.",
     "The research branch contains 85 changed files and 262 commits relative to PR base; review scope is broad and should be reduced or reviewed carefully before merge.",
     "Site sitemap and robots could not be fetched; a successful bounded site crawl remains unverified.",
-    "DialogStudio repository and per-dataset terms remain unverified."
+    "DialogStudio code is Apache-2.0, but its modified datasets have mixed terms; per-dataset folder license review remains mandatory."
   ]
 }
