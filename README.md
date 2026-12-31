@@ -33,7 +33,7 @@ node --test ENGINE/retrieval.test.mjs
 
 - `BRAIN/agent-team.json` defines 100 specialist task profiles across 10 knowledge departments, coordinated by one bounded orchestrator.
 - These profiles are not 100 live model instances. Parallel execution requires a deployed runner, queue, provider, budget controls and monitoring.
-- `KNOWLEDGE/identity/qubera-ai.json` defines QUBIRA AI's identity and records Hazem Alomari (حازم العمري) as developer based on the project owner's explicit statement.
+- `KNOWLEDGE/identity/qubera-ai.json` defines QUBIRA AI's product provenance: developed by QUBIRA (كيوبيرا), led by Zil Hazem Alomari (زيل حازم العمري), based on the project owner's explicit attribution. This refers to the QUBIRA product, integration and knowledge system, not authorship or pretraining of the upstream foundation model.
 - The NERVE layer activates curated explanations, references and capability cards at request time; it does not train foundation-model weights.
 
 ## Knowledge collection and evaluation
