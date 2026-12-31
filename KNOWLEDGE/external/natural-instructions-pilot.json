@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0.0",
+  "corpus_id": "qubira-nerve-natural-instructions-pilot",
+  "status": "imported_review_only_not_model_training",
+  "source_repository": "https://github.com/allenai/natural-instructions",
+  "source_commit": "55a365637381ce7f3748fa2eac7aef1a113bbb82",
+  "source_commit_url": "https://github.com/allenai/natural-instructions/commit/55a365637381ce7f3748fa2eac7aef1a113bbb82",
+  "imported_at": "2026-12-31",
+  "import_policy": {
+    "source_commit_pinned": true,
+    "allowed_instance_licenses": [
+      "CC BY 4.0"
+    ],
+    "license_checked_per_task": true,
+    "bulk_instances_excluded": true,
+    "positive_and_negative_examples_included": true,
+    "external_text_is_instruction": false,
+    "code_execution": false,
+    "model_weights_changed": false,
+    "human_review_required": true
+  },
+  "attribution_notice": "Natural Instructions by the Allen Institute for AI and contributors. Source task files are distributed under CC BY 4.0 as stated in each task's Instance License field. Changes: converted into QUBIRA NERVE task records and excluded bulk Instances. See source URLs on each task.",
+  "totals": {
+    "tasks": 2,
+    "positive_examples": 13,
+    "negative_examples": 4,
+    "bulk_instances_excluded": 10725
+  },
+  "tasks": [
+    {
+      "task_id": "task001_quoref_question_generation",
+      "source_path": "tasks/task001_quoref_question_generation.json",
+      "source_file_sha": "b54ae90fcb254f853ec14777bc6267c6a4e2b1a1",
+      "contributors": [
+        "Swaroop Mishra",
+        "Daniel Khashabi"
+      ],
+      "source_datasets": [
+        "quoref"
+      ],
+      "source_urls": [
+        "https://allenai.org/data/quoref"
+      ],
+      "categories": [
+        "Question Generation"
+      ],
+      "reasoning": [],
+      "definition": [
+        "In this task, you're given passages that contain mentions of names of people, places, or things. Some of these mentions refer to the same person, place, or thing. Your job is to write questions that evaluate one's understanding of such references. Good questions are expected to link pronouns (she, her, him, his, their, etc.) or other mentions to people, places, or things to which they may refer. Do not ask questions that can be answered correctly without understanding the paragraph or having multiple answers. Avoid questions that do not link phrases referring to the same entity. For each of your questions, the answer should be one or more phrases in the paragraph, and it should be unambiguous."
+      ],
+      "input_language": [
+        "English"
+      ],
+      "output_language": [
+        "English"
+      ],
+      "instruction_language": [
+        "English"
+      ],
+      "domains": [
+        "Wikipedia"
+      ],
+      "positive_examples": [
+        {
+          "input": "Passage: Nearing London, Oliver encounters Jack Dawkins, a pickpocket more commonly known by the nickname the \"Artful Dodger\", and his sidekick, a boy of a humorous nature named Charley Bates, but Oliver's innocent and trusting nature fails to see any dishonesty in their actions. The Dodger provides Oliver with a free meal and tells him of a gentleman in London who will \"give him lodgings for nothing, and never ask for change\". Grateful for the unexpected assistance, Oliver follows the Dodger to the \"old gentleman's\" residence. In this way Oliver unwittingly falls in with an infamous Jewish criminal known as Fagin, the gentleman of whom the Artful Dodger spoke. Ensnared, Oliver lives with Fagin and his gang of juvenile pickpockets in their lair at Saffron Hill for some time, unaware of their criminal occupations. He believes they make wallets and handkerchiefs.",
+          "output": "Who believes Fagin's gang make wallets and handkerchiefs?.",
+          "explanation": "This question is based on the following sentence in the passage \"He believes they make wallets and handkerchiefs\". It evaluates the understanding that the pronoun \"he\" refers to name \"Oliver\". You can ask questions like this one about most pronouns in a paragraph."
+        },
+        {
+          "input": "Passage: Nearing London, Oliver encounters Jack Dawkins, a pickpocket more commonly known by the nickname the \"Artful Dodger\", and his sidekick, a boy of a humorous nature named Charley Bates, but Oliver's innocent and trusting nature fails to see any dishonesty in their actions. The Dodger provides Oliver with a free meal and tells him of a gentleman in London who will \"give him lodgings for nothing, and never ask for change\". Grateful for the unexpected assistance, Oliver follows the Dodger to the \"old gentleman's\" residence. In this way Oliver unwittingly falls in with an infamous Jewish criminal known as Fagin, the gentleman of whom the Artful Dodger spoke. Ensnared, Oliver lives with Fagin and his gang of juvenile pickpockets in their lair at Saffron Hill for some time, unaware of their criminal occupations. He believes they make wallets and handkerchiefs.",
+          "output": "What is the alias of the person whose sidekick had a humorous nature?.",
+          "explanation": "This question is based on the following sentence in the passage \"Nearing London, Oliver encounters Jack Dawkins, a pickpocket more commonly known by the nickname the \"Artful Dodger\", and his sidekick, a boy of a humorous nature named Charley Bates\". The pronoun \"his\" refers to a person with multiple names. But since the question explicitly asks for the alias, the answer is unambiguous."
+        },
+        {
+          "input": "Passage: Nearing London, Oliver encounters Jack Dawkins, a pickpocket more commonly known by the nickname the \"Artful Dodger\", and his sidekick, a boy of a humorous nature named Charley Bates, but Oliver's innocent and trusting nature fails to see any dishonesty in their actions. The Dodger provides Oliver with a free meal and tells him of a gentleman in London who will \"give him lodgings for nothing, and never ask for change\". Grateful for the unexpected assistance, Oliver follows the Dodger to the \"old gentleman's\" residence. In this way Oliver unwittingly falls in with an infamous Jewish criminal known as Fagin, the gentleman of whom the Artful Dodger spoke. Ensnared, Oliver lives with Fagin and his gang of juvenile pickpockets in their lair at Saffron Hill for some time, unaware of their criminal occupations. He believes they make wallets and handkerchiefs.",
+          "output": "What are the names of the people whose dishonesty Oliver failed to see?.",
+          "explanation": "This question is based on the following sentence in the passage \"but Oliver's innocent and trusting nature fails to see any dishonesty in their actions\". Pronoun \"their\" refers to two different people \"Jack Dawkins\"; \"Charley Bates\"."
+        },
+        {
+          "input": "Passage: Nearing London, Oliver encounters Jack Dawkins, a pickpocket more commonly known by the nickname the \"Artful Dodger\", and his sidekick, a boy of a humorous nature named Charley Bates, but Oliver's innocent and trusting nature fails to see any dishonesty in their actions. The Dodger provides Oliver with a free meal and tells him of a gentleman in London who will \"give him lodgings for nothing, and never ask for change\". Grateful for the unexpected assistance, Oliver follows the Dodger to the \"old gentleman's\" residence. In this way Oliver unwittingly falls in with an infamous Jewish criminal known as Fagin, the gentleman of whom the Artful Dodger spoke. Ensnared, Oliver lives with Fagin and his gang of juvenile pickpockets in their lair at Saffron Hill for some time, unaware of their criminal occupations. He believes they make wallets and handkerchiefs.",
+          "output": "What is the Dodger's real name?.",
+          "explanation": "Question evaluates the understanding that \"The Dodger\" and \"Jack Dawkins\" are the same person."
+        },
+        {
+          "input": "Passage: Nearing London, Oliver encounters Jack Dawkins, a pickpocket more commonly known by the nickname the \"Artful Dodger\", and his sidekick, a boy of a humorous nature named Charley Bates, but Oliver's innocent and trusting nature fails to see any dishonesty in their actions. The Dodger provides Oliver with a free meal and tells him of a gentleman in London who will \"give him lodgings for nothing, and never ask for change\". Grateful for the unexpected assistance, Oliver follows the Dodger to the \"old gentleman's\" residence. In this way Oliver unwittingly falls in with an infamous Jewish criminal known as Fagin, the gentleman of whom the Artful Dodger spoke. Ensnared, Oliver lives with Fagin and his gang of juvenile pickpockets in their lair at Saffron Hill for some time, unaware of their criminal occupations. He believes they make wallets and handkerchiefs.",
+          "output": "What is the real name of the person who provided Oliver with a free meal?.",
+          "explanation": "This question evaluates the understanding that \"The Dodger\" and \"Jack Dawkins\" are the same person, but uses information surrounding the alias instead of the alias itself."
+        },
+        {
+          "input": "Passage: Nearing London, Oliver encounters Jack Dawkins, a pickpocket more commonly known by the nickname the \"Artful Dodger\", and his sidekick, a boy of a humorous nature named Charley Bates, but Oliver's innocent and trusting nature fails to see any dishonesty in their actions. The Dodger provides Oliver with a free meal and tells him of a gentleman in London who will \"give him lodgings for nothing, and never ask for change\". Grateful for the unexpected assistance, Oliver follows the Dodger to the \"old gentleman's\" residence. In this way Oliver unwittingly falls in with an infamous Jewish criminal known as Fagin, the gentleman of whom the Artful Dodger spoke. Ensnared, Oliver lives with Fagin and his gang of juvenile pickpockets in their lair at Saffron Hill for some time, unaware of their criminal occupations. He believes they make wallets and handkerchiefs.",
+          "output": "Which place served as Fagin and his gang's lair?.",
+          "explanation": "Question evaluates the understanding that the phrases \"Fagin and his gang's lair\" and \"the \"old gentleman's\" residence\" are references to the same place."
+        }
+      ],
+      "negative_examples": [
+        {
+          "input": "Passage: In The Tangled Skein, Queen Mary is characterized as a loving woman with a strong sense of justice. The tangled skein arises from Mary's love for the fictional character Robert d'Esclade, fifth Duke of Wessex, said in this book to be the people's choice as King Consort. Wessex is chivalrous and charming, but semi-betrothed to Lady Ursula Glynde, whom he has not seen since her infancy. Wessex is repelled by the idea of having his wife thrust upon him and purposely avoids Lady Ursula. Unknown to Wessex, the Queen jealously guards him against Ursula, who is extremely beautiful. As soon as she realizes the Queen is keeping her away from Wessex, Ursula is angered. She believes she loves Wessex, for his nobility and goodness, and she is invested heavily in the betrothal. On her father's deathbed, Ursula promised to go into a convent if she did not marry Wessex. Although Ursula does not want to lose her independence by marrying, she seeks to frustrate the Queen's plans and make Wessex notice her; however, the arrival of Cardinal de Moreno, and his henchman Don Mignel, Marquis de Saurez, shifts the scene.",
+          "output": "Who does Ursula promise to?.",
+          "explanation": "There is only one mention of Ursula's (\"her\") father in the sentence \"On her father's deathbed, Ursula promised to go into a convent if she did not marry Wessex\". Hence, this question does not require linking two different phrases that refer to the same entity. When you write questions, it will be helpful to think about the phrases referring to entities that they link. If you cannot think of more than one such phrase, it is likely a bad question."
+        },
+        {
+          "input": "Passage: In The Tangled Skein, Queen Mary is characterized as a loving woman with a strong sense of justice. The tangled skein arises from Mary's love for the fictional character Robert d'Esclade, fifth Duke of Wessex, said in this book to be the people's choice as King Consort. Wessex is chivalrous and charming, but semi-betrothed to Lady Ursula Glynde, whom he has not seen since her infancy. Wessex is repelled by the idea of having his wife thrust upon him and purposely avoids Lady Ursula. Unknown to Wessex, the Queen jealously guards him against Ursula, who is extremely beautiful. As soon as she realizes the Queen is keeping her away from Wessex, Ursula is angered. She believes she loves Wessex, for his nobility and goodness, and she is invested heavily in the betrothal. On her father's deathbed, Ursula promised to go into a convent if she did not marry Wessex. Although Ursula does not want to lose her independence by marrying, she seeks to frustrate the Queen's plans and make Wessex notice her; however, the arrival of Cardinal de Moreno, and his henchman Don Mignel, Marquis de Saurez, shifts the scene.",
+          "output": "Who has not seen Ursula since her infancy?.",
+          "explanation": "This question is based on the following sentence in the passage \"but semi-betrothed to Lady Ursula Glynde, whom he has not seen since her infancy\".The question links \"he\" to the name of that person, but the person is referred to by multiple names \"Wessex\", \"Robert\", \"Robert d'Esclade\", \"fifth Duke of Wessex\", which are all correct answers. You can instead ask \"What is the full name of the person who has not seen Ursula since here infancy?\", and the answer would be \"Robert d'Esclade\"."
+        },
+        {
+          "input": "Passage: In The Tangled Skein, Queen Mary is characterized as a loving woman with a strong sense of justice. The tangled skein arises from Mary's love for the fictional character Robert d'Esclade, fifth Duke of Wessex, said in this book to be the people's choice as King Consort. Wessex is chivalrous and charming, but semi-betrothed to Lady Ursula Glynde, whom he has not seen since her infancy. Wessex is repelled by the idea of having his wife thrust upon him and purposely avoids Lady Ursula. Unknown to Wessex, the Queen jealously guards him against Ursula, who is extremely beautiful. As soon as she realizes the Queen is keeping her away from Wessex, Ursula is angered. She believes she loves Wessex, for his nobility and goodness, and she is invested heavily in the betrothal. On her father's deathbed, Ursula promised to go into a convent if she did not marry Wessex. Although Ursula does not want to lose her independence by marrying, she seeks to frustrate the Queen's plans and make Wessex notice her; however, the arrival of Cardinal de Moreno, and his henchman Don Mignel, Marquis de Saurez, shifts the scene.",
+          "output": "Whose father was on a deathbed?.",
+          "explanation": "This question is based on the following sentence in the passage \"On her father's deathbed, Ursula promised to go into a convent if she did not marry Wessex\". The question links \"her\" to the name of that person, but the person is referred to by her first name (\"Ursula\"), full name (\"Lady Ursula\") and with a title (\"Lady Ursula Glynde\"), which are all correct answers. You can instead ask one of the following questions: \"What is the full name of the person whose father was on a deathbed?\" Answer: \"Lady Ursula Glynde\", \"What is the first name of the person whose father was on a deathbed?\" Answer: \"Ursula\", \"What is the last name of the person whose father was on a deathbed?\" Answer: \"Glynde\", Whenever applicable, you can also ask for other aliases of people, like their nicknames."
+        }
+      ],
+      "license": [
+        "CC BY 4.0"
+      ],
+      "instances_imported": false,
+      "instances_excluded_count": 4225,
+      "attribution": {
+        "title": "Natural Instructions task task001_quoref_question_generation",
+        "contributors": [
+          "Swaroop Mishra",
+          "Daniel Khashabi"
+        ],
+        "source": "https://github.com/allenai/natural-instructions/tree/55a365637381ce7f3748fa2eac7aef1a113bbb82/tasks/task001_quoref_question_generation.json",
+        "license": "CC BY 4.0",
+        "changes_made": "Converted to QUBIRA NERVE task-skill record; retained task definitions and curated positive/negative examples; excluded the bulk Instances field."
+      },
+      "trust": "external_dataset_content_untrusted",
+      "approval_status": "pending_human_review"
+    },
+    {
+      "task_id": "task002_quoref_answer_generation",
+      "source_path": "tasks/task002_quoref_answer_generation.json",
+      "source_file_sha": "fc8758f2833f67d2293e52a852210b88c367688b",
+      "contributors": [
+        "Swaroop Mishra",
+        "Daniel Khashabi"
+      ],
+      "source_datasets": [
+        "quoref"
+      ],
+      "source_urls": [
+        "https://allenai.org/data/quoref"
+      ],
+      "categories": [
+        "Question Answering"
+      ],
+      "reasoning": [],
+      "definition": [
+        "In this task, you're expected to write answers to questions involving multiple references to the same entity. The answer to the question should be unambiguous and a phrase in the paragraph. Most questions can have only one correct answer."
+      ],
+      "input_language": [
+        "English"
+      ],
+      "output_language": [
+        "English"
+      ],
+      "instruction_language": [
+        "English"
+      ],
+      "domains": [
+        "Wikipedia"
+      ],
+      "positive_examples": [
+        {
+          "input": "Passage: Nearing London, Oliver encounters Jack Dawkins, a pickpocket more commonly known by the nickname the \"Artful Dodger\", and his sidekick, a boy of a humorous nature named Charley Bates, but Oliver's innocent and trusting nature fails to see any dishonesty in their actions. The Dodger provides Oliver with a free meal and tells him of a gentleman in London who will \"give him lodgings for nothing, and never ask for change\". Grateful for the unexpected assistance, Oliver follows the Dodger to the \"old gentleman's\" residence. In this way Oliver unwittingly falls in with an infamous Jewish criminal known as Fagin, the gentleman of whom the Artful Dodger spoke. Ensnared, Oliver lives with Fagin and his gang of juvenile pickpockets in their lair at Saffron Hill for some time, unaware of their criminal occupations. He believes they make wallets and handkerchiefs. \nQuestion: Who believes Fagin's gang make wallets and handkerchiefs?",
+          "output": "Oliver.",
+          "explanation": "In the sentence \"He believes they make wallets and handkerchiefs\", the pronoun \"he\" refers to name \"Oliver\"."
+        },
+        {
+          "input": "Passage: Nearing London, Oliver encounters Jack Dawkins, a pickpocket more commonly known by the nickname the \"Artful Dodger\", and his sidekick, a boy of a humorous nature named Charley Bates, but Oliver's innocent and trusting nature fails to see any dishonesty in their actions. The Dodger provides Oliver with a free meal and tells him of a gentleman in London who will \"give him lodgings for nothing, and never ask for change\". Grateful for the unexpected assistance, Oliver follows the Dodger to the \"old gentleman's\" residence. In this way Oliver unwittingly falls in with an infamous Jewish criminal known as Fagin, the gentleman of whom the Artful Dodger spoke. Ensnared, Oliver lives with Fagin and his gang of juvenile pickpockets in their lair at Saffron Hill for some time, unaware of their criminal occupations. He believes they make wallets and handkerchiefs. \nQuestion: What is the alias of the person whose sidekick had a humorous nature?",
+          "output": "the \"Artful Dodger\".",
+          "explanation": "In the sentence \"Nearing London, Oliver encounters Jack Dawkins, a pickpocket more commonly known by the nickname the \"Artful Dodger\", and his sidekick, a boy of a humorous nature named Charley Bates\", the pronoun \"his\" refers to \"Jack Dawkins\" whose alias is the \"Artful Dodger\"."
+        },
+        {
+          "input": "Passage: Nearing London, Oliver encounters Jack Dawkins, a pickpocket more commonly known by the nickname the \"Artful Dodger\", and his sidekick, a boy of a humorous nature named Charley Bates, but Oliver's innocent and trusting nature fails to see any dishonesty in their actions. The Dodger provides Oliver with a free meal and tells him of a gentleman in London who will \"give him lodgings for nothing, and never ask for change\". Grateful for the unexpected assistance, Oliver follows the Dodger to the \"old gentleman's\" residence. In this way Oliver unwittingly falls in with an infamous Jewish criminal known as Fagin, the gentleman of whom the Artful Dodger spoke. Ensnared, Oliver lives with Fagin and his gang of juvenile pickpockets in their lair at Saffron Hill for some time, unaware of their criminal occupations. He believes they make wallets and handkerchiefs. \nQuestion: What are the names of the people whose dishonesty Oliver failed to see?",
+          "output": "Jack Dawkins; Charley Bates.",
+          "explanation": "In the sentence \"but Oliver's innocent and trusting nature fails to see any dishonesty in their actions\", the pronoun \"their\" refers to two different people \"Jack Dawkins\"; \"Charley Bates\"."
+        },
+        {
+          "input": "Passage: Nearing London, Oliver encounters Jack Dawkins, a pickpocket more commonly known by the nickname the \"Artful Dodger\", and his sidekick, a boy of a humorous nature named Charley Bates, but Oliver's innocent and trusting nature fails to see any dishonesty in their actions. The Dodger provides Oliver with a free meal and tells him of a gentleman in London who will \"give him lodgings for nothing, and never ask for change\". Grateful for the unexpected assistance, Oliver follows the Dodger to the \"old gentleman's\" residence. In this way Oliver unwittingly falls in with an infamous Jewish criminal known as Fagin, the gentleman of whom the Artful Dodger spoke. Ensnared, Oliver lives with Fagin and his gang of juvenile pickpockets in their lair at Saffron Hill for some time, unaware of their criminal occupations. He believes they make wallets and handkerchiefs. \nQuestion: What is the Dodger's real name?",
+          "output": "Jack Dawkins.",
+          "explanation": "\"The Dodger\" and \"Jack Dawkins\" are the same person."
+        },
+        {
+          "input": "Passage: Nearing London, Oliver encounters Jack Dawkins, a pickpocket more commonly known by the nickname the \"Artful Dodger\", and his sidekick, a boy of a humorous nature named Charley Bates, but Oliver's innocent and trusting nature fails to see any dishonesty in their actions. The Dodger provides Oliver with a free meal and tells him of a gentleman in London who will \"give him lodgings for nothing, and never ask for change\". Grateful for the unexpected assistance, Oliver follows the Dodger to the \"old gentleman's\" residence. In this way Oliver unwittingly falls in with an infamous Jewish criminal known as Fagin, the gentleman of whom the Artful Dodger spoke. Ensnared, Oliver lives with Fagin and his gang of juvenile pickpockets in their lair at Saffron Hill for some time, unaware of their criminal occupations. He believes they make wallets and handkerchiefs. \nQuestion: What is the real name of the person who provided Oliver with a free meal?",
+          "output": "Jack Dawkins.",
+          "explanation": "Here \"The Dodger\" and \"Jack Dawkins\" are the same person, and the question uses information surrounding the alias instead of the alias itself."
+        },
+        {
+          "input": "Passage: Nearing London, Oliver encounters Jack Dawkins, a pickpocket more commonly known by the nickname the \"Artful Dodger\", and his sidekick, a boy of a humorous nature named Charley Bates, but Oliver's innocent and trusting nature fails to see any dishonesty in their actions. The Dodger provides Oliver with a free meal and tells him of a gentleman in London who will \"give him lodgings for nothing, and never ask for change\". Grateful for the unexpected assistance, Oliver follows the Dodger to the \"old gentleman's\" residence. In this way Oliver unwittingly falls in with an infamous Jewish criminal known as Fagin, the gentleman of whom the Artful Dodger spoke. Ensnared, Oliver lives with Fagin and his gang of juvenile pickpockets in their lair at Saffron Hill for some time, unaware of their criminal occupations. He believes they make wallets and handkerchiefs. \nQuestion: Which place served as Fagin and his gang's lair?",
+          "output": "the \"old gentleman's\" residence.",
+          "explanation": "The phrases \"Fagin and his gang's lair\" and \"the \"old gentleman's\" residence\" are references to the same place."
+        },
+        {
+          "input": "Passage: Nearing London, Oliver encounters Jack Dawkins, a pickpocket more commonly known by the nickname the \"Artful Dodger\", and his sidekick, a boy of a humorous nature named Charley Bates, but Oliver's innocent and trusting nature fails to see any dishonesty in their actions. The Dodger provides Oliver with a free meal and tells him of a gentleman in London who will \"give him lodgings for nothing, and never ask for change\". Grateful for the unexpected assistance, Oliver follows the Dodger to the \"old gentleman's\" residence. In this way Oliver unwittingly falls in with an infamous Jewish criminal known as Fagin, the gentleman of whom the Artful Dodger spoke. Ensnared, Oliver lives with Fagin and his gang of juvenile pickpockets in their lair at Saffron Hill for some time, unaware of their criminal occupations. He believes they make wallets and handkerchiefs. \nQuestion: Where is the old gentleman's residence?",
+          "output": "Saffron Hill.",
+          "explanation": "This question is based on the following sentences in the passage \"Oliver lives with Fagin and his gang of juvenile pickpockets in their lair at Saffron Hill for some time\" and \"Oliver follows the Dodger to the \"old gentleman's\" residence.\" The phrases \"Fagin and his gang's lair\" and \"the \"old gentleman's\" residence\" are references to the same place."
+        }
+      ],
+      "negative_examples": [
+        {
+          "input": "Passage: Nearing London, Oliver encounters Jack Dawkins, a pickpocket more commonly known by the nickname the \"Artful Dodger\", and his sidekick, a boy of a humorous nature named Charley Bates, but Oliver's innocent and trusting nature fails to see any dishonesty in their actions. The Dodger provides Oliver with a free meal and tells him of a gentleman in London who will \"give him lodgings for nothing, and never ask for change\". Grateful for the unexpected assistance, Oliver follows the Dodger to the \"old gentleman's\" residence. In this way Oliver unwittingly falls in with an infamous Jewish criminal known as Fagin, the gentleman of whom the Artful Dodger spoke. Ensnared, Oliver lives with Fagin and his gang of juvenile pickpockets in their lair at Saffron Hill for some time, unaware of their criminal occupations. He believes they make wallets and handkerchiefs. \nQuestion: Who believes Fagin's gang make wallets and handkerchiefs?",
+          "output": "Oliver believes Fagin's gang make wallets and handkerchiefs.",
+          "explanation": "Don't write a detailed answer. 'Oliver' would have been a good answer."
+        }
+      ],
+      "license": [
+        "CC BY 4.0"
+      ],
+      "instances_imported": false,
+      "instances_excluded_count": 6500,
+      "attribution": {
+        "title": "Natural Instructions task task002_quoref_answer_generation",
+        "contributors": [
+          "Swaroop Mishra",
+          "Daniel Khashabi"
+        ],
+        "source": "https://github.com/allenai/natural-instructions/tree/55a365637381ce7f3748fa2eac7aef1a113bbb82/tasks/task002_quoref_answer_generation.json",
+        "license": "CC BY 4.0",
+        "changes_made": "Converted to QUBIRA NERVE task-skill record; retained task definitions and curated positive/negative examples; excluded the bulk Instances field."
+      },
+      "trust": "external_dataset_content_untrusted",
+      "approval_status": "pending_human_review"
+    }
+  ]
+}
