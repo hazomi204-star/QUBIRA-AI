@@ -36,6 +36,8 @@ jobs:
           node --check ENGINE/reasoning-engine.js
           node --check ENGINE/associative-memory.js
           node --check ENGINE/model-router.js
+          node --check scripts/prepare-sft-dataset.mjs
+          python -m py_compile training/train_lora.py
           node --check WORKER/index.js
           node --check WORKER/http.js
       - name: Build Worker without deploying
