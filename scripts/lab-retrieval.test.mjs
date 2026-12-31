@@ -119,3 +119,23 @@ test("does not return documents supported only by broad synonym or page context"
   const unrelated = [{id:"worker",title:"Cloudflare Workers runtime",keywords:["worker","runtime"],summary:"Edge request execution."}];
   assert.deepEqual(rankKnowledge(unrelated, "ماذا عن الطقس في باريس؟", "worker runtime", 4), []);
 });
+
+
+test("counts direct Arabic-to-English aliases as query evidence for coverage", () => {
+  const ranked = rankKnowledge(records, "كيف احمي مفاتيح API السرية؟", "", 4);
+  assert.equal(ranked[0]?.id, "security");
+  assert.ok(ranked[0].coverage > 0);
+  assert.ok(ranked[0].matched_terms.includes("مفاتيح"));
+});
+
+test("Arabic product vocabulary retrieves its mapped technical record", () => {
+  const cases = [
+    ["ما هو عامل Cloudflare؟", "worker"],
+    ["كيف أستخدم صفحات الاستضافة الثابتة؟", "pages"],
+    ["اشرح قواعد البيانات SQL", "d1"],
+    ["كيف أحمي مفاتيح API؟", "security"]
+  ];
+  for (const [query, expected] of cases) {
+    assert.equal(rankKnowledge(records, query, "", 4)[0]?.id, expected, query);
+  }
+});
