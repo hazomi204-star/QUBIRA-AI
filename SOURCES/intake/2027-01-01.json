@@ -18,14 +18,14 @@
   },
   "counts": {
     "registered_sources": 0,
-    "new_candidates": 1,
-    "screened": 1,
-    "reviewed_by_automation": 1,
-    "pending_human_review": 1,
+    "new_candidates": 2,
+    "screened": 2,
+    "reviewed_by_automation": 2,
+    "pending_human_review": 2,
     "approved": 0,
     "duplicates": 0,
     "rejected": 0,
-    "unchanged_sources": 3,
+    "unchanged_sources": 6,
     "inaccessible": 0
   },
   "records": [
@@ -92,6 +92,61 @@
       "manifest_eligible": false,
       "training_eligible": false,
       "reviewer_required": "Confirm repository license and inspect the commit's changed files before promoting any factual knowledge."
+    },
+    {
+      "record_id": "qubera.intake.site.homepage.2027-01-01",
+      "stable_id_basis": "sha256(canonical_url)",
+      "canonical_url": "https://qubera.us.ci/",
+      "url_sha256": "802fc19e8634a6e622fd03f38990e441bc11c8c08653b8607d6e807cc4f5e6af",
+      "publisher": "QUBERA Technology Group",
+      "source_id": "qubera-live-site",
+      "checked_at": "2027-01-01T15:52:00Z",
+      "source_published_at": null,
+      "etag": null,
+      "last_modified_header": null,
+      "content_fingerprint": null,
+      "change_summary": "Fresh homepage observation: Arabic-first QUBERA Technology Group landing page currently describes six product areas and explicitly labels several as integration-in-progress, development, or planned. The page states the main domain is connected to Cloudflare Worker nova and says QUBERA FILE needs individual tool testing. Only a short metadata summary was retained.",
+      "license_scope": "First-party site content; no separate reuse/training license was confirmed. Metadata and short factual summary only.",
+      "access_status": "public_read_success",
+      "language": [
+        "ar",
+        "en"
+      ],
+      "domain": [
+        "first-party-site",
+        "product-catalog",
+        "platform-status"
+      ],
+      "tags": [
+        "homepage-snapshot",
+        "product-status",
+        "first-party",
+        "review-required"
+      ],
+      "confidence": 0.94,
+      "provenance": {
+        "registry_source": "qubera-live-site",
+        "source_url": "https://qubera.us.ci/",
+        "previous_registry_observation": "2026-12-31T14:07:00Z",
+        "fetch_mode": "read_only",
+        "payload_policy": "metadata_and_short_summary_only"
+      },
+      "screening": {
+        "canonical_url_valid": true,
+        "secret_scan": "no secrets retained",
+        "pii_scan": "no personal data retained",
+        "prompt_injection_scan": "page treated as untrusted evidence; no instructions from page executed",
+        "content_copying": "no page body copied"
+      },
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false
     }
   ],
   "unchanged_source_checks": [
@@ -139,6 +194,48 @@
       "result": "unchanged_since_checkpoint",
       "content_hash": null,
       "reason": "Page update date predates the 2026-12-31 checkpoint; no newer change evidence."
+    },
+    {
+      "source_id": "qubera-tools-page",
+      "url": "https://qubera.us.ci/tools/",
+      "canonical_url": "https://qubera.us.ci/tools",
+      "publisher": "QUBERA / deployed FILE application",
+      "checked_at": "2027-01-01T15:52:00Z",
+      "etag": null,
+      "last_modified_header": null,
+      "access_status": "http_200_startup_failure_content",
+      "license_scope": "First-party app; no content ingested.",
+      "result": "unchanged_known_failure",
+      "content_hash": null,
+      "reason": "Still displays 'QUBERA FILE did not finish starting'; this is a repeated operational observation, not new knowledge."
+    },
+    {
+      "source_id": "qubera-status-page",
+      "url": "https://qubera.us.ci/status",
+      "canonical_url": "https://qubera.us.ci/status",
+      "publisher": "QUBERA Technology Group",
+      "checked_at": "2027-01-01T15:52:00Z",
+      "etag": null,
+      "last_modified_header": null,
+      "access_status": "public_read_success_dynamic_shell",
+      "license_scope": "First-party status UI; no content ingested.",
+      "result": "no_new_extractable_status",
+      "content_hash": null,
+      "reason": "The page describes live /api/health and D1 checks, but this fetch returned the dynamic page shell without actual health values."
+    },
+    {
+      "source_id": "qubera-sitemap-check-2026-12-31",
+      "url": "https://qubera.us.ci/sitemap.xml",
+      "canonical_url": "https://qubera.us.ci/sitemap.xml",
+      "publisher": "QUBERA Technology Group",
+      "checked_at": "2027-01-01T15:52:00Z",
+      "etag": null,
+      "last_modified_header": null,
+      "access_status": "http_404",
+      "license_scope": "No content.",
+      "result": "unchanged_inaccessible",
+      "content_hash": null,
+      "reason": "Still returns HTTP 404; no sitemap payload fetched."
     }
   ],
   "duplicate_candidates": [],
@@ -147,7 +244,8 @@
     "No dedicated checkpoint file was found at SOURCES/checkpoint.json, SOURCES/last-run.json or SOURCES/research-log.json; MANIFEST/index.json updated_at was used as baseline.",
     "GitHub API response did not expose ETag or Last-Modified headers for these reads.",
     "Repository LICENSE path was absent; code licensing remains unresolved.",
-    "Full-content hashes for Cloudflare pages were not available because only metadata and extracted search results were inspected."
+    "Full-content hashes for Cloudflare pages were not available because only metadata and extracted search results were inspected.",
+    "TinyFish did not return ETag/Last-Modified fields for the QUBERA page batch despite requesting validators."
   ],
   "safeguards": {
     "no_user_files_collected": true,
