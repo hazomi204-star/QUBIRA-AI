@@ -17,16 +17,17 @@
     "private_access": "No private URL or account data was fetched in this run."
   },
   "counts": {
-    "registered_sources": 0,
     "new_candidates": 2,
     "screened": 2,
-    "reviewed_by_automation": 2,
+    "reviewed_by_automation": 0,
     "pending_human_review": 2,
     "approved": 0,
     "duplicates": 0,
     "rejected": 0,
     "unchanged_sources": 6,
-    "inaccessible": 0
+    "inaccessible": 1,
+    "registered_sources_checked": 8,
+    "repeated_operational_failures": 1
   },
   "records": [
     {
