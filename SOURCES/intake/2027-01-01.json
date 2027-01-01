@@ -24,9 +24,9 @@
     "approved": 0,
     "duplicates": 0,
     "rejected": 0,
-    "unchanged_sources": 6,
+    "unchanged_sources": 7,
     "inaccessible": 1,
-    "registered_sources_checked": 8,
+    "registered_sources_checked": 9,
     "repeated_operational_failures": 1
   },
   "records": [
@@ -237,6 +237,32 @@
       "result": "unchanged_inaccessible",
       "content_hash": null,
       "reason": "Still returns HTTP 404; no sitemap payload fetched."
+    },
+    {
+      "source_id": "cloudflare-nova-worker-runtime",
+      "url": "https://dash.cloudflare.com/",
+      "canonical_url": "https://dash.cloudflare.com/",
+      "publisher": "Cloudflare account API (authorized read-only connection)",
+      "checked_at": "2027-01-01T15:55:00Z",
+      "etag": null,
+      "last_modified_header": null,
+      "access_status": "authorized_read_success",
+      "license_scope": "Private account configuration metadata; retained only non-secret structural summary.",
+      "result": "unchanged_configuration_shape",
+      "content_hash": null,
+      "summary": {
+        "script": "nova",
+        "compatibility_date": "2025-12-01",
+        "binding_type_counts": {
+          "secret_text": 2,
+          "plain_text": 2,
+          "assets": 1,
+          "d1": 1,
+          "kv_namespace": 1
+        },
+        "binding_names_and_values_stored": false
+      },
+      "reason": "Read-only settings metadata matches the previously recorded structural shape; no secret values or database contents were requested or read."
     }
   ],
   "duplicate_candidates": [],
