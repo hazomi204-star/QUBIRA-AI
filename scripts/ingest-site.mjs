@@ -19,22 +19,22 @@ function safeUrl(value, origin) {
 
 function cleanText(html) {
   return String(html)
-    .replace(/<!--[\s\S]*?-->/g, " ")
-    .replace(/<(script|style|noscript|svg|template)[^>]*>[\s\S]*?<\/\1>/gi, " ")
-    .replace(/<(nav|footer|header)[^>]*>[\s\S]*?<\/\1>/gi, " ")
-    .replace(/<br\s*\/?>|<\/(?:p|div|section|article|h[1-6]|li|tr)>/gi, "\n")
+    .replace(/<!--[\\s\\S]*?-->/g, " ")
+    .replace(/<(script|style|noscript|svg|template)[^>]*>[\\s\\S]*?<\\/\\1>/gi, " ")
+    .replace(/<(nav|footer|header)[^>]*>[\\s\\S]*?<\\/\\1>/gi, " ")
+    .replace(/<br\\s*\\/?>|<\\/(?:p|div|section|article|h[1-6]|li|tr)>/gi, "\\n")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;|&#160;/gi, " ")
     .replace(/&amp;/gi, "&").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">")
     .replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'")
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/[\t\r ]+/g, " ").replace(/\n\s*/g, "\n")
-    .split("\n").map(x => x.trim()).filter(Boolean).join("\n")
+    .replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/[\\t\\r ]+/g, " ").replace(/\\n\\s*/g, "\\n")
+    .split("\\n").map(x => x.trim()).filter(Boolean).join("\\n")
     .slice(0, 24_000);
 }
 
 function pageTitle(html, fallback) {
-  const match = String(html).match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const match = String(html).match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i);
   return match ? cleanText(match[1]).slice(0, 180) : fallback;
 }
 
@@ -49,11 +49,17 @@ export async function crawlSiteKnowledge({
   }
   const sitemapUrl = new URL("/sitemap.xml", base);
   const sitemapResponse = await fetchImpl(sitemapUrl, { headers: { accept: "application/xml,text/xml" } });
-  if (!sitemapResponse.ok) throw new Error("sitemap_fetch_failed_" + sitemapResponse.status);
-  const sitemap = await sitemapResponse.text();
-  const urls = [...sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)]
-    .map(match => safeUrl(match[1].trim(), base))
-    .filter(Boolean);
+  let urls;
+  if (sitemapResponse.status === 404) {
+    // A missing sitemap is not fatal: fall back to the explicitly allowed homepage only.
+    urls = [base];
+  } else {
+    if (!sitemapResponse.ok) throw new Error("sitemap_fetch_failed_" + sitemapResponse.status);
+    const sitemap = await sitemapResponse.text();
+    urls = [...sitemap.matchAll(/<loc>\\s*([^<]+?)\\s*<\\/loc>/gi)]
+      .map(match => safeUrl(match[1].trim(), base))
+      .filter(Boolean);
+  }
   const unique = [...new Map(urls.map(url => [url.href, url])).values()].slice(0, Math.min(MAX_PAGES, Math.max(1, maxPages)));
   const entries = [];
   for (const url of unique) {
@@ -96,8 +102,8 @@ async function main() {
   const requestedPages = Number(process.env.MAX_PAGES || MAX_PAGES);
   const result = await crawlSiteKnowledge({ maxPages: Number.isFinite(requestedPages) ? requestedPages : MAX_PAGES });
   const output = resolve(process.argv[2] || "KNOWLEDGE/site/crawled-pages.json");
-  await writeFile(output, JSON.stringify(result, null, 2) + "\n", "utf8");
-  process.stdout.write("Crawled " + result.page_count + " QUBERA pages into " + output + "\n");
+  await writeFile(output, JSON.stringify(result, null, 2) + "\\n", "utf8");
+  process.stdout.write("Crawled " + result.page_count + " QUBERA pages into " + output + "\\n");
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
