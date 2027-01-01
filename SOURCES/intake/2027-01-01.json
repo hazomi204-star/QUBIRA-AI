@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "qubira-data-intake-2027-01-01",
+  "checked_at": "2027-01-01T15:49:48Z",
+  "checkpoint_basis": {
+    "type": "manifest_index_updated_at",
+    "value": "2026-12-31T14:36:00Z",
+    "note": "No dedicated checkpoint file was present at the checked paths; this run uses MANIFEST/index.json updated_at as the conservative baseline."
+  },
+  "scope": {
+    "registry": "SOURCES/registry.json",
+    "authorized_repositories": [
+      "hazomi204-star/QUBIRA-AI",
+      "hazomi204-star/NOVA"
+    ],
+    "vendor_docs": "Only Cloudflare URLs already present in SOURCES/registry.json",
+    "private_access": "No private URL or account data was fetched in this run."
+  },
+  "counts": {
+    "registered_sources": 0,
+    "new_candidates": 1,
+    "screened": 1,
+    "reviewed_by_automation": 1,
+    "pending_human_review": 1,
+    "approved": 0,
+    "duplicates": 0,
+    "rejected": 0,
+    "unchanged_sources": 3,
+    "inaccessible": 0
+  },
+  "records": [
+    {
+      "record_id": "qubira.intake.github.commit.741802e2701af6bd",
+      "stable_id_basis": "sha256(canonical_url)",
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/741802e2701af6bd1210db91cf8dca07cf83b2d5",
+      "url_sha256": "42662aad1bbb4b6063a8cb18f40bf1d84d1b75809e0b214698358096122309ab",
+      "publisher": "hazomi204-star (GitHub repository owner; commit authored via GitHub web flow)",
+      "source_id": "github-qubira-ai-repository",
+      "checked_at": "2027-01-01T15:49:48Z",
+      "source_published_at": "2026-12-31T14:39:18Z",
+      "etag": null,
+      "last_modified_header": null,
+      "content_fingerprint": "git-commit-sha256-not-available; git_commit_sha:741802e2701af6bd1210db91cf8dca07cf83b2d5",
+      "change_summary": "New repository commit after the recorded MANIFEST checkpoint. Commit message: Add QUBIRA assistant homepage launcher. Changed-file metadata shows workflow, brain policy, dataset, engine and integration areas. No bulk file contents or datasets were copied into this intake record.",
+      "license_scope": "Repository LICENSE file was not found at the checked branch path; repository-wide code license therefore remains unverified. Metadata-only record; no source code or dataset payload is proposed for ingestion.",
+      "access_status": "authorized_read_success",
+      "language": [
+        "en"
+      ],
+      "domain": [
+        "github",
+        "project-source",
+        "assistant-engine",
+        "knowledge-policy"
+      ],
+      "tags": [
+        "repository-update",
+        "commit-metadata",
+        "workflow-metadata",
+        "review-required"
+      ],
+      "confidence": 0.93,
+      "provenance": {
+        "registry_source": "github-qubira-ai-repository",
+        "repository_ref": "research/bootstrap-knowledge-standard",
+        "manifest_checkpoint": "2026-12-31T14:36:00Z",
+        "commit_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/741802e2701af6bd1210db91cf8dca07cf83b2d5",
+        "files_examined": [
+          "commit metadata",
+          "changed-file names",
+          "README.md",
+          "LICENSE path check"
+        ],
+        "payload_policy": "metadata_only"
+      },
+      "screening": {
+        "schema": "intake-record/1.0",
+        "canonical_url_valid": true,
+        "secret_scan": "no credential material was retained; only public commit metadata recorded",
+        "pii_scan": "no personal data retained",
+        "prompt_injection_scan": "commit message and README metadata only; no untrusted file instructions ingested",
+        "content_copying": "none",
+        "hash_dedup": "no matching commit URL/hash in the currently inspected manifest; Git commit SHA used as immutable version fingerprint; full content hash unavailable because payload was not ingested"
+      },
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "reviewer_required": "Confirm repository license and inspect the commit's changed files before promoting any factual knowledge."
+    }
+  ],
+  "unchanged_source_checks": [
+    {
+      "source_id": "cloudflare-workers-platform-limits",
+      "url": "https://developers.cloudflare.com/workers/platform/limits/",
+      "canonical_url": "https://developers.cloudflare.com/workers/platform/limits/",
+      "publisher": "Cloudflare",
+      "checked_at": "2027-01-01T15:49:48Z",
+      "last_updated_on_page": "2026-12-22",
+      "etag": null,
+      "last_modified_header": null,
+      "access_status": "public_read_success",
+      "license_scope": "Official documentation; no explicit content license verified in this scan. Metadata and short factual summary only.",
+      "result": "unchanged_since_checkpoint",
+      "content_hash": null,
+      "reason": "Page update date predates the 2026-12-31 checkpoint; no newer change evidence."
+    },
+    {
+      "source_id": "cloudflare-d1-migrations",
+      "url": "https://developers.cloudflare.com/d1/reference/migrations/",
+      "canonical_url": "https://developers.cloudflare.com/d1/reference/migrations/",
+      "publisher": "Cloudflare",
+      "checked_at": "2027-01-01T15:49:48Z",
+      "last_updated_on_page": "2026-12-08",
+      "etag": null,
+      "last_modified_header": null,
+      "access_status": "public_read_success",
+      "license_scope": "Official documentation; no explicit content license verified in this scan. Metadata and short factual summary only.",
+      "result": "unchanged_since_checkpoint",
+      "content_hash": null,
+      "reason": "Page update date predates the 2026-12-31 checkpoint; no newer change evidence."
+    },
+    {
+      "source_id": "cloudflare-workers-docs",
+      "url": "https://developers.cloudflare.com/workers/versions-and-deployments/",
+      "canonical_url": "https://developers.cloudflare.com/workers/versions-and-deployments/",
+      "publisher": "Cloudflare",
+      "checked_at": "2027-01-01T15:49:48Z",
+      "last_updated_on_page": "2026-11-28",
+      "etag": null,
+      "last_modified_header": null,
+      "access_status": "public_read_success",
+      "license_scope": "Official documentation; no explicit content license verified in this scan. Metadata and short factual summary only.",
+      "result": "unchanged_since_checkpoint",
+      "content_hash": null,
+      "reason": "Page update date predates the 2026-12-31 checkpoint; no newer change evidence."
+    }
+  ],
+  "duplicate_candidates": [],
+  "rejected_candidates": [],
+  "blockers": [
+    "No dedicated checkpoint file was found at SOURCES/checkpoint.json, SOURCES/last-run.json or SOURCES/research-log.json; MANIFEST/index.json updated_at was used as baseline.",
+    "GitHub API response did not expose ETag or Last-Modified headers for these reads.",
+    "Repository LICENSE path was absent; code licensing remains unresolved.",
+    "Full-content hashes for Cloudflare pages were not available because only metadata and extracted search results were inspected."
+  ],
+  "safeguards": {
+    "no_user_files_collected": true,
+    "no_secrets_or_personal_data_stored": true,
+    "no_dataset_payloads_downloaded": true,
+    "no_manifest_updates": true,
+    "no_training_updates": true,
+    "no_production_or_dns_or_binding_or_secret_or_database_changes": true,
+    "no_paid_resources_created": true
+  }
+}
