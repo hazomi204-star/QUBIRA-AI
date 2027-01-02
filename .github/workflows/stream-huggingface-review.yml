@@ -1,4 +1,5 @@
 name: Stream Hugging Face data into review candidates
+# Default-branch entrypoint runs this workflow against the selected integration branch.
 
 on:
   push:
