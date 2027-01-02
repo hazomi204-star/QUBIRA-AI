@@ -1,0 +1,29 @@
+name: Validate secure device mesh
+on:
+  pull_request:
+    paths:
+      - "NETWORK/**"
+      - "tests/device_mesh.test.js"
+      - ".github/workflows/validate-device-mesh.yml"
+  push:
+    branches: ["main"]
+    paths:
+      - "NETWORK/**"
+      - "tests/device_mesh.test.js"
+      - ".github/workflows/validate-device-mesh.yml"
+permissions:
+  contents: read
+jobs:
+  device-mesh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax checks
+        run: |
+          node --experimental-default-type=module --check NETWORK/device-auth.js
+          node --experimental-default-type=module --check NETWORK/task-scheduler.js
+      - name: Authentication and scheduler tests
+        run: node --experimental-default-type=module --test tests/device_mesh.test.js
