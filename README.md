@@ -46,7 +46,10 @@ node --test ENGINE/retrieval.test.mjs
 - `EVALUATION/qubira-grounded-benchmark.json` contains 24 authored Arabic evaluation prompts covering identity, technical questions, weak relevance, privacy and capability honesty.
 
 ## Current assistant state
-The first QUBERA widget version was uploaded to Cloudflare Worker `nova` as version 25, but it was **not deployed**. It uses a small, source-grounded knowledge catalog and retrieval only. A generative model is not connected yet.
+- The isolated Cloudflare Worker `staging-worker` is deployed at https://staging-worker.qubera.workers.dev and its live `/health` endpoint reports `ok: true`, Workers AI enabled, rate limiting enabled, and 14 indexed knowledge records (checked 2027-01-02).
+- The current inference model is `@cf/zai-org/glm-4.7-flash`. This is hosted model inference through Cloudflare Workers AI; it is not a QUBIRA-owned foundation model and does not imply trained QUBIRA weights.
+- The staging Worker has no production route or custom domain. The older `nova` preview/widget deployment is a separate historical deployment and is not the active staging endpoint.
+- LoRA is currently disabled (`lora_enabled: false`). No QUBIRA fine-tuning run has completed and no new model weights have been produced.
 
 Large knowledge corpora should use object storage and retrieval indexing. Do not add synthetic or duplicated data to reach a target file size.
 
@@ -89,3 +92,12 @@ The NERVE runtime now combines direct retrieval, bounded one-hop associative act
 - Run Python policy tests with Python 3.11+: `python -m unittest tests.test_training_pipeline`.
 - Validate the signaling Durable Object bundle without deploying: `npx wrangler@4.36.0 deploy --dry-run --config CLOUD/VIRTUAL-GPU/phase-2/wrangler.toml`.
 - Staging assistant Worker deployment is a separate manual workflow. Add repository Actions secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then run `.github/workflows/deploy-staging-worker.yml` with confirmation `STAGING`. This Sprint does not deploy any Worker.
+
+
+## Training status and next gate
+
+- `TRAINING/review-only/` and `TRAINING/sft-seed.jsonl` contain candidates only; they are not approved ground truth.
+- The LoRA workflow now requires human-reviewed `TRAINING/approved/train.jsonl`, `validation.jsonl`, and `test.jsonl` splits, each with explicit approval and source/license provenance.
+- Training is pinned to `mistralai/Mistral-7B-Instruct-v0.2` for compatibility with the catalogued Cloudflare LoRA target. The current default GLM-4.7-Flash model cannot consume that Mistral adapter; runtime model selection and adapter attachment must be switched together after training and validation.
+- The training workflow requires a self-hosted Linux x64 GPU runner. No GPU runner or approved splits are currently present in this repository, so no training run has started.
+- Never promote an adapter to staging or production until held-out evaluation, license review, secret/PII checks, and a separate deployment approval pass.
