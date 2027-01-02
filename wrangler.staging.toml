@@ -11,4 +11,8 @@ binding = "AI"
 name = "RATE_LIMITER"
 namespace_id = "78124510"
 
+[ratelimits.simple]
+limit = 20
+period = 60
+
 # Intentionally no custom routes, domains, D1, KV, R2, or Durable Object bindings.
