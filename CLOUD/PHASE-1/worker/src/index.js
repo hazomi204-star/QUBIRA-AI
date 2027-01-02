@@ -4,13 +4,22 @@ function json(data, status = 200, extra = {}) {
   return new Response(JSON.stringify(data), { status, headers: { ...JSON_HEADERS, ...extra } });
 }
 function cors(request, env) {
-  const origin = env.ALLOWED_ORIGIN || "*";
-  return {
-    "access-control-allow-origin": origin,
+  const origin = request.headers.get("origin");
+  const allowed = String(env.ALLOWED_ORIGIN || "").trim();
+  const headers = {
     "access-control-allow-methods": "GET,POST,OPTIONS",
     "access-control-allow-headers": "content-type,authorization",
-    "vary": "origin"
+    "access-control-max-age": "600",
+    "vary": "Origin"
   };
+  if (origin && allowed && origin === allowed) headers["access-control-allow-origin"] = allowed;
+  return headers;
+}
+function originAllowed(request, env) {
+  const origin = request.headers.get("origin");
+  if (!origin) return true;
+  const allowed = String(env.ALLOWED_ORIGIN || "").trim();
+  return Boolean(allowed) && origin === allowed;
 }
 function authorized(request, secret) {
   const header = request.headers.get("authorization") || "";
@@ -29,7 +38,11 @@ function coordinator(env) {
 export default {
   async fetch(request, env) {
     const headers = cors(request, env);
-    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
+    if (!originAllowed(request, env)) return json({ error: "Origin not allowed" }, 403, headers);
+    if (request.method === "OPTIONS") {
+      if (!request.headers.get("origin")) return new Response(null, { status: 204, headers });
+      return new Response(null, { status: headers["access-control-allow-origin"] ? 204 : 403, headers });
+    }
     const url = new URL(request.url);
     if (url.pathname === "/health" && request.method === "GET") {
       return json({ ok: true, service: "qubira-swarm-broker", phase: 1, persistence: "Durable Objects SQLite", time: new Date().toISOString() }, 200, headers);
@@ -94,22 +107,24 @@ export class SwarmCoordinator {
 
   async registerNode(request) {
     const body = await request.json();
-    if (typeof body.id !== "string" || body.id.length > 80) return json({ error: "Invalid node id" }, 400);
+    if (typeof body.id !== "string" || !/^[A-Za-z0-9._:-]{8,80}$/.test(body.id)) return json({ error: "Invalid node id" }, 400);
     const label = String(body.label || "browser-node").slice(0, 80);
-    const capabilities = JSON.stringify(body.capabilities || {});
+    const capabilitiesText = JSON.stringify(body.capabilities || {});
+    if (capabilitiesText.length > 4096) return json({ error: "Capabilities too large" }, 413);
     const now = Date.now();
     this.sql.exec(
       "INSERT INTO nodes (id,label,capabilities,status,last_seen) VALUES (?,?,?,'online',?) ON CONFLICT(id) DO UPDATE SET label=excluded.label, capabilities=excluded.capabilities, status='online', last_seen=excluded.last_seen",
-      body.id, label, capabilities, now
+      body.id, label, capabilitiesText, now
     );
     return json({ ok: true, node_id: body.id, heartbeat_interval_ms: 20000 });
   }
 
   async heartbeat(request) {
     const { id } = await request.json();
-    if (!id) return json({ error: "Node id required" }, 400);
+    if (typeof id !== "string") return json({ error: "Node id required" }, 400);
     const result = this.sql.exec("UPDATE nodes SET status='online', last_seen=? WHERE id=?", Date.now(), id);
-    return json({ ok: true, updated: result.rowsWritten > 0 });
+    if (!result.rowsWritten) return json({ error: "Node is not registered" }, 404);
+    return json({ ok: true, updated: true });
   }
 
   async createJob(request) {
@@ -120,9 +135,14 @@ export class SwarmCoordinator {
     if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length || a.length < 1 || a.length > 4096) {
       return json({ error: "vector_add requires equally sized arrays (1..4096)" }, 400);
     }
-    if (![...a, ...b].every(Number.isFinite)) return json({ error: "Inputs must be finite numbers" }, 400);
-    const id = crypto.randomUUID();
+    if (![...a, ...b].every(value => Number.isFinite(value) && Math.abs(value) <= 1e30)) {
+      return json({ error: "Inputs must be finite numbers within the supported numeric range" }, 400);
+    }
     const now = Date.now();
+    this.sql.exec("DELETE FROM jobs WHERE expires_at<? AND created_at<? AND status IN ('completed','failed','queued')", now, now - 86400000);
+    const outstanding = this.sql.exec("SELECT COUNT(*) AS count FROM jobs WHERE status IN ('queued','leased')").toArray()[0].count;
+    if (outstanding >= 5000) return json({ error: "Queue capacity reached; retry later" }, 429);
+    const id = crypto.randomUUID();
     const ttl = Math.min(Math.max(Number(body.ttl_ms) || 60000, 5000), 300000);
     this.sql.exec(
       "INSERT INTO jobs (id,kind,payload,status,created_at,expires_at) VALUES (?,?,?,'queued',?,?)",
@@ -135,6 +155,9 @@ export class SwarmCoordinator {
     const { node_id } = await request.json();
     if (typeof node_id !== "string") return json({ error: "node_id required" }, 400);
     const now = Date.now();
+    const node = this.sql.exec("SELECT id FROM nodes WHERE id=? AND last_seen>?", node_id, now - 60000).toArray();
+    if (!node.length) return json({ error: "Node is not registered or heartbeat is stale" }, 403);
+    this.sql.exec("DELETE FROM jobs WHERE expires_at<? AND created_at<? AND status IN ('completed','failed','queued')", now, now - 86400000);
     const candidates = this.sql.exec(
       "SELECT id,kind,payload FROM jobs WHERE expires_at>? AND (status='queued' OR (status='leased' AND lease_until<?)) ORDER BY created_at LIMIT 1",
       now, now
