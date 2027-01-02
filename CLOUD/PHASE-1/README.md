@@ -21,8 +21,8 @@ This is a **prototype of opt-in browser compute**, not a free replacement for da
 3. Set secrets:
    - `npx wrangler secret put JOIN_TOKEN`
    - `npx wrangler secret put ADMIN_TOKEN`
-4. Deploy only after reviewing the account quota and setting `ALLOWED_ORIGIN` to the exact browser app origin.
-5. Serve `browser/` over HTTPS. Enter the broker URL and join token in the page to connect.
+4. In Cloudflare Worker Settings → Variables and Secrets, set the non-secret variable `ALLOWED_ORIGIN` to the exact HTTPS origin serving `browser/` (for example, your own Pages/custom-domain origin). The Worker intentionally rejects browser-origin requests when this value is missing or does not match; do not use `*`.
+5. Serve `browser/` over HTTPS. Enter the broker URL and join token in the page to connect. Nodes must register before they can lease work; stale heartbeats are rejected. The coordinator caps queued/leased jobs and prunes old terminal/expired records.
 
 ## API
 - `GET /health`
@@ -31,7 +31,7 @@ This is a **prototype of opt-in browser compute**, not a free replacement for da
 - `POST /api/jobs/lease` (Bearer JOIN_TOKEN)
 - `POST /api/jobs/:id/complete` (Bearer JOIN_TOKEN)
 - `POST /api/jobs` (Bearer ADMIN_TOKEN; vector_add only)
-- `GET /api/stats` (currently internal coordinator route; expose behind admin auth before production)
+- Coordinator statistics are internal only; no public stats endpoint is exposed.
 
 ## First smoke test
 After deployment, create a test job with the admin token:
