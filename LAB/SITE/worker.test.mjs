@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import worker from "./worker.js";
 
 function apiBinding(handler) {
-  return { fetch: handler };
+  return { fetch: (input, init) => handler(input instanceof Request ? input : new Request(input, init)) };
 }
 
 test("serves the Arabic lab shell with a restrictive same-origin CSP", async () => {
