@@ -1,0 +1,42 @@
+name: Stream Hugging Face data into review candidates
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_records_per_config:
+        description: "Maximum records to inspect per dataset config (1–5000)"
+        required: true
+        default: "100"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qubira-hf-review-stream
+  cancel-in-progress: false
+
+jobs:
+  stream-review-candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned streaming dependency
+        run: python -m pip install "datasets==3.6.0"
+      - name: Stream bounded samples only
+        run: |
+          python scripts/stream-huggingface.py \
+            --max-records-per-config "${{ inputs.max_records_per_config }}" \
+            --acknowledge-review-only
+      - name: Upload review-only candidate artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: qubira-hf-review-candidates-${{ github.run_id }}
+          path: |
+            artifacts/hf-stream-candidates.jsonl
+            artifacts/hf-stream-manifest.json
+          retention-days: 7
