@@ -34,3 +34,13 @@ test("chunk checksums verify before assembly and reject tampering",async()=>{
   await assert.rejects(()=>verifyAndAssemble(chunks,hashes),/checksum mismatch/);
 });
 test("chunker rejects unsafe inputs",()=>{assert.throws(()=>chunkTypedArray(new DataView(new ArrayBuffer(4))),/typed array/);assert.throws(()=>chunkTypedArray(new Uint8Array(2),0),/positive/);});
+
+test("router exposes QTCS ternary dot and matrix-vector kernels without GPU", async () => {
+  const router = createComputeRouter({ profiler: async () => ({ hardwareConcurrency: 2, wasmSimd: false, webgpu: { available: false } }) });
+  const dot = await router.runTernaryDotProduct({ weights: [1, -1, 0], activations: [1, -1, 1] });
+  assert.equal(dot.result, 2);
+  assert.equal(dot.backend, "cpu-swar-ternary");
+  assert.equal(dot.standard, "QTCS-1.0");
+  const matvec = await router.runTernaryMatVec({ weights: [1, 0, -1, -1, 1, 1], activations: [1, -1, 1], rows: 2, columns: 3 });
+  assert.deepEqual([...matvec.result], [0, -1]);
+});
