@@ -1,0 +1,31 @@
+name: Validate QUBIRA swarm phase 2
+on:
+  pull_request:
+    paths:
+      - "CLOUD/VIRTUAL-GPU/phase-2/**"
+      - ".github/workflows/validate-swarm-phase2.yml"
+  push:
+    branches: ["feat/virtual-swar-cloud-phase2"]
+    paths:
+      - "CLOUD/VIRTUAL-GPU/phase-2/**"
+      - ".github/workflows/validate-swarm-phase2.yml"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Syntax checks
+        run: |
+          node --check CLOUD/VIRTUAL-GPU/phase-2/worker.js
+          node --check CLOUD/VIRTUAL-GPU/phase-2/swarm_webrtc.js
+          node --check CLOUD/VIRTUAL-GPU/phase-2/gun_sync.js
+      - name: Check deployment manifest
+        run: |
+          test -s CLOUD/VIRTUAL-GPU/phase-2/wrangler.toml
+          grep -q 'class_name = "SwarmRoom"' CLOUD/VIRTUAL-GPU/phase-2/wrangler.toml
+          grep -q 'new_sqlite_classes = \["SwarmRoom"\]' CLOUD/VIRTUAL-GPU/phase-2/wrangler.toml
