@@ -24,6 +24,8 @@ jobs:
           node --check CLOUD/VIRTUAL-GPU/phase-2/worker.js
           node --check CLOUD/VIRTUAL-GPU/phase-2/swarm_webrtc.js
           node --check CLOUD/VIRTUAL-GPU/phase-2/gun_sync.js
+      - name: Wrangler dry run (no deployment)
+        run: npx --yes wrangler@4.36.0 deploy --dry-run --config CLOUD/VIRTUAL-GPU/phase-2/wrangler.toml --outdir=/tmp/qubira-swarm-worker
       - name: Check deployment manifest
         run: |
           test -s CLOUD/VIRTUAL-GPU/phase-2/wrangler.toml
