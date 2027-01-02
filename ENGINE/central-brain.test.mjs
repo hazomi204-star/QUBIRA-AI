@@ -7,13 +7,13 @@ const conflictedRecords = [
     id: "workers-a", title: "Cloudflare Workers deployment", keywords: ["Cloudflare", "Workers"],
     answer: "A Worker can receive requests and call configured bindings.",
     status: "verified", sources: [{ title: "Docs", url: "https://developers.cloudflare.com/workers/" }],
-    causal_relations: [{ target_id: "deployment", relation: "causes", confidence: 0.9 }]
+    causal_relations: [{ from: "deployment-control", target_id: "deployment", relation: "causes", confidence: 0.9 }]
   },
   {
     id: "workers-b", title: "Cloudflare Workers deployment", keywords: ["Cloudflare", "Workers"],
     answer: "A Worker deployment can be rolled back.",
     status: "verified", sources: [{ title: "Docs", url: "https://developers.cloudflare.com/workers/" }],
-    causal_relations: [{ target_id: "deployment", relation: "inhibits", confidence: 0.8 }]
+    causal_relations: [{ from: "deployment-control", target_id: "deployment", relation: "inhibits", confidence: 0.8 }]
   }
 ];
 
