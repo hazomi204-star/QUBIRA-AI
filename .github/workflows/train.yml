@@ -44,9 +44,11 @@ jobs:
       - name: Stream licensed samples into review staging
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          DATASET_ID: ${{ inputs.dataset_id }}
+          SAMPLE_LIMIT: ${{ inputs.sample_limit }}
         run: |
-          test -n "${{ inputs.dataset_id }}" || (echo "dataset_id is required" && exit 1)
-          python TRAINING/data_curator.py --dataset-id "${{ inputs.dataset_id }}" --limit "${{ inputs.sample_limit }}" --output TRAINING/staging_dataset.jsonl
+          test -n "$DATASET_ID" || (echo "dataset_id is required" && exit 1)
+          python TRAINING/data_curator.py --dataset-id "$DATASET_ID" --limit "$SAMPLE_LIMIT" --output TRAINING/staging_dataset.jsonl
       - uses: actions/upload-artifact@v4
         with:
           name: qubira-review-only-dataset
@@ -64,9 +66,12 @@ jobs:
       - name: Install pinned training dependencies
         run: pip install -r training/requirements.txt
       - name: Verify approved dataset and execute bounded training
+        env:
+          TRAIN_METHOD: ${{ inputs.method }}
+          MODEL_ID: ${{ inputs.model_id }}
         run: |
-          test -n "${{ inputs.model_id }}" || (echo "model_id is required" && exit 1)
-          python TRAINING/train_runner.py --method "${{ inputs.method }}" --model-id "${{ inputs.model_id }}" --data-dir TRAINING/approved --dataset TRAINING/approved/train.jsonl --output-dir TRAINING/output
+          test -n "$MODEL_ID" || (echo "model_id is required" && exit 1)
+          python TRAINING/train_runner.py --method "$TRAIN_METHOD" --model-id "$MODEL_ID" --data-dir TRAINING/approved --dataset TRAINING/approved/train.jsonl --output-dir TRAINING/output
       - uses: actions/upload-artifact@v4
         with:
           name: qubira-training-run
