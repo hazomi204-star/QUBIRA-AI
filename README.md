@@ -61,7 +61,7 @@ The NERVE runtime now combines direct retrieval, bounded one-hop associative act
 
 ### Worker runtime
 
-`WORKER/index.js` exposes a bounded `/assistant/chat` endpoint that combines the indexed knowledge corpus, NERVE retrieval and associative memory, evidence-ranked decisions, and the configured Workers AI binding. The preview config declares the `AI` and `RATE_LIMITER` bindings. The route fails closed if rate limiting is missing, limits request size, checks browser origins, and never executes external actions. Deploy only after confirming the account's rate-limit namespace is unused and reviewing model costs; the current Cloudflare preview Worker remains unchanged until a reviewed preview deployment is explicitly approved.
+`WORKER/index.js` exposes a bounded `/assistant/chat` endpoint that combines the indexed knowledge corpus, NERVE retrieval and associative memory, evidence-ranked decisions, and the configured Workers AI binding. The deployed `wrangler.staging.toml` configuration declares `AI` and `RATE_LIMITER`; the live health response confirms both bindings are active. The route fails closed if rate limiting is missing, limits request size, checks browser origins, and never executes external actions. The live health endpoint has been checked; a real POST/chat smoke test is still required before treating generation quality as verified.
 
 
 ## General conversation and open research expansion
