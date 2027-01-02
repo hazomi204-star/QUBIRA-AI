@@ -56,6 +56,11 @@ jobs:
           }
           console.log("LIVE_CHAT_OK", JSON.stringify({ answer: chat.answer.slice(0, 300), model: chat.model, retrieved: chat.retrieved }));
           NODE
+      - name: Validate browser swarm and coordinator
+        run: |
+          node --check CLOUD/PHASE-1/worker/src/index.js
+          node --check CLOUD/PHASE-1/browser/swarm.js
+          npx --yes wrangler@4.36.0 deploy --dry-run --config CLOUD/PHASE-1/worker/wrangler.toml --outdir=/tmp/qubira-swarm-dry-run
       - name: Audit registered source intake policy
         run: node scripts/source-ingest-gate.mjs
       - name: Check NERVE capability registry syntax
