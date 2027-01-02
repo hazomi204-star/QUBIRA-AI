@@ -32,7 +32,7 @@
       "url": "https://huggingface.co/datasets/HuggingFaceTB/smollm-corpus",
       "configs": [
         { "name": "cosmopedia-v2", "split": "train", "rows_reported": 39134000, "columns": ["prompt", "text", "token_length", "audience", "format", "seed_data"], "purpose": "educational_text_candidate" },
-        { "name": "fineweb-edu-dedup", "split": "train", "rows_reported": 190168005, "columns": ["text", "id", "metadata"], "purpose": "educational_text_candidate" }
+        { "name": "fineweb-edu-dedup", "split": "train", "rows_reported": 190168005, "columns": ["text", "id", "metadata"], "purpose": "continued_pretraining_candidate" }
       ],
       "excluded_configs": [
         { "name": "python-edu", "reason": "viewer schema exposes repository/path metadata rather than source code text; not ingested as training content" }
