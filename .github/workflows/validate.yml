@@ -39,6 +39,8 @@ jobs:
           node --check ENGINE/web-search.js
           node --check ENGINE/assistant-tools.js
           node --check ENGINE/review-gate.js
+          node --check ENGINE/central-brain.js
+          node --check ENGINE/causal-core.js
           node --check ENGINE/nerve.js
           node --check ENGINE/agent-orchestrator.js
           node --check ENGINE/agent-runner.js
@@ -53,5 +55,5 @@ jobs:
           node --check WORKER/http.js
       - name: Build Worker without deploying
         run: npx --yes wrangler@4.36.0 deploy --dry-run --outdir=/tmp/qubira-worker-dry-run
-      - name: Run all engine tests
-        run: node --test ENGINE/*.test.mjs WORKER/*.test.mjs scripts/*.test.mjs
+      - name: Run all engine and Worker tests
+        run: node --test ENGINE/*.test.mjs WORKER/*.test.mjs scripts/*.test.mjs tests/*.test.js
