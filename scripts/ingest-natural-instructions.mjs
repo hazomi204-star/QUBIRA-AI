@@ -166,3 +166,5 @@ main().catch(error => {
   console.error(error);
   process.exitCode = 1;
 });
+
+// Review-only corpus build trigger: preserve bounded examples, pinned source commit, license gate, and human-review requirement.
