@@ -1,0 +1,37 @@
+name: Validate hybrid compute phase 3
+on:
+  pull_request:
+    paths:
+      - "ENGINE/device-profiler.js"
+      - "ENGINE/compute-router.js"
+      - "ENGINE/task-chunker.js"
+      - "ENGINE/cloud-gpu-adapter.js"
+      - "tests/hybrid_compute.test.js"
+      - ".github/workflows/validate-compute-phase3.yml"
+  push:
+    branches: ["main"]
+    paths:
+      - "ENGINE/device-profiler.js"
+      - "ENGINE/compute-router.js"
+      - "ENGINE/task-chunker.js"
+      - "ENGINE/cloud-gpu-adapter.js"
+      - "tests/hybrid_compute.test.js"
+      - ".github/workflows/validate-compute-phase3.yml"
+permissions:
+  contents: read
+jobs:
+  hybrid-compute:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax checks
+        run: |
+          node --experimental-default-type=module --check ENGINE/device-profiler.js
+          node --experimental-default-type=module --check ENGINE/compute-router.js
+          node --experimental-default-type=module --check ENGINE/task-chunker.js
+          node --experimental-default-type=module --check ENGINE/cloud-gpu-adapter.js
+      - name: Hybrid compute tests
+        run: node --experimental-default-type=module --test tests/hybrid_compute.test.js
