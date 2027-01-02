@@ -8,7 +8,7 @@ export class DurableRoomState {
     const apply = async store => {
       let state = await store.get("qubira_room_state");
       if (!state || state.version !== 1 || !Array.isArray(state.peerIds)) state = this.initial();
-      const next = update({ ...state, peerIds: [...state.peerIds] }) || state;
+      const next = (await update({ ...state, peerIds: [...state.peerIds] })) || state;
       next.revision = (state.revision || 0) + 1;
       next.lastActivityAt = this.clock();
       await store.put("qubira_room_state", next);
