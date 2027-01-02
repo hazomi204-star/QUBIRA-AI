@@ -1,0 +1,20 @@
+name = "qubira-swarm-broker"
+main = "src/index.js"
+compatibility_date = "2026-12-31"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "*"
+MAX_JOB_BYTES = "32768"
+
+[[durable_objects.bindings]]
+name = "COORDINATOR"
+class_name = "SwarmCoordinator"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SwarmCoordinator"]
+
+# Configure secrets before deployment:
+# wrangler secret put JOIN_TOKEN
+# wrangler secret put ADMIN_TOKEN
