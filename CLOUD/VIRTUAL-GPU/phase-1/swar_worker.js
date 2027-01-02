@@ -6,27 +6,27 @@ function popcount64(value) {
   x = x - ((x >> 1n) & 0x5555555555555555n);
   x = (x & 0x3333333333333333n) + ((x >> 2n) & 0x3333333333333333n);
   x = (x + (x >> 4n)) & 0x0f0f0f0f0f0f0f0fn;
-  x = x + (x >> 8n);
-  x = x + (x >> 16n);
-  x = x + (x >> 32n);
+  x += x >> 8n;
+  x += x >> 16n;
+  x += x >> 32n;
   return Number(x & 0x7fn);
 }
 
 function hashSeed(value) {
-  const text = String(value);
   let hash = 0xcbf29ce484222325n;
-  for (let i = 0; i < text.length; i += 1) {
-    hash ^= BigInt(text.charCodeAt(i));
+  for (const character of String(value)) {
+    hash ^= BigInt(character.codePointAt(0));
     hash = U64(hash * 0x100000001b3n);
   }
   return hash;
 }
 
 function splitmix64(state) {
-  let z = U64(state + 0x9e3779b97f4a7c15n);
+  const nextState = U64(state + 0x9e3779b97f4a7c15n);
+  let z = nextState;
   z = U64((z ^ (z >> 30n)) * 0xbf58476d1ce4e5b9n);
   z = U64((z ^ (z >> 27n)) * 0x94d049bb133111ebn);
-  return [U64(z ^ (z >> 31n)), U64(state + 0x9e3779b97f4a7c15n)];
+  return [U64(z ^ (z >> 31n)), nextState];
 }
 
 function makeXorShift128Plus(seed) {
@@ -64,15 +64,14 @@ function generatedTernaryWord(nextRandom) {
 }
 
 function calculateRow(inputPositive, inputNegative, columns, seed, layerIndex, rowIndex) {
-  const seedValue = hashSeed(seed + ":" + layerIndex + ":" + rowIndex);
-  const nextRandom = makeXorShift128Plus(seedValue);
+  const nextRandom = makeXorShift128Plus(hashSeed(seed + ":" + layerIndex + ":" + rowIndex));
   const blocks = Math.ceil(columns / 64);
   let total = 0;
   for (let block = 0; block < blocks; block += 1) {
-    const [positiveA, negativeA] = generatedTernaryWord(nextRandom);
-    const [positiveB, negativeB] = generatedTernaryWord(nextRandom);
-    const weightPositive = positiveA | (positiveB << 32n);
-    const weightNegative = negativeA | (negativeB << 32n);
+    const [positiveLow, negativeLow] = generatedTernaryWord(nextRandom);
+    const [positiveHigh, negativeHigh] = generatedTernaryWord(nextRandom);
+    const weightPositive = positiveLow | (positiveHigh << 32n);
+    const weightNegative = negativeLow | (negativeHigh << 32n);
     const inputPos = inputPositive[block];
     const inputNeg = inputNegative[block];
     const matches = (weightPositive & inputPos) | (weightNegative & inputNeg);
@@ -96,22 +95,16 @@ self.addEventListener("message", event => {
       throw new RangeError("columns must be an integer between 1 and 65536");
     }
     for (let row = start; row < end; row += 1) {
-      const sum = calculateRow(
-        inputPositive,
-        inputNegative,
-        columns,
-        String(message.seed),
-        message.layerIndex,
-        row
-      );
+      const sum = calculateRow(inputPositive, inputNegative, columns, String(message.seed), message.layerIndex, row);
       output[row] = sum > 0 ? 1 : sum < 0 ? -1 : 0;
     }
-    self.postMessage({ type: "done", taskId: message.taskId, rowStart: start, rowEnd: end });
+    const shared = typeof SharedArrayBuffer !== "undefined" && message.outputBuffer instanceof SharedArrayBuffer;
+    if (shared) {
+      self.postMessage({ type: "done", taskId: message.taskId, rowStart: start, rowEnd: end });
+    } else {
+      self.postMessage({ type: "done", taskId: message.taskId, rowStart: start, rowEnd: end, outputBuffer: message.outputBuffer }, [message.outputBuffer]);
+    }
   } catch (error) {
-    self.postMessage({
-      type: "error",
-      taskId: message.taskId,
-      message: error instanceof Error ? error.message : String(error)
-    });
+    self.postMessage({ type: "error", taskId: message.taskId, message: error instanceof Error ? error.message : String(error) });
   }
 });
