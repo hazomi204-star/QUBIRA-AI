@@ -15,7 +15,7 @@ function allowedOrigin(request, env) {
 export default {
  async fetch(request, env) {
   const url=new URL(request.url);
-  if (!allowedOrigin(request,env)) return response({ok:false,error:"origin_not_allowed"},403);
+  if (!allowedOrigin(request,env)) return response({ok:false,error:"origin_not_allowed"},403);\n  const origin=request.headers.get("Origin");\n  const cors=origin?{"access-control-allow-origin":origin,"vary":"Origin"}:{};
   if (request.method==="OPTIONS") return new Response(null,{status:204,headers:{
    "access-control-allow-origin":request.headers.get("Origin")||"null",
    "access-control-allow-methods":"GET,POST,OPTIONS",
@@ -32,7 +32,7 @@ export default {
   });
   const match=url.pathname.match(/^\/signal\/([a-zA-Z0-9_-]{1,64})$/);
   if (match && request.headers.get("Upgrade")?.toLowerCase()==="websocket") {
-   if (!env.SWARM_ROOMS) return response({ok:false,error:"durable_object_binding_missing"},503);
+   if (!env.SWARM_ROOMS) return response({ok:false,error:"durable_object_binding_missing"},503,cors);
    const id=env.SWARM_ROOMS.idFromName(match[1]);
    return env.SWARM_ROOMS.get(id).fetch(request);
   }
@@ -41,9 +41,9 @@ export default {
    let task; try { task=await request.json(); } catch { return response({ok:false,error:"invalid_json"},400); }
    if (!task || !Number.isInteger(task.length) || task.length<1 || task.length>1000000)
     return response({ok:false,error:"length_must_be_1_to_1000000"},400);
-   return response({ok:true,accepted:false,reason:"Use the room WebSocket to coordinate peer execution; this endpoint does not execute work."},202);
+   return response({ok:true,accepted:false,reason:"Use the room WebSocket to coordinate peer execution; this endpoint does not execute work."},202,cors);
   }
-  return response({ok:false,error:"not_found"},404);
+  return response({ok:false,error:"not_found"},404,cors);
  }
 };
 export class SwarmRoom {
