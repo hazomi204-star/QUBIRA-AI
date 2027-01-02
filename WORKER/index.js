@@ -1,4 +1,4 @@
-import { answerQuberaWithAI } from "../ENGINE/workers-ai.js";
+import { answerWithCentralBrain, QUBIRA_CENTRAL_BRAIN } from "../ENGINE/central-brain.js";
 import { resolveQubiraModel } from "../ENGINE/model-router.js";
 import { QUBIRA_ALLOWED_ORIGINS, jsonResponse, parseChatRequest } from "./http.js";
 import { records } from "./knowledge.js";
@@ -11,7 +11,7 @@ export default {
  async fetch(request,env) {
   const url=new URL(request.url),origin=request.headers.get("Origin")??"",headers=corsHeaders(origin);
   if(request.method==="OPTIONS"){if(origin&&!QUBIRA_ALLOWED_ORIGINS.has(origin))return new Response("Forbidden origin",{status:403});return new Response(null,{status:204,headers});}
-  if(url.pathname==="/health"&&request.method==="GET")return jsonResponse({ok:true,service:"QUBERA AI",mode:env.AI?"nerve-plus-generation":"nerve-retrieval-only",generation_enabled:Boolean(env.AI),rate_limiter_enabled:Boolean(env.RATE_LIMITER),model:resolveQubiraModel(env).model,lora_enabled:Boolean(env.QUBIRA_LORA_ID&&env.QUBIRA_LORA_BASE_MODEL===resolveQubiraModel(env).model),records:records.length,external_actions:false},200,headers);
+  if(url.pathname==="/health"&&request.method==="GET")return jsonResponse({ok:true,service:"QUBERA AI",mode:env.AI?"central-causal-brain":"causal-retrieval-only",central_brain:QUBIRA_CENTRAL_BRAIN.id,generation_enabled:Boolean(env.AI),rate_limiter_enabled:Boolean(env.RATE_LIMITER),model:resolveQubiraModel(env).model,lora_enabled:Boolean(env.QUBIRA_LORA_ID&&env.QUBIRA_LORA_BASE_MODEL===resolveQubiraModel(env).model),records:records.length,external_actions:false},200,headers);
   if(url.pathname!=="/assistant/chat")return new Response("Not found",{status:404,headers});
   if(request.method!=="POST")return new Response("Method not allowed",{status:405,headers:{...headers,"Allow":"POST, OPTIONS"}});
   if(origin&&!QUBIRA_ALLOWED_ORIGINS.has(origin))return new Response("Forbidden origin",{status:403});
@@ -21,7 +21,7 @@ export default {
   const parsed=await parseChatRequest(request);
   if(!parsed.ok)return jsonResponse({status:"invalid_request",error:parsed.error},parsed.status,headers);
   const model=resolveQubiraModel(env).model;
-  const result=await answerQuberaWithAI({AI:env.AI,query:parsed.query,pathname:parsed.pathname,records,model,loraId:env.QUBIRA_LORA_ID??null,loraBaseModel:env.QUBIRA_LORA_BASE_MODEL??null});
+  const result=await answerWithCentralBrain({AI:env.AI,query:parsed.query,pathname:parsed.pathname,records,model,loraId:env.QUBIRA_LORA_ID??null,loraBaseModel:env.QUBIRA_LORA_BASE_MODEL??null});
   const statusCode=result.status==="model_unavailable"?503:200;
   return jsonResponse({...result,decision_summary:result.reasoning?{intent:result.reasoning.intent.kind,evidence_confidence:result.reasoning.evidence.confidence,evidence_state:result.reasoning.evidence.state,next_step:result.reasoning.recommended_next_step,approval_required:result.reasoning.safety.requires_human_approval,external_actions_executed:false}:null},statusCode,headers);
  }

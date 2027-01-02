@@ -48,6 +48,7 @@ export async function answerQuberaWithAI({
   model = QUBERA_AI_MODEL,
   loraId = null,
   loraBaseModel = null,
+  nerveActivation = null,
 }) {
   const question = String(query ?? "").trim();
   if (!question) return { status: "ambiguous", answer: "اكتب سؤالك وسأحاول مساعدتك." };
@@ -74,7 +75,7 @@ export async function answerQuberaWithAI({
   }
 
   const nerve = scope === "in_scope"
-    ? activateNerve(records, boundedQuestion, pathname, { limit: 5 })
+    ? (nerveActivation ?? activateNerve(records, boundedQuestion, pathname, { limit: 5 }))
     : {
         engine: "QUBIRA_NERVE",
         mode: "general_no_platform_retrieval",
