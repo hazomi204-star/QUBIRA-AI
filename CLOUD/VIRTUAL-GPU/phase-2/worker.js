@@ -1,3 +1,4 @@
+import { DurableObject } from "cloudflare:workers";
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
 function response(body, status=200, extra={}) {
   return new Response(JSON.stringify(body), { status, headers: { ...JSON_HEADERS, ...extra,
@@ -47,8 +48,8 @@ export default {
  }
 };
 
-export class SwarmRoom {
- constructor(ctx,env){this.ctx=ctx;this.env=env;}
+export class SwarmRoom extends DurableObject {
+ constructor(ctx,env){super(ctx,env);}
  async fetch(request){
   if(request.headers.get("Upgrade")?.toLowerCase()!=="websocket") return new Response("WebSocket required",{status:426});
   const pair=new WebSocketPair(),client=pair[0],server=pair[1];
