@@ -59,8 +59,8 @@ export function buildNervePromptContext(activation) {
     evidence_state: activation.evidence_state,
     reasoning: activation.reasoning ?? null,
     causal_graph: activation.causal ?? null,
-    records: activation.activated.map(({ id, title, status, confidence, explanation, answer, library_refs, capability_resolution, sources, causal_relations, causal_relations }) => ({
-      id, title, status, confidence, explanation, answer, library_refs, capability_resolution, sources
+    records: activation.activated.map(({ id, title, status, confidence, explanation, answer, library_refs, capability_resolution, sources, causal_relations }) => ({
+      id, title, status, confidence, explanation, answer, library_refs, capability_resolution, sources, causal_relations
     }))
   });
 }
