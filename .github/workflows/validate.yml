@@ -55,5 +55,7 @@ jobs:
           node --check WORKER/http.js
       - name: Build Worker without deploying
         run: npx --yes wrangler@4.36.0 deploy --dry-run --outdir=/tmp/qubira-worker-dry-run
+      - name: Build isolated staging Worker without deploying
+        run: npx --yes wrangler@4.36.0 deploy --dry-run --config wrangler.staging.toml --outdir=/tmp/qubira-staging-dry-run
       - name: Run all engine and Worker tests
         run: node --experimental-default-type=module --test ENGINE/*.test.mjs WORKER/*.test.mjs scripts/*.test.mjs tests/*.test.js

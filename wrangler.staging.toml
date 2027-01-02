@@ -1,0 +1,18 @@
+name = "staging-worker"
+main = "WORKER/index.js"
+compatibility_date = "2026-12-30"
+workers_dev = true
+
+[ai]
+binding = "AI"
+
+# Separate namespace from the existing preview/production configuration.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "78124510"
+
+[ratelimits.simple]
+limit = 20
+period = 60
+
+# Intentionally no custom routes, domains, D1, KV, R2, or Durable Object bindings.
