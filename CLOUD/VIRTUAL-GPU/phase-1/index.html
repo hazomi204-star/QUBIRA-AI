@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>QUBIRA Virtual SWAR Lab</title>
+  <style>
+    :root{font-family:system-ui,sans-serif;color-scheme:dark;background:#08111f;color:#eef5ff}
+    *{box-sizing:border-box}
+    body{margin:0;padding:24px}
+    main{max-width:920px;margin:0 auto}
+    .panel{background:#122239;border:1px solid #2e4968;border-radius:18px;padding:20px;margin:16px 0}
+    h1{margin-top:0}
+    p{line-height:1.8;color:#c0d0e4}
+    label{display:block;margin:12px 0 6px}
+    input,button{font:inherit;border-radius:10px;padding:11px;border:1px solid #526985}
+    input{width:100%;background:#091729;color:#fff}
+    button{margin-top:14px;background:#67e3d1;color:#071521;font-weight:700;cursor:pointer;border:0}
+    button:disabled{opacity:.5;cursor:wait}
+    pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#081729;padding:14px;border-radius:10px;min-height:80px}
+    .muted{font-size:.9rem;color:#9eb3cc}
+    .warning{border-right:4px solid #e6b85c;padding-right:12px}
+    .ok{color:#7fe0bb}
+  </style>
+</head>
+<body>
+<main>
+  <h1>◈ QUBIRA Virtual SWAR Lab</h1>
+  <p>نموذج تجريبي لحوسبة ثلاثية القيم على المعالج باستخدام Web Workers وعمليات bitboards. لا يستخدم GPU ولا ينشئ أوزاناً مدرّبة.</p>
+  <section class="panel">
+    <h2>حالة العزل والذاكرة</h2>
+    <pre id="status">جارٍ فحص SharedArrayBuffer…</pre>
+    <p class="muted">تحتاج الذاكرة المشتركة إلى HTTPS وسياق cross-origin isolated. عند عدم توفرها يعمل المختبر بعامل واحد مع نسخ رسائل آمنة، دون ادعاء zero-copy.</p>
+  </section>
+  <section class="panel">
+    <h2>تشغيل اختبار النموذج الشبح</h2>
+    <label for="input">مدخلات ثلاثية (قيم مفصولة بفواصل)</label>
+    <input id="input" value="1,-1,1,0,1,-1,0,1" autocomplete="off">
+    <label for="layers">أحجام الطبقات (حتى 4096 لكل طبقة)</label>
+    <input id="layers" value="64,32,16" autocomplete="off">
+    <label for="seed">بذرة التوليد الحتمي</label>
+    <input id="seed" value="QUBIRA-DEMO-001" autocomplete="off">
+    <button id="run">تشغيل الاختبار</button>
+    <pre id="output">لم يبدأ الاختبار بعد.</pre>
+  </section>
+  <section class="panel warning">
+    <h2>حدود تقنية مهمة</h2>
+    <p>الأوزان المولّدة هنا اصطناعية وحتمية لا عشوائية متغيرة، لكنها ليست أوزاناً متعلّمة. إعادة توليد الأوزان في كل طبقة تقلل الذاكرة ولا تقلل العمل الحسابي إلى الصفر، ولا تمثل نموذجاً حقيقياً بحجم 70B. يلزم تحميل أوزان مدرّبة ومراجعة مصادرها كي ينتج النموذج معرفة متعلّمة.</p>
+    <p class="muted">على Cloudflare Workers يمكن ضبط COOP/COEP مباشرة في ترويسات الاستجابة؛ Service Worker مخصص أساساً للاستضافة الثابتة مثل GitHub Pages. لا يمكن ضمان SharedArrayBuffer في كل متصفح أو ضمن كل iframe.</p>
+  </section>
+</main>
+<script type="module">
+import { PhantomCore } from "./phantom_core.js";
+
+const status = document.querySelector("#status");
+const output = document.querySelector("#output");
+const runButton = document.querySelector("#run");
+
+async function enableIsolation() {
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    try {
+      await navigator.serviceWorker.register("./coi-serviceworker.js", { scope: "./" });
+      if (!navigator.serviceWorker.controller) {
+        status.textContent = "تم تسجيل Service Worker. يعاد تحميل الصفحة لتفعيل ترويسات العزل…";
+        navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), { once: true });
+        return;
+      }
+    } catch (error) {
+      status.textContent = "تعذر تسجيل Service Worker: " + error.message;
+    }
+  }
+  status.textContent = JSON.stringify({
+    secureContext: isSecureContext,
+    crossOriginIsolated: globalThis.crossOriginIsolated === true,
+    sharedArrayBuffer: typeof SharedArrayBuffer !== "undefined",
+    hardwareConcurrency: navigator.hardwareConcurrency || null
+  }, null, 2);
+}
+
+const core = new PhantomCore();
+enableIsolation();
+
+runButton.addEventListener("click", async () => {
+  runButton.disabled = true;
+  output.textContent = "جارٍ تنفيذ الطبقات…";
+  try {
+    const values = document.querySelector("#input").value.split(",").map(value => Number(value.trim()));
+    const layers = document.querySelector("#layers").value.split(",").map(value => Number(value.trim()));
+    const seed = document.querySelector("#seed").value.trim() || "QUBIRA-DEMO";
+    const result = await core.run(values, layers, {
+      seed,
+      onLayer: info => {
+        output.textContent = "اكتملت الطبقة " + (info.layerIndex + 1) + " بعرض " + info.width + "…";
+      }
+    });
+    output.textContent = JSON.stringify({
+      modelKind: result.modelKind,
+      output: Array.from(result.output),
+      layerWidths: result.layerOutputs.map(layer => layer.length),
+      capabilities: result.capabilities
+    }, null, 2);
+  } catch (error) {
+    output.textContent = "فشل الاختبار: " + error.message;
+  } finally {
+    runButton.disabled = false;
+  }
+});
+
+window.addEventListener("pagehide", () => core.dispose(), { once: true });
+</script>
+</body>
+</html>
