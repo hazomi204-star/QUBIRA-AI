@@ -22,3 +22,10 @@ Do not deploy until the account has the Durable Object migration applied and the
 - Browser CPU capacity varies by device, tab lifecycle, thermal limits, and user permissions.
 - Gun.js is optional and is not bundled. Without it, sync is local to the same browser origin through IndexedDB/BroadcastChannel; it is not global decentralized replication.
 - COOP/COEP headers are included for cross-origin isolation, but third-party resources must also satisfy CORP/CORS.
+
+
+## Durable Object hibernation state
+- `room-state.js` persists bounded room metadata (peer IDs, revision, activity time, and message count) through Durable Object storage transactions.
+- The `SwarmRoom` class reconstructs its state wrapper from `ctx.storage`; it does not rely on in-memory room state surviving hibernation.
+- The metadata is coordination state only. It contains no prompts, user content, credentials, or tensor payloads.
+- Validate the bundle without deploying: `npx wrangler@4.36.0 deploy --dry-run --config CLOUD/VIRTUAL-GPU/phase-2/wrangler.toml`.
