@@ -1,6 +1,6 @@
 name = "qubira-swarm-coordinator"
 main = "worker.js"
-compatibility_date = "2026-12-01"
+compatibility_date = "2027-01-02"
 
 [durable_objects]
 bindings = [{ name = "SWARM_ROOMS", class_name = "SwarmRoom" }]
@@ -11,3 +11,10 @@ new_sqlite_classes = ["SwarmRoom"]
 
 [vars]
 ALLOWED_ORIGINS = "https://qubira.us.ci,https://hazomi204-star.github.io"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.1
