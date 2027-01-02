@@ -30,7 +30,12 @@ export default {
     if (!env.TASKS) return json({ error: "TASKS_DO_binding_missing" }, 503, headers);
     if (path.startsWith("/api/tasks") && !authorized(request, env)) return json({ error: "unauthorized" }, 401, headers);
     const id = env.TASKS.idFromName("global-queue");
-    return env.TASKS.get(id).fetch(new Request(request, { headers: { ...Object.fromEntries(request.headers), ...headers } }));
+    const upstream = await env.TASKS.get(id).fetch(new Request(request, {
+      headers: { ...Object.fromEntries(request.headers), ...headers }
+    }));
+    const responseHeaders = new Headers(upstream.headers);
+    for (const [key, value] of Object.entries(headers)) responseHeaders.set(key, value);
+    return new Response(upstream.body, { status: upstream.status, statusText: upstream.statusText, headers: responseHeaders });
   }
 };
 
