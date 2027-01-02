@@ -1,0 +1,27 @@
+name: Validate verified sync
+on:
+  pull_request:
+    paths:
+      - "NETWORK/verified-sync.js"
+      - "tests/verified_sync.test.js"
+      - ".github/workflows/validate-verified-sync.yml"
+  push:
+    branches: ["main"]
+    paths:
+      - "NETWORK/verified-sync.js"
+      - "tests/verified_sync.test.js"
+      - ".github/workflows/validate-verified-sync.yml"
+permissions:
+  contents: read
+jobs:
+  verified-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax check
+        run: node --experimental-default-type=module --check NETWORK/verified-sync.js
+      - name: Signature, replication and conflict tests
+        run: node --experimental-default-type=module --test tests/verified_sync.test.js
