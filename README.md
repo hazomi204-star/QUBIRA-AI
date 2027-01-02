@@ -69,3 +69,15 @@ The NERVE runtime now combines direct retrieval, bounded one-hop associative act
 - `LIBRARIES/registry.json` now catalogs Transformers.js and ONNX Runtime Web as optional inference research, plus MiniSearch pending license verification. None is claimed to be integrated.
 - The response engine allows safe general questions. QUBERA-specific claims remain grounded in QUBERA evidence; general questions do not receive unrelated QUBERA retrieval snippets.
 - Repository code licenses do not automatically grant rights to every linked dataset, model weight, API or derived artifact. Review upstream dataset/model terms before ingestion, redistribution or commercial use.
+
+
+## Hybrid compute, secure device mesh and verified sync
+- `ENGINE/device-profiler.js` and `ENGINE/compute-router.js` provide WebGPU capability probing, numeric tensor compute, and local fallback routing. Hardware execution still requires browser/GPU smoke testing.
+- `NETWORK/device-auth.js` and `NETWORK/task-scheduler.js` provide pinned-key challenge authentication and consent-gated numeric tensor dispatch over WebRTC.
+- `NETWORK/verified-sync.js` signs public metadata records, stores them locally in IndexedDB, and verifies updates before optional Gun.js relay replication.
+
+## Data curation and training
+- `TRAINING/data_curator.py` streams a bounded Hugging Face sample into a review-only JSONL file after license checks and basic PII/secret filtering.
+- Human approval is mandatory before training. Only records marked `training_eligible: true` and `review_status: approved` are accepted.
+- `TRAINING/train_runner.py` wraps the existing LoRA trainer and provides an experimental, parameter-capped two-point MeZO runner.
+- See `TRAINING/PIPELINE.md`. The manual `.github/workflows/train.yml` workflow separates public-data curation from training on a self-hosted GPU runner.
