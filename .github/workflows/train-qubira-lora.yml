@@ -3,6 +3,14 @@ name: Train QUBIRA LoRA adapter
 on:
   workflow_dispatch:
     inputs:
+      data_source:
+        description: "Training data preparation route"
+        required: true
+        default: "natural_instructions"
+        type: choice
+        options:
+          - natural_instructions
+          - huggingface_reviewed
       model_id:
         description: "Exact compatible Hugging Face base checkpoint"
         required: true
@@ -37,10 +45,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Build pinned candidate corpus
+      - name: Build pinned Natural Instructions candidates
+        if: inputs.data_source == 'natural_instructions'
         run: node scripts/ingest-natural-instructions.mjs
-      - name: Prepare deduplicated task-level splits
+      - name: Prepare Natural Instructions splits
+        if: inputs.data_source == 'natural_instructions'
         run: node scripts/prepare-sft-dataset.mjs artifacts/natural-instructions-sft-candidates.jsonl artifacts/sft
+      - name: Install pinned Hugging Face streaming dependency
+        if: inputs.data_source == 'huggingface_reviewed'
+        run: python -m pip install "datasets==3.6.0"
+      - name: Stream bounded Hugging Face candidate samples
+        if: inputs.data_source == 'huggingface_reviewed'
+        run: python scripts/stream-huggingface.py --max-records-per-config 100 --acknowledge-review-only
+      - name: Build SFT splits from explicitly approved HF samples
+        if: inputs.data_source == 'huggingface_reviewed'
+        run: python scripts/prepare-hf-sft.py --approvals TRAINING/hf-review-approvals.json
       - name: Install training dependencies
         run: python -m pip install -r training/requirements.txt
       - name: Train LoRA adapter
