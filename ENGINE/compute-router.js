@@ -1,5 +1,6 @@
 import { profileDevice } from "./device-profiler.js";
 import { chunkTypedArray } from "./task-chunker.js";
+import { ternaryDotProduct, ternaryMatVec } from "./ternary-compute.js";
 const WGSL = `
 struct Params { length: u32, op: u32 };
 @group(0) @binding(0) var<storage, read> a: array<f32>;
@@ -57,7 +58,19 @@ export function createComputeRouter({ navigatorImpl = globalThis.navigator, prof
   let profilePromise;
   const getProfile = () => profilePromise ??= profiler({ navigatorImpl });
   return Object.freeze({
-    async capabilities() { const p=await getProfile(); return { hardwareConcurrency:p.hardwareConcurrency, deviceMemoryGiB:p.deviceMemoryGiB, wasmSimd:p.wasmSimd, webgpuAvailable:p.webgpu.available, cloudAvailable:Boolean(preferCloud && cloudAdapter?.enabled) }; },
+    async capabilities() { const p=await getProfile(); return { hardwareConcurrency:p.hardwareConcurrency, deviceMemoryGiB:p.deviceMemoryGiB, wasmSimd:p.wasmSimd, webgpuAvailable:p.webgpu.available, cloudAvailable:Boolean(preferCloud && cloudAdapter?.enabled), ternaryBackend:"cpu-swar-uint32", ternaryStandard:"QTCS-1.0" }; },
+    async runTernaryDotProduct({ weights, activations, signal } = {}) {
+      if (signal?.aborted) throw new DOMException("Operation aborted","AbortError");
+      const result = ternaryDotProduct(weights, activations);
+      if (signal?.aborted) throw new DOMException("Operation aborted","AbortError");
+      return { result, backend:"cpu-swar-ternary", standard:"QTCS-1.0" };
+    },
+    async runTernaryMatVec({ weights, activations, rows, columns, signal } = {}) {
+      if (signal?.aborted) throw new DOMException("Operation aborted","AbortError");
+      const result = ternaryMatVec(weights, activations, rows, columns);
+      if (signal?.aborted) throw new DOMException("Operation aborted","AbortError");
+      return { result, backend:"cpu-swar-ternary", standard:"QTCS-1.0" };
+    },
     async runElementwise({ a, b, op = "add", signal } = {}) {
       if (!(a instanceof Float32Array) || !(b instanceof Float32Array) || a.length !== b.length) throw new TypeError("a and b must be equal-length Float32Array values");
       if (!["add","multiply"].includes(op)) throw new TypeError("op must be add or multiply");
