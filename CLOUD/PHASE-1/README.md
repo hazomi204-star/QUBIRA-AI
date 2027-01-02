@@ -31,7 +31,8 @@ This is a **prototype of opt-in browser compute**, not a free replacement for da
 - `POST /api/jobs/lease` (Bearer JOIN_TOKEN)
 - `POST /api/jobs/:id/complete` (Bearer JOIN_TOKEN)
 - `POST /api/jobs` (Bearer ADMIN_TOKEN; vector_add only)
-- Coordinator statistics are internal only; no public stats endpoint is exposed.
+- `GET /api/jobs/:id` (Bearer ADMIN_TOKEN; inspect status and result)
+- `GET /api/stats` (Bearer ADMIN_TOKEN; coordinator counters)
 
 ## First smoke test
 After deployment, create a test job with the admin token:
@@ -41,7 +42,7 @@ curl -X POST "$BROKER/api/jobs" \
   -H "content-type: application/json" \
   -d '{"kind":"vector_add","payload":{"a":[1,2,3],"b":[4,5,6]}}'
 ```
-Connect a browser node and confirm the completed result is `[5,7,9]`.
+Connect a browser node and inspect the result with `curl -H "authorization: Bearer $ADMIN_TOKEN" "$BROKER/api/jobs/$JOB_ID"`; the job should reach `completed` and contain `[5,7,9]`.
 
 ## Not included in this phase
 - WebRTC peer-to-peer transport/signalling.
