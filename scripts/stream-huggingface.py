@@ -18,8 +18,8 @@ from datasets import load_dataset
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "TRAINING" / "huggingface-stream-sources.json"
-EMAIL_RE = re.compile(r"\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\b", re.I)
-SECRET_RE = re.compile(r"(?i)(api[_-]?key|access[_-]?token|password)\\s*[:=]\\s*[^\\s]{8,}")
+EMAIL_RE = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)
+SECRET_RE = re.compile(r"(?i)(api[_-]?key|access[_-]?token|password)\s*[:=]\s*[^\s]{8,}")
 
 def stringify(value: Any) -> str:
     if value is None:
@@ -65,7 +65,7 @@ def normalize_record(source: dict, config: dict, row: dict) -> dict | None:
             messages.append({"role": "tool_schema", "content": tools[:12000]})
     if not messages and not text:
         return None
-    joined = "\\n".join(f"{m['role']}: {m['content']}" for m in messages) or text
+    joined = "\n".join(f"{m['role']}: {m['content']}" for m in messages) or text
     if len(joined) < 40 or len(joined) > 40000:
         return None
     if EMAIL_RE.search(joined) or SECRET_RE.search(joined):
@@ -126,7 +126,7 @@ def main() -> int:
                     if candidate is None or candidate["content_sha256"] in seen:
                         continue
                     seen.add(candidate["content_sha256"])
-                    out.write(json.dumps(candidate, ensure_ascii=False) + "\\n")
+                    out.write(json.dumps(candidate, ensure_ascii=False) + "\n")
                     accepted += 1
                     total += 1
                 counts.append({
@@ -148,7 +148,7 @@ def main() -> int:
         "review_required": True
     }
     args.manifest_output.parent.mkdir(parents=True, exist_ok=True)
-    args.manifest_output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    args.manifest_output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False))
     return 0
 
