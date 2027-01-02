@@ -53,7 +53,7 @@ def run_curation(dataset_id: str, revision: str, split: str, limit: int, output:
     info=metadata_loader(dataset_id,revision)
     actual_revision=getattr(info,"sha",None) or revision
     card=getattr(info,"card_data",None) or getattr(info,"cardData",None) or {}
-    license_id=card.get("license") if isinstance(card,dict) else None
+    license_id=card.get("license") if isinstance(card,dict) else getattr(card,"license",None)
     if not license_is_approved(license_id): raise ValueError("dataset license metadata is absent or not approved")
     records=stream_loader(dataset_id,split,actual_revision)
     rows=curate_records(records,dataset_id=dataset_id,revision=actual_revision,license_id=license_id,limit=limit)
