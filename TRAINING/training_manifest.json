@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "status": "not_started",
+  "note": "Template only. A successful explicit training run replaces this file with measured parameters, dataset hashes, metrics and weight hashes.",
+  "weights_created": false
+}
