@@ -51,7 +51,7 @@ export default {
       "/api/nodes/register", "/api/nodes/heartbeat",
       "/api/jobs/lease"
     ].includes(url.pathname) || /^\/api\/jobs\/[^/]+\/complete$/.test(url.pathname);
-    const adminRoute = url.pathname === "/api/jobs" && request.method === "POST";
+    const adminRoute = (url.pathname === "/api/jobs" && request.method === "POST") || (url.pathname === "/api/stats" && request.method === "GET") || (/^\/api\/jobs\/[^/]+$/.test(url.pathname) && request.method === "GET");
     if (!nodeRoute && !adminRoute) return json({ error: "Not found" }, 404, headers);
     if (nodeRoute && !authorized(request, env.JOIN_TOKEN)) return json({ error: "Node authorization required" }, 401, headers);
     if (adminRoute && !authorized(request, env.ADMIN_TOKEN)) return json({ error: "Administrator authorization required" }, 401, headers);
@@ -99,6 +99,8 @@ export class SwarmCoordinator {
       const complete = url.pathname.match(/^\/api\/jobs\/([^/]+)\/complete$/);
       if (request.method === "POST" && complete) return await this.completeJob(request, decodeURIComponent(complete[1]));
       if (request.method === "GET" && url.pathname === "/api/stats") return this.stats();
+      const jobStatus = url.pathname.match(/^\/api\/jobs\/([^/]+)$/);
+      if (request.method === "GET" && jobStatus) return this.getJob(decodeURIComponent(jobStatus[1]));
       return json({ error: "Not found" }, 404);
     } catch (error) {
       return json({ error: "Coordinator error", detail: String(error?.message || error) }, 400);
@@ -139,7 +141,7 @@ export class SwarmCoordinator {
       return json({ error: "Inputs must be finite numbers within the supported numeric range" }, 400);
     }
     const now = Date.now();
-    this.sql.exec("DELETE FROM jobs WHERE expires_at<? AND created_at<? AND status IN ('completed','failed','queued')", now, now - 86400000);
+    this.sql.exec("DELETE FROM jobs WHERE expires_at<? AND created_at<?", now, now - 86400000);
     const outstanding = this.sql.exec("SELECT COUNT(*) AS count FROM jobs WHERE status IN ('queued','leased')").toArray()[0].count;
     if (outstanding >= 5000) return json({ error: "Queue capacity reached; retry later" }, 429);
     const id = crypto.randomUUID();
@@ -157,7 +159,7 @@ export class SwarmCoordinator {
     const now = Date.now();
     const node = this.sql.exec("SELECT id FROM nodes WHERE id=? AND last_seen>?", node_id, now - 60000).toArray();
     if (!node.length) return json({ error: "Node is not registered or heartbeat is stale" }, 403);
-    this.sql.exec("DELETE FROM jobs WHERE expires_at<? AND created_at<? AND status IN ('completed','failed','queued')", now, now - 86400000);
+    this.sql.exec("DELETE FROM jobs WHERE expires_at<? AND created_at<?", now, now - 86400000);
     const candidates = this.sql.exec(
       "SELECT id,kind,payload FROM jobs WHERE expires_at>? AND (status='queued' OR (status='leased' AND lease_until<?)) ORDER BY created_at LIMIT 1",
       now, now
@@ -178,11 +180,18 @@ export class SwarmCoordinator {
     const resultText = JSON.stringify(body.result ?? null);
     if (resultText.length > 65536) return json({ error: "Result too large" }, 413);
     const updated = this.sql.exec(
-      "UPDATE jobs SET status=?, result=?, error=?, lease_until=NULL WHERE id=? AND status='leased' AND leased_to=?",
-      body.error ? "failed" : "completed", resultText, body.error ? String(body.error).slice(0, 1000) : null, jobId, body.node_id
+      "UPDATE jobs SET status=?, result=?, error=?, lease_until=NULL WHERE id=? AND status='leased' AND leased_to=? AND lease_until>?",
+      body.error ? "failed" : "completed", resultText, body.error ? String(body.error).slice(0, 1000) : null, jobId, body.node_id, Date.now()
     );
-    if (!updated.rowsWritten) return json({ error: "Lease not owned by this node or job missing" }, 409);
+    if (!updated.rowsWritten) return json({ error: "Lease expired, not owned by this node, or job missing" }, 409);
     return json({ ok: true, status: body.error ? "failed" : "completed" });
+  }
+
+  getJob(jobId) {
+    const rows = this.sql.exec("SELECT id,kind,status,created_at,expires_at,leased_to,lease_until,result,error FROM jobs WHERE id=?", jobId).toArray();
+    if (!rows.length) return json({ error: "Job not found" }, 404);
+    const job = rows[0];
+    return json({ ok: true, job: { ...job, result: job.result === null ? null : JSON.parse(job.result) } });
   }
 
   stats() {
