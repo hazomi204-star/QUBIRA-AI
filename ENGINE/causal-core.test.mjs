@@ -10,8 +10,8 @@ test("does not invent causal edges from ordinary records", () => {
 
 test("records explicit cause and inhibitor conflict with provenance", () => {
   const records = [
-    { id: "e1", status: "verified", sources: [{ url: "https://example.org/a" }], causal_relations: [{ target_id: "effect", relation: "causes", confidence: 0.9 }] },
-    { id: "e2", status: "verified", sources: [{ url: "https://example.org/b" }], causal_relations: [{ target_id: "effect", relation: "inhibits", confidence: 0.8 }] }
+    { id: "e1", status: "verified", sources: [{ url: "https://example.org/a" }], causal_relations: [{ from: "cause", target_id: "effect", relation: "causes", confidence: 0.9 }] },
+    { id: "e2", status: "verified", sources: [{ url: "https://example.org/b" }], causal_relations: [{ from: "cause", target_id: "effect", relation: "inhibits", confidence: 0.8 }] }
   ];
   const result = buildCausalContext(records);
   assert.equal(result.edge_count, 2);
