@@ -23,7 +23,7 @@ export default {
 async function proxy(service, target, init = {}) {
   if (!service || typeof service.fetch !== "function") return Response.json({error:"خدمة النموذج غير مربوطة: تحقق من API Service Binding."},{status:503});
   try {
-    const upstream = await service.fetch(new Request(target, init));
+    const upstream = await service.fetch(target, init);
     const raw = await upstream.text();
     let data;
     try { data = JSON.parse(raw); }
@@ -32,6 +32,6 @@ async function proxy(service, target, init = {}) {
     }
     return Response.json(data,{status:upstream.status,headers:{"cache-control":"no-store","x-content-type-options":"nosniff"}});
   } catch (error) {
-    return Response.json({error:"تعذر الاتصال بخدمة النموذج عبر Service Binding.",detail:String(error?.message||error)},{status:502});
+    return Response.json({error:"تعذر الاتصال بخدمة النموذج عبر Service Binding.",detail:String(error?.message||error),error_name:String(error?.name||"Error"),stack:String(error?.stack||"").slice(0,1200)},{status:502});
   }
 }
