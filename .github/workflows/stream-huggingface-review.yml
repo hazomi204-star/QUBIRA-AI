@@ -1,6 +1,12 @@
 name: Stream Hugging Face data into review candidates
 
 on:
+  push:
+    branches: ["feat/qubira-causal-browser-cloud-phase1"]
+    paths:
+      - ".github/workflows/stream-huggingface-review.yml"
+      - "scripts/stream-huggingface.py"
+      - "TRAINING/huggingface-stream-sources.json"
   workflow_dispatch:
     inputs:
       max_records_per_config:
@@ -30,7 +36,7 @@ jobs:
       - name: Stream bounded samples only
         run: |
           python scripts/stream-huggingface.py \
-            --max-records-per-config "${{ inputs.max_records_per_config }}" \
+            --max-records-per-config "${{ inputs.max_records_per_config || '100' }}" \
             --acknowledge-review-only
       - name: Upload review-only candidate artifact
         uses: actions/upload-artifact@v4
