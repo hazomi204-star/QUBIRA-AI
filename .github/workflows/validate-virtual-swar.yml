@@ -1,0 +1,42 @@
+name: Validate QUBIRA Virtual SWAR Phase 1
+
+on:
+  pull_request:
+    paths:
+      - "CLOUD/VIRTUAL-GPU/phase-1/**"
+      - ".github/workflows/validate-virtual-swar.yml"
+  push:
+    branches:
+      - "feat/virtual-swar-cloud-phase1"
+    paths:
+      - "CLOUD/VIRTUAL-GPU/phase-1/**"
+      - ".github/workflows/validate-virtual-swar.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: virtual-swar-phase1-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check ES module syntax
+        run: |
+          node --check --input-type=module < CLOUD/VIRTUAL-GPU/phase-1/phantom_core.js
+          node --check < CLOUD/VIRTUAL-GPU/phase-1/swar_worker.js
+          node --check < CLOUD/VIRTUAL-GPU/phase-1/coi-serviceworker.js
+      - name: Verify required source files
+        run: |
+          test -s CLOUD/VIRTUAL-GPU/phase-1/index.html
+          test -s CLOUD/VIRTUAL-GPU/phase-1/phantom_core.js
+          test -s CLOUD/VIRTUAL-GPU/phase-1/swar_worker.js
+          test -s CLOUD/VIRTUAL-GPU/phase-1/coi-serviceworker.js
+          test -s CLOUD/VIRTUAL-GPU/phase-1/README.md
