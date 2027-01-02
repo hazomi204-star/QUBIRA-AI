@@ -1,5 +1,5 @@
-const json = (data, status = 200) => new Response(JSON.stringify(data), {
-  status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
+const json = (data, status = 200, extraHeaders = {}) => new Response(JSON.stringify(data), {
+  status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extraHeaders }
 });
 const now = () => Date.now();
 const validTernary = (v) => v === -1 || v === 0 || v === 1;
