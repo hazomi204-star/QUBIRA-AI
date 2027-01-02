@@ -1,0 +1,33 @@
+name: Validate Durable Object resilience
+on:
+  pull_request:
+    paths:
+      - "CLOUD/VIRTUAL-GPU/phase-2/**"
+      - "tests/resilience.test.js"
+      - "README.md"
+      - ".github/workflows/validate-resilience.yml"
+  push:
+    branches: ["main"]
+    paths:
+      - "CLOUD/VIRTUAL-GPU/phase-2/**"
+      - "tests/resilience.test.js"
+      - "README.md"
+      - ".github/workflows/validate-resilience.yml"
+permissions:
+  contents: read
+jobs:
+  resilience:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax checks
+        run: |
+          node --experimental-default-type=module --check CLOUD/VIRTUAL-GPU/phase-2/room-state.js
+          node --experimental-default-type=module --check CLOUD/VIRTUAL-GPU/phase-2/worker.js
+      - name: Durable Object hibernation and recovery tests
+        run: node --experimental-default-type=module --test tests/resilience.test.js
+      - name: Build signaling Worker without deploying
+        run: npx --yes wrangler@4.36.0 deploy --dry-run --config CLOUD/VIRTUAL-GPU/phase-2/wrangler.toml --outdir=/tmp/qubira-swarm-dry-run
