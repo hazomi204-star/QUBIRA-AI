@@ -1,0 +1,77 @@
+name: QUBIRA manual data curation and training
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "curate review-only data, or train from pre-approved files"
+        required: true
+        type: choice
+        options: [curate, train]
+        default: curate
+      dataset_id:
+        description: "Hugging Face dataset ID (curate mode only)"
+        required: false
+        type: string
+      sample_limit:
+        description: "Maximum review samples (1-5000)"
+        required: true
+        type: number
+        default: 300
+      method:
+        description: "Training algorithm (train mode only)"
+        required: true
+        type: choice
+        options: [lora, mezo]
+        default: lora
+      model_id:
+        description: "Exact Hugging Face model ID"
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: write
+jobs:
+  curate:
+    if: inputs.mode == 'curate'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install curation dependencies
+        run: pip install "datasets>=3,<5" "huggingface_hub>=0.26,<2"
+      - name: Stream licensed samples into review staging
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          test -n "${{ inputs.dataset_id }}" || (echo "dataset_id is required" && exit 1)
+          python TRAINING/data_curator.py --dataset-id "${{ inputs.dataset_id }}" --limit "${{ inputs.sample_limit }}" --output TRAINING/staging_dataset.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qubira-review-only-dataset
+          path: TRAINING/staging_dataset.jsonl
+          if-no-files-found: error
+          retention-days: 7
+  train:
+    if: inputs.mode == 'train'
+    runs-on: [self-hosted, linux, x64, gpu]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned training dependencies
+        run: pip install -r training/requirements.txt
+      - name: Verify approved dataset and execute bounded training
+        run: |
+          test -n "${{ inputs.model_id }}" || (echo "model_id is required" && exit 1)
+          python TRAINING/train_runner.py --method "${{ inputs.method }}" --model-id "${{ inputs.model_id }}" --data-dir TRAINING/approved --dataset TRAINING/approved/train.jsonl --output-dir TRAINING/output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qubira-training-run
+          path: |
+            TRAINING/training_manifest.json
+            TRAINING/output/
+          if-no-files-found: error
+          retention-days: 30
