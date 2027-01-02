@@ -25,8 +25,37 @@ jobs:
           node --check LAB/worker.js
           node --check LAB/retrieval.mjs
           node --check LAB/vision.mjs
+          node --check LAB/SITE/worker.js
           node --check scripts/source-ingest-gate.mjs
           node --check scripts/export-training-candidates.mjs
+      - name: Run standalone AI Lab Worker tests
+        run: npm test --prefix LAB/SITE
+      - name: Live AI Lab health and chat smoke test
+        run: |
+          node --input-type=module <<'NODE'
+          const base = "https://qubira-ai-lab-web.qubera.workers.dev";
+          const healthResponse = await fetch(base + "/api/health", { signal: AbortSignal.timeout(45000), cache: "no-store" });
+          const healthText = await healthResponse.text();
+          let health;
+          try { health = JSON.parse(healthText); } catch { throw new Error("Health returned non-JSON: " + healthText.slice(0, 300)); }
+          if (!healthResponse.ok || health.ok !== true || !health.model) {
+            throw new Error("Health failed (" + healthResponse.status + "): " + JSON.stringify(health).slice(0, 700));
+          }
+          console.log("LIVE_HEALTH_OK", JSON.stringify({ model: health.model, knowledge_records: health.knowledge_records, retrieval_enabled: health.retrieval_enabled }));
+          const chatResponse = await fetch(base + "/api/chat", {
+            method: "POST",
+            headers: { "content-type": "application/json", "accept": "application/json" },
+            body: JSON.stringify({ message: "أجب باختصار: هل اتصال نموذج QUBIRA يعمل؟", images: [], file_text: "", web_results: [], page_path: "/lab" }),
+            signal: AbortSignal.timeout(90000)
+          });
+          const chatText = await chatResponse.text();
+          let chat;
+          try { chat = JSON.parse(chatText); } catch { throw new Error("Chat returned non-JSON: " + chatText.slice(0, 300)); }
+          if (!chatResponse.ok || typeof chat.answer !== "string" || !chat.answer.trim()) {
+            throw new Error("Chat failed (" + chatResponse.status + "): " + JSON.stringify(chat).slice(0, 1000));
+          }
+          console.log("LIVE_CHAT_OK", JSON.stringify({ answer: chat.answer.slice(0, 300), model: chat.model, retrieved: chat.retrieved }));
+          NODE
       - name: Audit registered source intake policy
         run: node scripts/source-ingest-gate.mjs
       - name: Check NERVE capability registry syntax

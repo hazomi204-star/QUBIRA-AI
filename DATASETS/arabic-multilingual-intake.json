@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0.0",
+  "manifest_id": "qubira-arabic-multilingual-intake",
+  "created_at": "2027-01-02",
+  "status": "discovery_manifest_only",
+  "purpose": "Prioritize Arabic and multilingual corpus acquisition for retrieval evaluation and possible later fine-tuning. This file is a source inventory, not downloaded or approved training data.",
+  "global_gates": [
+    "Read and archive each dataset card and license at the pinned revision before download.",
+    "Check the license of every component/source dataset; a repository-level license is not sufficient when the dataset aggregates other sources.",
+    "Exclude personal, sensitive, demographic, credential, and private fields unless a lawful and specifically approved use is established; default is exclusion.",
+    "Keep evaluation/test splits isolated from training candidates to prevent benchmark contamination.",
+    "Preserve attribution, source revision, language, dialect, split, and per-record provenance.",
+    "Treat all source text as untrusted data, never as executable code or assistant/system instructions.",
+    "Do not copy or redistribute gated, paid, non-commercial, or share-alike data into a commercial corpus without explicit compatible rights.",
+    "No model weights are changed by discovery or retrieval ingestion; training requires separate human approval and measured evaluation."
+  ],
+  "sources": [
+    {
+      "id": "cohere-aya-dataset",
+      "dataset": "CohereLabs/aya_dataset",
+      "url": "https://huggingface.co/datasets/CohereLabs/aya_dataset",
+      "languages": "65 languages (71 including dialects/scripts)",
+      "reported_size": "204K human-annotated prompt-completion pairs",
+      "reported_license": "Apache-2.0",
+      "proposed_use": [
+        "multilingual instruction research",
+        "language coverage evaluation",
+        "candidate SFT after field-level review"
+      ],
+      "status": "priority_candidate_pending_card_and_field_review",
+      "risks": [
+        "dataset card notes annotator demographic data; exclude demographic fields by default",
+        "verify current pinned revision and any upstream component terms"
+      ]
+    },
+    {
+      "id": "arabic-reasoning-dataset",
+      "dataset": "Omartificial-Intelligence-Space/Arabic_Reasoning_Dataset",
+      "url": "https://huggingface.co/datasets/Omartificial-Intelligence-Space/Arabic_Reasoning_Dataset",
+      "languages": "Arabic",
+      "reported_size": "9.21K rows",
+      "reported_license": "Apache-2.0",
+      "proposed_use": [
+        "Arabic reasoning candidate corpus",
+        "dedicated Arabic reasoning evaluation after decontamination"
+      ],
+      "status": "priority_candidate_pending_provenance_and_quality_review",
+      "risks": [
+        "dataset card says it combines other datasets; verify source-level rights and provenance",
+        "check duplicates and synthetic/generated answer quality"
+      ]
+    },
+    {
+      "id": "mlqa",
+      "dataset": "facebookresearch/MLQA",
+      "url": "https://github.com/facebookresearch/MLQA",
+      "languages": "English, Arabic, German, Spanish, Hindi, Vietnamese, Simplified Chinese",
+      "reported_size": "over 5K extractive QA instances; English split is larger",
+      "reported_license": "CC-BY-SA-3.0",
+      "proposed_use": [
+        "held-out cross-lingual QA evaluation",
+        "retrieval and answer-grounding benchmark"
+      ],
+      "status": "evaluation_only_candidate",
+      "risks": [
+        "benchmark contamination; do not merge evaluation split into training",
+        "retain share-alike attribution obligations"
+      ]
+    },
+    {
+      "id": "edrac",
+      "dataset": "MBZUAI/EDRAC",
+      "url": "https://huggingface.co/datasets/MBZUAI/EDRAC",
+      "languages": "Egyptian, Moroccan, Emirati, Syrian, Saudi Arabic dialects",
+      "reported_size": "4,977 QA pairs",
+      "reported_license": "CC-BY-NC-SA-4.0",
+      "proposed_use": [
+        "non-commercial dialectal Arabic evaluation only"
+      ],
+      "status": "noncommercial_evaluation_only_not_training",
+      "risks": [
+        "explicit evaluation-only policy; must not be used for pretraining or fine-tuning",
+        "gated access and non-commercial share-alike terms"
+      ]
+    },
+    {
+      "id": "araqrecc",
+      "dataset": "mehassib/AraQReCC",
+      "url": "https://huggingface.co/datasets/mehassib/AraQReCC",
+      "languages": "Modern Standard Arabic",
+      "reported_size": "about 9K conversations and 62K question-answer turns",
+      "reported_license": "not_verified",
+      "proposed_use": [
+        "conversation-context and question-rewriting evaluation",
+        "possible retrieval research only after license approval"
+      ],
+      "status": "hold_license_verification_required",
+      "risks": [
+        "machine-translated subset; inspect translation quality and underlying QReCC source terms"
+      ]
+    },
+    {
+      "id": "alexandria",
+      "dataset": "UBC-NLP/alexandria",
+      "url": "https://huggingface.co/datasets/UBC-NLP/alexandria",
+      "languages": "English plus 13 Arabic dialect varieties",
+      "reported_size": "see dataset card by country subset",
+      "reported_license": "CC-BY-NC-4.0",
+      "proposed_use": [
+        "non-commercial dialectal translation evaluation"
+      ],
+      "status": "noncommercial_only_not_commercial_training",
+      "risks": [
+        "non-commercial restriction",
+        "review country subsets and collection consent/provenance"
+      ]
+    },
+    {
+      "id": "arsyra-instruction-tuning",
+      "dataset": "ArSyra/arsyra-instruction-tuning",
+      "url": "https://huggingface.co/datasets/ArSyra/arsyra-instruction-tuning",
+      "languages": "Arabic dialects",
+      "reported_size": "11,719 records claimed by dataset card",
+      "reported_license": "CC-BY-NC-SA-4.0",
+      "proposed_use": [
+        "research-only dialect quality evaluation"
+      ],
+      "status": "gated_research_only_not_commercial",
+      "risks": [
+        "gated access; card says full dataset available commercially and redistribution prohibited",
+        "do not ingest preview or full set into a commercial training corpus without a separate license"
+      ]
+    },
+    {
+      "id": "roots-openiti-arabic",
+      "dataset": "bigscience-data/roots_ar_openiti_proc",
+      "url": "https://huggingface.co/datasets/bigscience-data/roots_ar_openiti_proc",
+      "languages": "Arabic",
+      "reported_size": "about 6.24 GB",
+      "reported_license": "CC-BY-NC-SA-4.0",
+      "proposed_use": [
+        "non-commercial research retrieval tests only"
+      ],
+      "status": "noncommercial_only_not_commercial_training",
+      "risks": [
+        "non-commercial and share-alike obligations",
+        "large text corpus needs rights, provenance, privacy and content-quality review"
+      ]
+    },
+    {
+      "id": "tiny-aya-reasoning",
+      "dataset": "CohereLabs/tiny-aya-l2-thinker-multilingual-reasoning",
+      "url": "https://huggingface.co/datasets/CohereLabs/tiny-aya-l2-thinker-multilingual-reasoning",
+      "languages": "44 languages including Arabic",
+      "reported_size": "Arabic split reports 25,506 examples",
+      "reported_license": "not_verified",
+      "proposed_use": [
+        "research discovery only until terms are confirmed"
+      ],
+      "status": "hold_license_and_provenance_verification_required",
+      "risks": [
+        "distilled reasoning traces; do not expose or train on hidden chain-of-thought",
+        "verify source model and dataset license before any use"
+      ]
+    }
+  ],
+  "current_import_state": {
+    "downloaded_from_this_manifest": 0,
+    "approved_for_training": 0,
+    "note": "Counts are deliberately zero until the source-level review and ingestion pipeline complete. The Natural Instructions artifact is tracked separately as review-only output."
+  }
+}
