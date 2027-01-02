@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qubira.example/schemas/causal-task-v1.json",
+  "title": "QUBIRA causal cloud task",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "input", "createdAt"],
+  "properties": {
+    "id": { "type": "string", "minLength": 8, "maxLength": 128, "pattern": "^[a-zA-Z0-9._:-]+$" },
+    "kind": { "enum": ["ternary_add", "ternary_consensus"] },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["a", "b"],
+      "properties": {
+        "a": { "type": "integer", "enum": [-1, 0, 1] },
+        "b": { "type": "integer", "enum": [-1, 0, 1] }
+      }
+    },
+    "createdAt": { "type": "integer", "minimum": 0 },
+    "leaseOwner": { "type": "string", "maxLength": 128 },
+    "leaseUntil": { "type": "integer", "minimum": 0 },
+    "result": { "type": "object" }
+  }
+}
