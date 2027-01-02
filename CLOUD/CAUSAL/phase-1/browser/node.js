@@ -32,6 +32,7 @@ async function loadShader(url) {
 async function webglAdd(valuesA, valuesB) {
   const gl = $("gpu-canvas").getContext("webgl2");
   if (!gl) throw new Error("WebGL2 unavailable");
+  if (!gl.getExtension("EXT_color_buffer_float")) throw new Error("EXT_color_buffer_float unavailable");
   const count = valuesA.length;
   if (!count || count !== valuesB.length) return [];
   const [fragmentSource] = await Promise.all([
