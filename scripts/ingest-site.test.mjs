@@ -37,3 +37,21 @@ test("caps the number of sitemap pages", async () => {
   assert.equal(pageCalls, 2);
   assert.equal(result.page_count, 2);
 });
+
+test("falls back to the homepage when the sitemap is missing", async () => {
+  const calls = [];
+  const fetchImpl = async input => {
+    const url = String(input); calls.push(url);
+    if (url.endsWith("/sitemap.xml")) return response("not found", 404);
+    return response("<html><head><title>QUBERA home</title></head><body><main><h1>QUBERA</h1><p>" + "Public platform information. ".repeat(8) + "</p></main></body></html>");
+  };
+  const result = await crawlSiteKnowledge({ fetchImpl });
+  assert.equal(result.page_count, 1);
+  assert.equal(result.entries[0].url, "https://qubera.us.ci/");
+  assert.equal(result.entries[0].title, "QUBERA home");
+  assert.deepEqual(calls, ["https://qubera.us.ci/sitemap.xml", "https://qubera.us.ci/"]);
+});
+
+test("does not hide sitemap server errors", async () => {
+  await assert.rejects(() => crawlSiteKnowledge({ fetchImpl: async () => response("unavailable", 503) }), /sitemap_fetch_failed_503/);
+});

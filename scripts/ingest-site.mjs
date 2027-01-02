@@ -49,11 +49,17 @@ export async function crawlSiteKnowledge({
   }
   const sitemapUrl = new URL("/sitemap.xml", base);
   const sitemapResponse = await fetchImpl(sitemapUrl, { headers: { accept: "application/xml,text/xml" } });
-  if (!sitemapResponse.ok) throw new Error("sitemap_fetch_failed_" + sitemapResponse.status);
-  const sitemap = await sitemapResponse.text();
-  const urls = [...sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)]
-    .map(match => safeUrl(match[1].trim(), base))
-    .filter(Boolean);
+  let urls;
+  if (sitemapResponse.status === 404) {
+    // A missing sitemap is not fatal: fall back to the explicitly allowed homepage only.
+    urls = [base];
+  } else {
+    if (!sitemapResponse.ok) throw new Error("sitemap_fetch_failed_" + sitemapResponse.status);
+    const sitemap = await sitemapResponse.text();
+    urls = [...sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)]
+      .map(match => safeUrl(match[1].trim(), base))
+      .filter(Boolean);
+  }
   const unique = [...new Map(urls.map(url => [url.href, url])).values()].slice(0, Math.min(MAX_PAGES, Math.max(1, maxPages)));
   const entries = [];
   for (const url of unique) {
