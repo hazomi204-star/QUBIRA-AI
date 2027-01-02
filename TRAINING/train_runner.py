@@ -9,7 +9,7 @@ def sha256_file(path: Path) -> str:
     with path.open("rb") as handle:
         for block in iter(lambda:handle.read(1024*1024),b""): digest.update(block)
     return digest.hexdigest()
-def load_approved_jsonl(path: Path) -> list[dict]:
+def load_approved_jsonl(path: Path, *, require_messages: bool = False) -> list[dict]:
     rows=[]
     with path.open(encoding="utf-8") as handle:
         for number,line in enumerate(handle,1):
@@ -17,7 +17,11 @@ def load_approved_jsonl(path: Path) -> list[dict]:
             row=json.loads(line)
             if row.get("training_eligible") is not True or row.get("review_status")!="approved":
                 raise ValueError(f"{path}:{number} is not human-approved for training")
-            if not isinstance(row.get("text"),str) or not row["text"].strip():
+            if require_messages:
+                messages=row.get("messages")
+                if not isinstance(messages,list) or not messages or not all(isinstance(m,dict) and isinstance(m.get("role"),str) and isinstance(m.get("content"),str) for m in messages):
+                    raise ValueError(f"{path}:{number} must contain approved chat messages for LoRA")
+            elif not isinstance(row.get("text"),str) or not row["text"].strip():
                 raise ValueError(f"{path}:{number} has no training text")
             rows.append(row)
     if not rows: raise ValueError(f"no approved records in {path}")
@@ -54,7 +58,7 @@ def run(args) -> dict:
     if args.method=="lora":
         data_dir=Path(args.data_dir)
         for split in ("train","validation"):
-            load_approved_jsonl(data_dir/f"{split}.jsonl")
+            load_approved_jsonl(data_dir/f"{split}.jsonl",require_messages=True)
         command=[sys.executable,"training/train_lora.py","--model-id",args.model_id,
             "--data-dir",str(data_dir),"--output-dir",str(output),"--epochs",str(args.epochs),
             "--batch-size",str(args.batch_size),"--learning-rate",str(args.learning_rate)]
@@ -69,7 +73,7 @@ def run(args) -> dict:
         tokenizer=AutoTokenizer.from_pretrained(args.model_id,use_fast=True)
         model=AutoModelForCausalLM.from_pretrained(args.model_id)
         model.to("cuda" if torch.cuda.is_available() else "cpu")
-        model.train();history=[]
+        model.eval();history=[]
         for epoch in range(args.epochs_int):
             for index,row in enumerate(rows):
                 batch=tokenizer(row["text"],return_tensors="pt",truncation=True,max_length=args.max_length)
