@@ -1,6 +1,13 @@
 name: Deploy QUBIRA isolated staging Worker
 
 on:
+  push:
+    branches: ["main"]
+    paths:
+      - "ENGINE/**"
+      - "WORKER/**"
+      - "wrangler.staging.toml"
+      - ".github/workflows/deploy-staging-worker.yml"
   workflow_dispatch:
     inputs:
       confirm_staging_only:
@@ -17,9 +24,9 @@ concurrency:
 
 jobs:
   deploy-staging:
-    if: inputs.confirm_staging_only == 'STAGING'
+    if: github.event_name == 'push' || inputs.confirm_staging_only == 'STAGING'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -42,3 +49,14 @@ jobs:
             exit 1
           fi
           npx --yes wrangler@4.36.0 deploy --config wrangler.staging.toml
+      - name: Verify live staging health and real model generation
+        env:
+          STAGING_URL: https://staging-worker.qubera.workers.dev
+        run: |
+          HEALTH="$(curl --fail-with-body --silent --show-error "$STAGING_URL/health")"
+          echo "$HEALTH" | python -c 'import json,sys; d=json.load(sys.stdin); assert d.get("ok") is True; assert d.get("generation_enabled") is True; assert d.get("rate_limiter_enabled") is True; print("Health check passed:", d.get("model"), "records:", d.get("records"))'
+          CHAT="$(curl --fail-with-body --silent --show-error "$STAGING_URL/assistant/chat" \
+            -H "Origin: https://qubera.us.ci" \
+            -H "Content-Type: application/json" \
+            --data '{"query":"Reply exactly with QUBIRA_STAGING_OK and no other words."}')"
+          echo "$CHAT" | python -c 'import json,sys; d=json.load(sys.stdin); assert d.get("status") == "answered", d; assert d.get("model") == "@cf/zai-org/glm-4.7-flash", d; assert "QUBIRA_STAGING_OK" in d.get("answer",""), d; print("Live model generation passed:", d.get("model"))'
