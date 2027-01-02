@@ -42,3 +42,25 @@ This is not a claim that model weights have been trained or that a new foundatio
 - Records are marked `training_eligible: false` and `review_status: pending_human_review`.
 - This is an import and review artifact, not a trained model or verified ground truth.
 - CC BY-SA and Apache-licensed task examples retain their distinct terms. Confirm upstream dataset terms and attribution requirements before any weight-training run.
+
+
+## Hugging Face streaming intake
+
+The pinned source registry is `TRAINING/huggingface-stream-sources.json`. Its three inspected public datasets are:
+
+- Open-Orca/OpenOrca — MIT metadata; 4,233,923 rows reported in the default train split.
+- HuggingFaceTB/smollm-corpus — ODC-BY metadata; 236,980,453 rows across its three configs. The exporter uses only the text-bearing Cosmopedia v2 and FineWeb-Edu-dedup configs; python-edu is excluded because its viewer schema exposes repository/path metadata, not source code text.
+- NousResearch/hermes-function-calling-v1 — Apache-2.0 metadata; 11,578 rows across five configs.
+
+The exact Hub revisions and observed schemas are pinned in the registry. The source metadata was inspected through Hugging Face; row-preview requests were rejected by the Hub during this pass, so sample-level quality has not yet been verified.
+
+Run a bounded streaming export from the repository root:
+
+```sh
+python -m pip install "datasets==3.6.0"
+python scripts/stream-huggingface.py --max-records-per-config 100 --acknowledge-review-only
+```
+
+This uses `streaming=True`, limits reads to the requested sample cap, deduplicates by SHA-256, applies conservative email/secret-pattern exclusion, and writes review-only candidates plus a manifest under `artifacts/`. It does not download the full corpora, train weights, or add records to runtime retrieval. The manual GitHub Actions workflow `.github/workflows/stream-huggingface-review.yml` can produce a short-lived review artifact; it is not scheduled and does not start training.
+
+Every exported row is marked `training_eligible: false` and `runtime_facts_eligible: false`. Human license, privacy, quality, deduplication and split review is required before training or runtime indexing. Dataset-level license metadata is not a substitute for reviewing upstream component terms.
