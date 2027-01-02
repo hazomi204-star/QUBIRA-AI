@@ -33,3 +33,20 @@ test("returns an explicit no-match state", () => {
   assert.equal(result.evidence_state, "no_match");
   assert.equal(result.activated_count, 0);
 });
+
+test("attaches explicit causal evidence graph to the central NERVE context", () => {
+  const result = activateNerve([{
+    id: "cause-record",
+    title: "Cause evidence",
+    keywords: ["causal", "cause", "سبب"],
+    summary: "Explicit causal evidence",
+    status: "verified",
+    confidence: 0.95,
+    sources: [{ title: "Evidence", url: "https://example.org/evidence" }],
+    causal_relations: [{ from: "event-a", target_id: "event-b", relation: "causes", confidence: 0.9 }]
+  }], "causal cause سبب");
+  assert.equal(result.causal.engine, "QUBIRA_CAUSAL_CORE");
+  assert.equal(result.causal.edge_count, 1);
+  assert.equal(result.causal.verified_edge_count, 1);
+  assert.match(buildNervePromptContext(result), /causal_graph/);
+});
