@@ -5,11 +5,7 @@ const MAX_MANIFEST_BYTES = 256 * 1024;
 
 function allocateBuffer(byteLength, preferShared) {
   if (preferShared && typeof SharedArrayBuffer !== "undefined") {
-    try {
-      return new SharedArrayBuffer(byteLength);
-    } catch {
-      return new ArrayBuffer(byteLength);
-    }
+    try { return new SharedArrayBuffer(byteLength); } catch {}
   }
   return new ArrayBuffer(byteLength);
 }
@@ -27,25 +23,22 @@ function normalizeTernary(values) {
   return output;
 }
 
-function packActivations(values, preferShared) {
-  const blockCount = Math.ceil(values.length / 64);
-  const positiveBuffer = allocateBuffer(blockCount * BigUint64Array.BYTES_PER_ELEMENT, preferShared);
-  const negativeBuffer = allocateBuffer(blockCount * BigUint64Array.BYTES_PER_ELEMENT, preferShared);
-  const positive = new BigUint64Array(positiveBuffer);
-  const negative = new BigUint64Array(negativeBuffer);
+function packActivations(values, buffers) {
+  const positive = new BigUint64Array(buffers.positive);
+  const negative = new BigUint64Array(buffers.negative);
+  positive.fill(0n);
+  negative.fill(0n);
   for (let i = 0; i < values.length; i += 1) {
     const block = Math.floor(i / 64);
     const bit = 1n << BigInt(i % 64);
     if (values[i] === 1) positive[block] |= bit;
     if (values[i] === -1) negative[block] |= bit;
   }
-  return { positiveBuffer, negativeBuffer, blockCount };
+  return buffers;
 }
 
 function idle(callback, timeout = 1200) {
-  if (typeof requestIdleCallback === "function") {
-    return { kind: "idle", id: requestIdleCallback(callback, { timeout }) };
-  }
+  if (typeof requestIdleCallback === "function") return { kind: "idle", id: requestIdleCallback(callback, { timeout }) };
   return { kind: "timer", id: setTimeout(() => callback({ didTimeout: true, timeRemaining: () => 0 }), 80) };
 }
 
@@ -58,7 +51,8 @@ function cancelIdle(handle) {
 export class PhantomCore {
   constructor(options = {}) {
     this.workerUrl = options.workerUrl || new URL("./swar_worker.js", import.meta.url);
-    this.maxWorkers = Math.max(1, Math.min(16, Number(options.maxWorkers) || Math.max(1, (globalThis.navigator?.hardwareConcurrency || 2) - 1)));
+    const hardware = globalThis.navigator?.hardwareConcurrency || 2;
+    this.maxWorkers = Math.max(1, Math.min(16, Number(options.maxWorkers) || Math.max(1, hardware - 1)));
     this.preferShared = options.sharedMemory !== false && typeof SharedArrayBuffer !== "undefined" && globalThis.crossOriginIsolated === true;
     this.workerCount = this.preferShared ? this.maxWorkers : 1;
     this.workers = [];
@@ -86,8 +80,7 @@ export class PhantomCore {
     if (this.workers.length) return;
     if (typeof Worker === "undefined") throw new Error("Web Workers are unavailable in this browser");
     for (let index = 0; index < this.workerCount; index += 1) {
-      const worker = new Worker(this.workerUrl, { type: "module", name: "qubira-swar-" + index });
-      this.workers.push(worker);
+      this.workers.push(new Worker(this.workerUrl, { type: "module", name: "qubira-swar-" + index }));
     }
   }
 
@@ -104,29 +97,50 @@ export class PhantomCore {
       return number;
     });
     this.ensureWorkers();
+
+    const maxBlocks = Math.ceil(Math.max(input.length, ...widths) / 64);
+    const packedBuffers = {
+      positive: allocateBuffer(maxBlocks * BigUint64Array.BYTES_PER_ELEMENT, this.preferShared),
+      negative: allocateBuffer(maxBlocks * BigUint64Array.BYTES_PER_ELEMENT, this.preferShared)
+    };
+    const maxWidth = Math.max(...widths);
+    const outputBuffers = [
+      allocateBuffer(maxWidth * Int8Array.BYTES_PER_ELEMENT, this.preferShared),
+      allocateBuffer(maxWidth * Int8Array.BYTES_PER_ELEMENT, this.preferShared)
+    ];
     const seed = String(options.seed ?? "QUBIRA-PHANTOM-DEMO");
-    const layerOutputs = [];
+    const collectedLayers = options.collectLayers === true ? [] : null;
     let current = input;
+
     for (let layerIndex = 0; layerIndex < widths.length; layerIndex += 1) {
       if (options.signal?.aborted) throw new DOMException("Computation aborted", "AbortError");
-      const next = await this.runLayer(current, widths[layerIndex], seed, layerIndex);
-      layerOutputs.push(next);
-      current = next;
+      packActivations(current, packedBuffers);
+      const slot = layerIndex % 2;
+      const result = await this.runLayer(
+        packedBuffers,
+        outputBuffers[slot],
+        current.length,
+        widths[layerIndex],
+        seed,
+        layerIndex
+      );
+      outputBuffers[slot] = result.buffer;
+      current = result.values;
+      if (collectedLayers) collectedLayers.push(current.slice());
       if (typeof options.onLayer === "function") {
-        options.onLayer({ layerIndex, width: next.length, output: next.slice(), capabilities: this.capabilities });
+        options.onLayer({ layerIndex, width: current.length, output: current.slice(), capabilities: this.capabilities });
       }
     }
+
     return {
       output: current.slice(),
-      layerOutputs,
+      layerOutputs: collectedLayers,
       capabilities: this.capabilities,
       modelKind: "synthetic-phantom-network"
     };
   }
 
-  runLayer(input, outputWidth, seed, layerIndex) {
-    const packed = packActivations(input, this.preferShared);
-    const outputBuffer = allocateBuffer(outputWidth * Int8Array.BYTES_PER_ELEMENT, this.preferShared);
+  runLayer(packedBuffers, outputBuffer, columns, outputWidth, seed, layerIndex) {
     const ranges = [];
     const count = this.workers.length;
     for (let workerIndex = 0; workerIndex < count; workerIndex += 1) {
@@ -136,6 +150,7 @@ export class PhantomCore {
     }
     const taskId = ++this.taskSequence;
     const outputIsShared = typeof SharedArrayBuffer !== "undefined" && outputBuffer instanceof SharedArrayBuffer;
+
     return Promise.all(ranges.map(({ worker, start, end }) => new Promise((resolve, reject) => {
       const onMessage = event => {
         const data = event.data || {};
@@ -146,10 +161,7 @@ export class PhantomCore {
           reject(new Error(data.message || "SWAR worker failed"));
           return;
         }
-        if (!outputIsShared && data.outputBuffer) {
-          this.lastReturnedOutputBuffer = data.outputBuffer;
-        }
-        resolve();
+        resolve(data.outputBuffer || null);
       };
       const onError = event => {
         worker.removeEventListener("message", onMessage);
@@ -161,20 +173,22 @@ export class PhantomCore {
       worker.postMessage({
         type: "run",
         taskId,
-        inputPositiveBuffer: packed.positiveBuffer,
-        inputNegativeBuffer: packed.negativeBuffer,
+        inputPositiveBuffer: packedBuffers.positive,
+        inputNegativeBuffer: packedBuffers.negative,
         outputBuffer,
-        columns: input.length,
+        columns,
         rowStart: start,
         rowEnd: end,
         seed,
         layerIndex
       });
-    }))).then(() => {
-      const finalBuffer = outputIsShared ? outputBuffer : this.lastReturnedOutputBuffer;
-      this.lastReturnedOutputBuffer = null;
-      if (!finalBuffer) throw new Error("Worker did not return its output buffer");
-      return new Int8Array(finalBuffer);
+    }))).then(returnedBuffers => {
+      let finalBuffer = outputBuffer;
+      if (!outputIsShared) {
+        finalBuffer = returnedBuffers.find(Boolean);
+        if (!finalBuffer) throw new Error("Worker did not return its output buffer");
+      }
+      return { buffer: finalBuffer, values: new Int8Array(finalBuffer, 0, outputWidth) };
     });
   }
 
@@ -188,25 +202,20 @@ export class PhantomCore {
     const manifestBytes = Number(response.headers.get("content-length") || 0);
     if (manifestBytes > MAX_MANIFEST_BYTES) throw new RangeError("Capsule manifest exceeds 256KB");
     const manifestText = await response.text();
-    if (new TextEncoder().encode(manifestText).byteLength > MAX_MANIFEST_BYTES) {
-      throw new RangeError("Capsule manifest exceeds 256KB");
-    }
+    if (new TextEncoder().encode(manifestText).byteLength > MAX_MANIFEST_BYTES) throw new RangeError("Capsule manifest exceeds 256KB");
     const manifest = JSON.parse(manifestText);
     if (!manifest || !Array.isArray(manifest.capsules)) throw new TypeError("Manifest must contain a capsules array");
     const queue = manifest.capsules.slice(0, maxCapsules);
     const completed = [];
+
     return new Promise((resolve, reject) => {
-      const next = async deadline => {
+      const next = async () => {
         this.prefetchHandle = null;
-        if (this.prefetchStopped) {
+        if (this.prefetchStopped || queue.length === 0) {
           resolve(completed);
           return;
         }
         const item = queue.shift();
-        if (!item) {
-          resolve(completed);
-          return;
-        }
         try {
           const url = new URL(item.url, manifestUrl);
           if (url.protocol !== "https:" || !allowedOrigins.has(url.origin)) {
@@ -218,12 +227,11 @@ export class PhantomCore {
           if (declaredSize > MAX_CAPSULE_BYTES) throw new RangeError("Capsule exceeds 50KB");
           const bytes = new Uint8Array(await capsuleResponse.arrayBuffer());
           if (bytes.byteLength > MAX_CAPSULE_BYTES) throw new RangeError("Capsule exceeds 50KB");
-          if (item.sha256 && globalThis.crypto?.subtle) {
+          if (item.sha256) {
+            if (!globalThis.crypto?.subtle) throw new Error("SHA-256 verification is unavailable in this browser");
             const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
             const actual = Array.from(digest, byte => byte.toString(16).padStart(2, "0")).join("");
-            if (actual.toLowerCase() !== String(item.sha256).toLowerCase()) {
-              throw new Error("Capsule SHA-256 mismatch: " + item.url);
-            }
+            if (actual.toLowerCase() !== String(item.sha256).toLowerCase()) throw new Error("Capsule SHA-256 mismatch: " + item.url);
           }
           const capsule = { id: String(item.id || item.url), url: url.href, bytes, fetchedAt: Date.now() };
           completed.push(capsule);
@@ -236,11 +244,8 @@ export class PhantomCore {
             return;
           }
         }
-        if (queue.length) {
-          this.prefetchHandle = idle(next, 1500);
-        } else {
-          resolve(completed);
-        }
+        if (queue.length) this.prefetchHandle = idle(next, 1500);
+        else resolve(completed);
       };
       this.prefetchHandle = idle(next, 1500);
     });
