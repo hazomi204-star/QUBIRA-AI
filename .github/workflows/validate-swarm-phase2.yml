@@ -5,7 +5,7 @@ on:
       - "CLOUD/VIRTUAL-GPU/phase-2/**"
       - ".github/workflows/validate-swarm-phase2.yml"
   push:
-    branches: ["feat/virtual-swar-cloud-phase2"]
+    branches: ["main", "feat/virtual-swar-cloud-phase2"]
     paths:
       - "CLOUD/VIRTUAL-GPU/phase-2/**"
       - ".github/workflows/validate-swarm-phase2.yml"
