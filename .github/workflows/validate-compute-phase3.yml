@@ -6,6 +6,9 @@ on:
       - "ENGINE/compute-router.js"
       - "ENGINE/task-chunker.js"
       - "ENGINE/cloud-gpu-adapter.js"
+      - "ENGINE/ternary-compute.js"
+      - "ENGINE/QTCS-V1.md"
+      - "tests/ternary_compute.test.js"
       - "tests/hybrid_compute.test.js"
       - ".github/workflows/validate-compute-phase3.yml"
   push:
@@ -33,5 +36,6 @@ jobs:
           node --experimental-default-type=module --check ENGINE/compute-router.js
           node --experimental-default-type=module --check ENGINE/task-chunker.js
           node --experimental-default-type=module --check ENGINE/cloud-gpu-adapter.js
+          node --experimental-default-type=module --check ENGINE/ternary-compute.js
       - name: Hybrid compute tests
         run: node --experimental-default-type=module --test tests/hybrid_compute.test.js
