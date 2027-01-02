@@ -1,0 +1,14 @@
+name = "qubira-causal-coordinator"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[durable_objects.bindings]]
+name = "TASKS"
+class_name = "TaskQueue"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TaskQueue"]
+
+[vars]
+# Set ALLOWED_ORIGIN and NODE_TOKEN as dashboard variables/secrets before any deployment.

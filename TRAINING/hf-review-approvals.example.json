@@ -1,0 +1,6 @@
+{
+  "schema_version": "1.0.0",
+  "policy": "Every sample requires explicit human approval before supervised fine-tuning.",
+  "approvals": [
+  ]
+}

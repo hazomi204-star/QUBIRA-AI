@@ -69,3 +69,30 @@ The NERVE runtime now combines direct retrieval, bounded one-hop associative act
 - `LIBRARIES/registry.json` now catalogs Transformers.js and ONNX Runtime Web as optional inference research, plus MiniSearch pending license verification. None is claimed to be integrated.
 - The response engine allows safe general questions. QUBERA-specific claims remain grounded in QUBERA evidence; general questions do not receive unrelated QUBERA retrieval snippets.
 - Repository code licenses do not automatically grant rights to every linked dataset, model weight, API or derived artifact. Review upstream dataset/model terms before ingestion, redistribution or commercial use.
+
+
+## Unified central causal brain and browser cloud
+
+The canonical assistant request path is now:
+
+1. `WORKER/index.js` accepts the protected chat request and routes it through `ENGINE/central-brain.js`.
+2. `ENGINE/workers-ai.js` handles scope, language-model generation, and response review.
+3. `ENGINE/nerve.js` activates the reviewed QUBIRA knowledge records and associative memory.
+4. `ENGINE/causal-core.js` builds an inspectable graph from explicitly typed causal relations, flags opposing evidence and cycles, and refuses to invent causes from similarity or correlation.
+5. The selected Workers AI model generates the natural-language answer using the retrieved evidence and causal graph.
+
+The causal core is a verified runtime decision layer, not a newly trained foundation model and not a guarantee of human-like causal understanding. The language model remains the text-generation engine; the central brain coordinates its evidence, constraints, and review.
+
+### Hugging Face data intake
+
+Pinned source metadata and schemas are recorded in `TRAINING/huggingface-stream-sources.json` for OpenOrca, SmolLM-Corpus, and Hermes Function Calling. The streaming exporter reads bounded samples with `streaming=True`, preserves source revision/license/hash, deduplicates, and writes review-only candidates. Human approvals are required before samples can become SFT train/validation/test data. The optional LoRA workflow supports the approved Hugging Face route.
+
+The SmolLM corpus alone reports 236,980,453 rows and hundreds of gigabytes of Parquet data. QUBIRA does not clone or download that entire corpus. The default exporter cap is 100 rows per config; a manual workflow can be run with a larger bounded cap. The intake workflow is manual, not a continuous background download.
+
+### Current verification boundary
+
+- GitHub Actions validation: passed for the central brain, engine tests, syntax checks, source-policy checks, and Worker dry-run.
+- Hugging Face: repository metadata, revisions, licenses and dataset schemas inspected; sample streaming/export has not yet been run.
+- Model weights: unchanged; no fine-tuning job has run.
+- Production: no Worker deployment, DNS change, or production secret mutation has been performed.
+- Browser compute: phase-1 ternary coordinator and shaders are present; WebRTC peer mesh and browser-side WebGPU pipeline initialization remain follow-up work.

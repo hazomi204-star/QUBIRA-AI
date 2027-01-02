@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QUBIRA — Browser Compute Node</title>
+  <style>
+    :root{color-scheme:dark;font:16px/1.5 system-ui;background:#0b1020;color:#e8edff}
+    body{max-width:860px;margin:6vh auto;padding:24px}
+    main{border:1px solid #293653;border-radius:18px;padding:24px;background:#111a2e}
+    h1{margin-top:0}p{color:#aab8d6}button,input{font:inherit;border-radius:9px;padding:10px 14px}
+    button{border:0;background:#7c9cff;color:#081126;cursor:pointer;margin:8px 8px 8px 0}
+    input{background:#0b1020;border:1px solid #405071;color:white;width:min(100%,440px)}
+    pre{white-space:pre-wrap;background:#080d19;padding:14px;border-radius:10px}
+    canvas{display:none}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>QUBIRA Browser Compute Node</h1>
+    <p>Runs small, explicitly defined ternary tasks locally. This prototype does not combine device GPUs into one virtual GPU.</p>
+    <button id="run-demo">Run local ternary test</button>
+    <pre id="demo-result">Not run yet.</pre>
+    <h2>Coordinator connection</h2>
+    <p>Paste a short-lived node token issued by a trusted operator. Never commit tokens into this static site.</p>
+    <input id="node-token" type="password" autocomplete="off" placeholder="Short-lived node token">
+    <div><button id="connect">Connect</button><button id="disconnect">Disconnect</button></div>
+    <pre id="status">Disconnected.</pre>
+    <canvas id="gpu-canvas" width="1" height="1"></canvas>
+  </main>
+  <script>window.QUBIRA_COORDINATOR = ""; window.QUBIRA_USE_WEBGL = true;</script>
+  <script type="module" src="./node.js"></script>
+</body>
+</html>

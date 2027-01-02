@@ -1,0 +1,29 @@
+name: Validate causal browser cloud phase 1
+on:
+  push:
+    branches: ["feat/qubira-causal-browser-cloud-phase1"]
+    paths:
+      - "CLOUD/CAUSAL/phase-1/**"
+      - ".github/workflows/causal-phase1.yml"
+  pull_request:
+    paths:
+      - "CLOUD/CAUSAL/phase-1/**"
+      - ".github/workflows/causal-phase1.yml"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Ternary protocol tests
+        run: node --test CLOUD/CAUSAL/phase-1/tests/*.test.mjs
+      - name: JavaScript syntax
+        run: |
+          node --check CLOUD/CAUSAL/phase-1/worker/src/index.js
+          node --check CLOUD/CAUSAL/phase-1/browser/node.js
+      - name: Worker dry run (no deploy)
+        run: npx --yes wrangler@4.36.0 deploy --dry-run --config CLOUD/CAUSAL/phase-1/worker/wrangler.toml --outdir=/tmp/qubira-causal-worker
