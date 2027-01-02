@@ -1,0 +1,1432 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "qubira-intake-2027-01-02-run2",
+  "checked_at": "2027-01-02T15:56:00Z",
+  "checkpoint": {
+    "kind": "previous intake proposal",
+    "url": "https://github.com/hazomi204-star/QUBIRA-AI/pull/3",
+    "previous_reported_at": "2027-01-01T15:50:40Z",
+    "baseline_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5",
+    "manifest_updated_at": "2026-12-31T14:36:00Z"
+  },
+  "registry": {
+    "url": "https://github.com/hazomi204-star/QUBIRA-AI/blob/main/SOURCES/registry.json",
+    "blob_sha": "registry-main-read-2027-01-02",
+    "updated_at": "2026-12-31T14:07:00Z",
+    "registered_source_count": 48,
+    "access_status": "authorized_github_read_success"
+  },
+  "source_checks": [
+    {
+      "source_id": "github-qubira-ai-repository",
+      "url": "https://github.com/hazomi204-star/QUBIRA-AI",
+      "publisher": "hazomi204-star",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "etag": null,
+      "last_modified_header": null,
+      "access_status": "authorized_read_success",
+      "result": "24 commits since previous intake baseline; 58 changed files"
+    },
+    {
+      "source_id": "github-nova-repository",
+      "url": "https://github.com/hazomi204-star/NOVA",
+      "publisher": "hazomi204-star",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "etag": null,
+      "last_modified_header": null,
+      "access_status": "authorized_read_success",
+      "latest_commit": "21edb96915dbcf0a25f1c26e51281bc671c2234c",
+      "latest_commit_at": "2026-12-31T14:15:57Z",
+      "result": "unchanged_since_previous_intake"
+    },
+    {
+      "source_id": "allenai-natural-instructions",
+      "url": "https://github.com/allenai/natural-instructions",
+      "publisher": "AllenAI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "etag": null,
+      "last_modified_header": null,
+      "access_status": "public_read_success",
+      "latest_commit": "55a365637381ce7f3748fa2eac7aef1a113bbb82",
+      "latest_commit_at": "2023-03-22T15:55:47Z",
+      "result": "unchanged_since_previous_intake"
+    },
+    {
+      "source_id": "openbmb-toolbench",
+      "url": "https://github.com/OpenBMB/ToolBench",
+      "publisher": "OpenBMB",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "etag": null,
+      "last_modified_header": null,
+      "access_status": "public_read_success",
+      "latest_commit": "d56fdd89faf8c91fa135090b212bb9057ee5cfc2",
+      "latest_commit_at": "2025-05-21T15:46:57Z",
+      "result": "unchanged_since_previous_intake"
+    },
+    {
+      "source_id": "alexa-dialoglue",
+      "url": "https://github.com/alexa/dialoglue",
+      "publisher": "Amazon Alexa research",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "etag": null,
+      "last_modified_header": null,
+      "access_status": "public_read_success",
+      "latest_commit": "9074e4f27c973c087e9b814ce286219c6643380b",
+      "latest_commit_at": "2023-03-24T20:59:23Z",
+      "result": "unchanged_since_previous_intake"
+    },
+    {
+      "source_id": "salesforce-dialogstudio",
+      "url": "https://github.com/salesforce/DialogStudio",
+      "publisher": "Salesforce Research",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "etag": null,
+      "last_modified_header": null,
+      "access_status": "public_read_success",
+      "latest_commit": "f2bf34776a457f35f62891f6dc4332641c1a9672",
+      "latest_commit_at": "2026-06-02T18:17:11Z",
+      "result": "unchanged_since_previous_intake"
+    },
+    {
+      "source_id": "cloudflare-d1-docs",
+      "url": "https://developers.cloudflare.com/d1/",
+      "publisher": "Cloudflare",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "etag": null,
+      "last_modified_header": null,
+      "access_status": "public_read_success",
+      "result": "two newly surfaced D1 subpages; update date 2026-12-31; exact time unavailable"
+    },
+    {
+      "source_id": "cloudflare-workers-platform-limits",
+      "url": "https://developers.cloudflare.com/workers/platform/limits/",
+      "publisher": "Cloudflare",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "etag": null,
+      "last_modified_header": null,
+      "access_status": "public_read_success",
+      "page_last_updated": "2026-12-22",
+      "result": "unchanged_since_previous_intake"
+    },
+    {
+      "source_id": "cloudflare-workers-docs",
+      "url": "https://developers.cloudflare.com/workers/versions-and-deployments/",
+      "publisher": "Cloudflare",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "etag": null,
+      "last_modified_header": null,
+      "access_status": "public_read_success",
+      "page_last_updated": "2026-11-28",
+      "result": "unchanged_since_previous_intake"
+    },
+    {
+      "source_id": "cloudflare-workers-best-practices",
+      "url": "https://developers.cloudflare.com/workers/best-practices/",
+      "publisher": "Cloudflare",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "etag": null,
+      "last_modified_header": null,
+      "access_status": "public_read_success",
+      "page_last_updated": "2026-12-17",
+      "result": "unchanged_since_previous_intake"
+    }
+  ],
+  "private_source_checks": [
+    {
+      "source_id": "cloudflare-nova-worker-runtime",
+      "url": "https://dash.cloudflare.com/",
+      "publisher": "Cloudflare authenticated account API",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "etag": null,
+      "last_modified_header": null,
+      "access_status": "authorized_read_response_unusable_for_comparison",
+      "result": "read-only settings and versions GET returned success envelopes, but normalized settings fields and version list were unavailable; no secret values, database rows, KV values, or production changes accessed"
+    }
+  ],
+  "new_records": [
+    {
+      "stable_id": "qb-git-f1ce0ab7cfb79af360a7",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/a0fc71028a4fcfdb3d63ce4c87c6981fc635c0b9",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T13:14:50Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "a0fc71028a4fcfdb3d63ce4c87c6981fc635c0b9",
+        "git_object_hash": "a0fc71028a4fcfdb3d63ce4c87c6981fc635c0b9",
+        "metadata_fingerprint_sha256": "f1ce0ab7cfb79af360a7fe8c01fe0a146f6c1a28633a086282e40ca1babd93c4",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "Add bounded HF review workflow entrypoint",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-git-d4867d6fdc0ab589ce34",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/751fe588f313a6ff334bfa2f9aaced47ee41bede",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T13:30:00Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "751fe588f313a6ff334bfa2f9aaced47ee41bede",
+        "git_object_hash": "751fe588f313a6ff334bfa2f9aaced47ee41bede",
+        "metadata_fingerprint_sha256": "d4867d6fdc0ab589ce34d44558862a203b5111cc409e693e87031bc39b386127",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "Add QUBIRA Virtual SWAR Phase 1",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-git-ce208f68a6545f88bfb0",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/55fcfc06a83d4609b6547347b77b02bac26802da",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T13:34:17Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "55fcfc06a83d4609b6547347b77b02bac26802da",
+        "git_object_hash": "55fcfc06a83d4609b6547347b77b02bac26802da",
+        "metadata_fingerprint_sha256": "ce208f68a6545f88bfb01e7553b39ffdc929d5b8a2b6ffcf5deafb8faff2ab49",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "Add QUBIRA browser swarm coordinator phase 2",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-git-e5ce6b2051adcf5fb43e",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/4afa15e7bde447ffd4e463170ac9124aec8dd401",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T13:35:12Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "4afa15e7bde447ffd4e463170ac9124aec8dd401",
+        "git_object_hash": "4afa15e7bde447ffd4e463170ac9124aec8dd401",
+        "metadata_fingerprint_sha256": "e5ce6b2051adcf5fb43edfe8c4151e3efaf7b4a4b578162cac24f30d9889e6a0",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "Use hibernatable Durable Object WebSockets and targeted peer signaling",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-git-b55fd0462b3511bb45b4",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/4cf981963736e455fb7a36ba0fffe83af3efb204",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T13:36:11Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "4cf981963736e455fb7a36ba0fffe83af3efb204",
+        "git_object_hash": "4cf981963736e455fb7a36ba0fffe83af3efb204",
+        "metadata_fingerprint_sha256": "b55fd0462b3511bb45b4e95fe9a2920d3cec3276e41bf24899d581273679b1cb",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "Enable phase 2 validation on main",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-git-cf968c7f78f0cde160ef",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/9e13151c8ecff9c2d33545ce73dd9c38b5fc97e7",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T13:37:11Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "9e13151c8ecff9c2d33545ce73dd9c38b5fc97e7",
+        "git_object_hash": "9e13151c8ecff9c2d33545ce73dd9c38b5fc97e7",
+        "metadata_fingerprint_sha256": "cf968c7f78f0cde160efbcbea3d3c6a8dacc3f79946ee126e337228ca094fa25",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "Harden swarm Durable Object and validate Worker build",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-git-33f39e54c4f8c3f86963",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/e6a95d29740d49dcfbc6cbf8f8d4964fd7619b02",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T13:43:58Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "e6a95d29740d49dcfbc6cbf8f8d4964fd7619b02",
+        "git_object_hash": "e6a95d29740d49dcfbc6cbf8f8d4964fd7619b02",
+        "metadata_fingerprint_sha256": "33f39e54c4f8c3f86963f9e4e23b8f655796f0d45e2395c39a46e914fafa30bf",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "Unify QUBIRA central causal brain and NERVE",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-git-de8ee118e5a7d7f21055",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/9336056a618cc9430caa30d1e9737b0c7eb692ed",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T13:52:30Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "9336056a618cc9430caa30d1e9737b0c7eb692ed",
+        "git_object_hash": "9336056a618cc9430caa30d1e9737b0c7eb692ed",
+        "metadata_fingerprint_sha256": "de8ee118e5a7d7f21055fe3126287ff7cf1146d7e2d14cad0913a4c1f1aa66d9",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "chore: isolate Sprint 1 causal brain in staging-worker",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-git-9c50d04cd966f746e94a",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/aaca072a6ccec8383eca65805590fdbff7839d99",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T13:58:55Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "aaca072a6ccec8383eca65805590fdbff7839d99",
+        "git_object_hash": "aaca072a6ccec8383eca65805590fdbff7839d99",
+        "metadata_fingerprint_sha256": "9c50d04cd966f746e94afcfcc4a38bc51c577860e2d9d385f5c18b6bdfeca0b8",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "Sprint 2: add hybrid WebGPU and CPU compute routing (#13)",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-git-ee4be8f3ea6099a76d54",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/7882a90eea13c057abe94a348a2f77169a97d5ad",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T14:00:41Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "7882a90eea13c057abe94a348a2f77169a97d5ad",
+        "git_object_hash": "7882a90eea13c057abe94a348a2f77169a97d5ad",
+        "metadata_fingerprint_sha256": "ee4be8f3ea6099a76d5420dc4c487355439338bfc26b8471cadccf2b02e83e57",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "Sprint 3: add authenticated and consent-based device mesh scheduling (#14)",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-git-74ff91ff5398b1f08840",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/236e419a18b758611c5c1f02b68a964e34851bc3",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T14:02:27Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "236e419a18b758611c5c1f02b68a964e34851bc3",
+        "git_object_hash": "236e419a18b758611c5c1f02b68a964e34851bc3",
+        "metadata_fingerprint_sha256": "74ff91ff5398b1f08840790f0968acae1926279608bc811d6936592b594481b3",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "Sprint 4: add signed IndexedDB and Gun.js synchronization (#15)",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-git-f1f74778f881f03aa013",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/ec2b55268c47584eaebd33ae8264b6fddb573c75",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T14:07:10Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "ec2b55268c47584eaebd33ae8264b6fddb573c75",
+        "git_object_hash": "ec2b55268c47584eaebd33ae8264b6fddb573c75",
+        "metadata_fingerprint_sha256": "f1f74778f881f03aa01334087b7b7b9387fd3f1b92239265a3085fa7704dc2fe",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "Sprint 5: add licensed streaming curation and gated training runner (#16)",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-git-435e1e0861fd1a48506f",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/41f77207244a104be57b91e76a9f2c2fe94e2290",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T14:10:00Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "41f77207244a104be57b91e76a9f2c2fe94e2290",
+        "git_object_hash": "41f77207244a104be57b91e76a9f2c2fe94e2290",
+        "metadata_fingerprint_sha256": "435e1e0861fd1a48506fa1b020cb0b6aaecb645631423e1c3b9376f442619c45",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "Sprint 6: persist Durable Object room state and add resilience verification (#17)",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-git-3048682ce0ead4a1ddb7",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/327f0f17c45fd142f9913cfa27cb9020c31862ef",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T14:24:53Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "327f0f17c45fd142f9913cfa27cb9020c31862ef",
+        "git_object_hash": "327f0f17c45fd142f9913cfa27cb9020c31862ef",
+        "metadata_fingerprint_sha256": "3048682ce0ead4a1ddb721765617dc9f951bf217cd30fbcd54c89a71174f2977",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "Use repository Actions variable for Cloudflare account ID",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-git-598d97de7433a4012e4b",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/d83e0b447956b8fc2d2b7f9e9039923ad7536160",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T14:27:33Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "d83e0b447956b8fc2d2b7f9e9039923ad7536160",
+        "git_object_hash": "d83e0b447956b8fc2d2b7f9e9039923ad7536160",
+        "metadata_fingerprint_sha256": "598d97de7433a4012e4b9081aff4d8a7664849069422de5010410502a525b446",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "Normalize and validate Cloudflare account ID before staging deploy",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-git-6d68f4c34a092e3846cd",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/083eabb18f473e6fa305d30111127bb9e882bea6",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T14:40:24Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "083eabb18f473e6fa305d30111127bb9e882bea6",
+        "git_object_hash": "083eabb18f473e6fa305d30111127bb9e882bea6",
+        "metadata_fingerprint_sha256": "6d68f4c34a092e3846cd3d69f59ec2117b7e137fa0382f4e337b4047f4f30def",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "Fix staging workflow validation regex and update Node actions",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-git-5b914e87a1738dacbb56",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/b2d13d2284b5e629bfaef44e3819fb83208597f8",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T14:47:09Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "b2d13d2284b5e629bfaef44e3819fb83208597f8",
+        "git_object_hash": "b2d13d2284b5e629bfaef44e3819fb83208597f8",
+        "metadata_fingerprint_sha256": "5b914e87a1738dacbb569486c07b0dd5fc0c57b1a43e740ef023ca22f6b2f165",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "Fix causal review gate in QUBIRA model runtime (#18)",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-git-9d3ec58606216c625880",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/bbf20fa3296716de3088d05dfc897ee6acf4fb17",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T14:47:20Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "bbf20fa3296716de3088d05dfc897ee6acf4fb17",
+        "git_object_hash": "bbf20fa3296716de3088d05dfc897ee6acf4fb17",
+        "metadata_fingerprint_sha256": "9d3ec58606216c62588027efdce460a7d0a4a52e5c2662766bea65a64acb8bf4",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "fix: require human-approved splits before LoRA training (#19)",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-git-49dd4271b5a39b110221",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/97151e0d7dfe3c2ce19cd1095eae631bedf8e651",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T14:47:30Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "97151e0d7dfe3c2ce19cd1095eae631bedf8e651",
+        "git_object_hash": "97151e0d7dfe3c2ce19cd1095eae631bedf8e651",
+        "metadata_fingerprint_sha256": "49dd4271b5a39b110221882a8efbdf30974eb41aa99f9b6c55cc20f35d12bde1",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "docs: record live staging status and honest training gates",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-git-cac8564d6d52136ab60a",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/c212174aaa3ef3a6df1646a0f2374cd622806ce9",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T14:47:36Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "c212174aaa3ef3a6df1646a0f2374cd622806ce9",
+        "git_object_hash": "c212174aaa3ef3a6df1646a0f2374cd622806ce9",
+        "metadata_fingerprint_sha256": "cac8564d6d52136ab60aee21708339bd87abdd87304fd9d07a48ee12998fd216",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "docs: clarify deployed staging worker runtime",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-git-89430b95b2032f2cd640",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/38f71a6fdb61c4f5fc76f7b348d4f0c803df7113",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T14:49:01Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "38f71a6fdb61c4f5fc76f7b348d4f0c803df7113",
+        "git_object_hash": "38f71a6fdb61c4f5fc76f7b348d4f0c803df7113",
+        "metadata_fingerprint_sha256": "89430b95b2032f2cd640724296b1057d30f92da1da1599cc114f9ab38bf3a707",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "docs: clarify unverified GPU runner availability",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-git-284d9badc234093aef7d",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/1013f1b823be790f4f4eb0d17bc067b56666383f",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T14:49:10Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "1013f1b823be790f4f4eb0d17bc067b56666383f",
+        "git_object_hash": "1013f1b823be790f4f4eb0d17bc067b56666383f",
+        "metadata_fingerprint_sha256": "284d9badc234093aef7dcea577e20cc53e0d2c0a3332fc952f0ad96a1cd04682",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "ops: auto deploy isolated staging and verify live inference (#20)",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-git-e86841d50d55497ada29",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/acbdf7b2a38d0bb44d2639c591bfe527235fd6a7",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T14:50:07Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "acbdf7b2a38d0bb44d2639c591bfe527235fd6a7",
+        "git_object_hash": "acbdf7b2a38d0bb44d2639c591bfe527235fd6a7",
+        "metadata_fingerprint_sha256": "e86841d50d55497ada292631aacb4f13e1673f10f40e02d525403e2afd7144b7",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "docs: record successful live inference smoke test",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-git-e7ed042b60642842cc85",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://github.com/hazomi204-star/QUBIRA-AI/commit/972940b2c78b3c563c6ebc0ede52571b9a673823",
+      "publisher": "hazomi204-star / QUBIRA-AI",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "source_modified_at": "2027-01-02T15:01:30Z",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Repository license not confirmed in the registered-source review; no source code copied into this proposal. Metadata and short summaries only.",
+      "language": "en",
+      "domain": [
+        "software-engineering",
+        "QUBIRA-AI"
+      ],
+      "tags": [
+        "github-commit",
+        "source-metadata",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "github-qubira-ai-repository",
+        "branch": "main",
+        "commit_sha": "972940b2c78b3c563c6ebc0ede52571b9a673823",
+        "git_object_hash": "972940b2c78b3c563c6ebc0ede52571b9a673823",
+        "metadata_fingerprint_sha256": "e7ed042b60642842cc85388e5cc10332783e386356085208116581c3e68d5e25",
+        "checkpoint_commit": "741802e2701af6bd1210db91cf8dca07cf83b2d5"
+      },
+      "data_type": "repository_change_metadata",
+      "summary": "Add QTCS v1 packed ternary CPU standard and router integration (#21)",
+      "confidence": 0.94,
+      "screening": {
+        "schema": "valid",
+        "canonical_url": "valid",
+        "secret_scan": "no high-confidence credential pattern matched in the 58-file compare patch scan",
+        "pii_scan": "only synthetic test-fixture addresses were found (example.com and a@b.com); no real personal data identified or retained",
+        "prompt_injection_scan": "no prompt-injection indicators matched in patch scan",
+        "payload_policy": "metadata_only_no_dataset_or_user_files"
+      }
+    },
+    {
+      "stable_id": "qb-doc-d1-readreplication-8d01042febea554d",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://developers.cloudflare.com/d1/best-practices/read-replication/",
+      "publisher": "Cloudflare",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "page_last_updated": "2026-12-31",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Official Cloudflare documentation; no explicit content license verified in this scan. Metadata and short factual summary only.",
+      "language": "en",
+      "domain": [
+        "database",
+        "distributed-systems"
+      ],
+      "tags": [
+        "D1",
+        "read-replication",
+        "sessions-api",
+        "consistency",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "cloudflare-d1-docs",
+        "discovered_within_registered_scope": true,
+        "metadata_fingerprint_sha256": "8d01042febea554d4ca1437b50f8d652f46a1ca162b93a90cfea6ccd45ca843d",
+        "fingerprint_basis": "canonical URL + page update date + short factual summary; not a full-content hash"
+      },
+      "data_type": "official_documentation_metadata",
+      "summary": "D1 global read replication uses asynchronous read-only replicas; D1 Sessions API is required for sequential consistency; writes remain on the primary. Page shows Last updated Dec 31, 2026.",
+      "confidence": 0.72,
+      "temporal_status": "newly surfaced; exact update time on Dec 31 is unavailable, so ordering relative to prior checkpoint is uncertain",
+      "screening": {
+        "schema": "valid",
+        "secret_scan": "no secrets retained",
+        "pii_scan": "no personal data retained",
+        "prompt_injection_scan": "documentation treated as untrusted evidence; no instructions executed",
+        "payload_policy": "metadata_and_short_summary_only"
+      }
+    },
+    {
+      "stable_id": "qb-doc-d1-time-travel-8f714940a6d8690e",
+      "stage_history": [
+        "inbox",
+        "screened"
+      ],
+      "stage": "screened",
+      "review_status": "pending_review",
+      "approval_status": "not_approved",
+      "manifest_eligible": false,
+      "training_eligible": false,
+      "canonical_url": "https://developers.cloudflare.com/d1/reference/time-travel/",
+      "publisher": "Cloudflare",
+      "checked_at": "2027-01-02T15:56:00Z",
+      "page_last_updated": "2026-12-31",
+      "etag": null,
+      "last_modified_header": null,
+      "license_scope": "Official Cloudflare documentation; no explicit content license verified in this scan. Metadata and short factual summary only.",
+      "language": "en",
+      "domain": [
+        "database",
+        "backup-recovery"
+      ],
+      "tags": [
+        "D1",
+        "time-travel",
+        "backups",
+        "recovery",
+        "pending-human-review"
+      ],
+      "provenance": {
+        "source_id": "cloudflare-d1-docs",
+        "discovered_within_registered_scope": true,
+        "metadata_fingerprint_sha256": "8f714940a6d8690e00e5704278d022e4a00453ae6afd3d860a71b520d0cf344a",
+        "fingerprint_basis": "canonical URL + page update date + short factual summary; not a full-content hash"
+      },
+      "data_type": "official_documentation_metadata",
+      "summary": "D1 Time Travel provides point-in-time recovery; the page documents plan-dependent retention and warns restore overwrites the database in place. Page shows Last updated Dec 31, 2026.",
+      "confidence": 0.72,
+      "temporal_status": "newly surfaced; exact update time on Dec 31 is unavailable, so ordering relative to prior checkpoint is uncertain",
+      "screening": {
+        "schema": "valid",
+        "secret_scan": "no secrets retained",
+        "pii_scan": "no personal data retained",
+        "prompt_injection_scan": "documentation treated as untrusted evidence; no instructions executed",
+        "payload_policy": "metadata_and_short_summary_only"
+      }
+    }
+  ],
+  "counts": {
+    "new_candidates": 26,
+    "screened": 26,
+    "reviewed": 0,
+    "approved": 0,
+    "duplicates": 0,
+    "rejected": 0,
+    "unchanged_github_repositories": 5,
+    "changed_git_commits": 24,
+    "changed_files": 58,
+    "cloudflare_newly_surfaced_candidates": 2
+  },
+  "blockers": [
+    "GitHub fetch responses did not expose ETag or Last-Modified headers.",
+    "Cloudflare documentation pages exposed a date-only Last updated value; ordering within 2026-12-31 relative to the prior checkpoint cannot be established.",
+    "No explicit repository license was verified for QUBIRA-AI; all code candidates remain metadata-only.",
+    "Cloudflare authenticated Worker settings/version response did not expose comparable normalized values in this run; no attempt was made to read secrets or private data.",
+    "The compare patch scan detected email-like strings only in synthetic test fixtures (person@example.com and a@b.com); no real personal data was identified or retained."
+  ],
+  "safeguards": {
+    "no_user_files_collected": true,
+    "no_secrets_stored": true,
+    "no_personal_data_stored": true,
+    "no_dataset_payloads_downloaded": true,
+    "no_protected_dataset_copied": true,
+    "no_manifest_updates": true,
+    "no_training_updates": true,
+    "no_production_deployments_or_dns_or_bindings_or_secrets_or_production_db_changes": true,
+    "no_paid_resources_created": true,
+    "all_new_records_pending_human_review": true
+  },
+  "validation": {
+    "proposal_json_schema_shape": "basic structural validation performed before commit",
+    "repository_ci": "main commit 972940b2 has successful Validate knowledge base and Validate hybrid compute phase 3 workflows; staging deployment workflow also reports success in repository history, but no deployment was initiated by this intake run",
+    "proposal_branch_ci": "pending after PR creation"
+  }
+}
