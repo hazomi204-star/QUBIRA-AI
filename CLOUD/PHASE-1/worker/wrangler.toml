@@ -4,7 +4,7 @@ compatibility_date = "2026-12-31"
 workers_dev = true
 
 [vars]
-ALLOWED_ORIGIN = "*"
+# Set ALLOWED_ORIGIN in Cloudflare before deployment to the exact HTTPS browser-app origin.
 MAX_JOB_BYTES = "32768"
 
 [[durable_objects.bindings]]
