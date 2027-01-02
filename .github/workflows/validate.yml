@@ -25,8 +25,11 @@ jobs:
           node --check LAB/worker.js
           node --check LAB/retrieval.mjs
           node --check LAB/vision.mjs
+          node --check LAB/SITE/worker.js
           node --check scripts/source-ingest-gate.mjs
           node --check scripts/export-training-candidates.mjs
+      - name: Run standalone AI Lab Worker tests
+        run: npm test --prefix LAB/SITE
       - name: Audit registered source intake policy
         run: node scripts/source-ingest-gate.mjs
       - name: Check NERVE capability registry syntax
