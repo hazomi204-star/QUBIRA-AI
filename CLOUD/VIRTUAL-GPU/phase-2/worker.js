@@ -1,4 +1,5 @@
 import { DurableObject } from "cloudflare:workers";
+import { DurableRoomState } from "./room-state.js";
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
 function response(body, status=200, extra={}) {
   return new Response(JSON.stringify(body), { status, headers: { ...JSON_HEADERS, ...extra,
@@ -49,27 +50,29 @@ export default {
 };
 
 export class SwarmRoom extends DurableObject {
- constructor(ctx,env){super(ctx,env);}
+ constructor(ctx,env){super(ctx,env);this.ctx=ctx;this.env=env;this.roomState=new DurableRoomState(ctx.storage);}
  async fetch(request){
   if(request.headers.get("Upgrade")?.toLowerCase()!=="websocket") return new Response("WebSocket required",{status:426});
+  await this.roomState.recordActivity();
   const pair=new WebSocketPair(),client=pair[0],server=pair[1];
   this.ctx.acceptWebSocket(server);
   server.serializeAttachment({peerId:"",joinedAt:Date.now()});
   server.send(JSON.stringify({type:"hello",protocol:"qubira-swarm-v1",room:"ephemeral"}));
   return new Response(null,{status:101,webSocket:client});
  }
- webSocketMessage(socket,message){
+ async webSocketMessage(socket,message){
   if(typeof message!=="string"||message.length>16384){socket.close(1009,"message too large");return;}
   let msg; try{msg=JSON.parse(message);}catch{socket.close(1003,"invalid JSON");return;}
   const allowed=new Set(["join","leave","offer","answer","ice","heartbeat","capabilities"]);
   if(!msg||!allowed.has(msg.type)){socket.send(JSON.stringify({type:"error",error:"unsupported_message"}));return;}
+  await this.roomState.recordActivity();
   const state=socket.deserializeAttachment()||{peerId:""};
   if(msg.type==="join"){
    const peerId=String(msg.peerId||"").slice(0,80);
    if(!peerId){socket.close(1008,"peer id required");return;}
-   state.peerId=peerId;socket.serializeAttachment(state);
+   state.peerId=peerId;socket.serializeAttachment(state);await this.roomState.join(peerId);
   }
-  if(msg.type==="leave"){this.broadcast({type:"leave",peerId:state.peerId},socket);socket.close(1000,"peer left");return;}
+  if(msg.type==="leave"){await this.roomState.leave(state.peerId);this.broadcast({type:"leave",peerId:state.peerId},socket);socket.close(1000,"peer left");return;}
   const clean={type:msg.type,peerId:state.peerId,to:msg.to?String(msg.to).slice(0,80):undefined,
    sdp:typeof msg.sdp==="string"?msg.sdp.slice(0,12000):undefined,
    candidate:msg.candidate&&typeof msg.candidate==="object"?{
@@ -93,9 +96,9 @@ export class SwarmRoom extends DurableObject {
    try{peer.send(payload);}catch{}
   }
  }
- webSocketClose(socket,code,reason){
+ async webSocketClose(socket,code,reason){
   const state=socket.deserializeAttachment()||{};
-  if(state.peerId)this.broadcast({type:"leave",peerId:state.peerId},socket);
+  if(state.peerId){await this.roomState.leave(state.peerId);this.broadcast({type:"leave",peerId:state.peerId},socket);}
   if(code>=1000&&code<5000&&![1004,1005,1006,1015].includes(code))socket.close(code,reason);
   else socket.close();
  }
