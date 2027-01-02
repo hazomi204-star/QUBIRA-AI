@@ -60,9 +60,7 @@ def normalize_record(source: dict, config: dict, row: dict) -> dict | None:
             content = stringify(turn.get("value"))
             if role and content:
                 messages.append({"role": role, "content": content[:12000]})
-        tools = stringify(row.get("tools"))
-        if tools:
-            messages.append({"role": "tool_schema", "content": tools[:12000]})
+        tool_schema = stringify(row.get("tools"))
     if not messages and not text:
         return None
     joined = "\n".join(f"{m['role']}: {m['content']}" for m in messages) or text
@@ -84,6 +82,7 @@ def normalize_record(source: dict, config: dict, row: dict) -> dict | None:
         "language": "en",
         "purpose": config["purpose"],
         "messages": messages,
+        "tool_schema": tool_schema if repo == "NousResearch/hermes-function-calling-v1" else "",
         "text": text[:30000],
         "quality_status": "pending_review",
         "trust": "untrusted_external_candidate",
