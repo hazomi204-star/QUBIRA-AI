@@ -81,3 +81,11 @@ The NERVE runtime now combines direct retrieval, bounded one-hop associative act
 - Human approval is mandatory before training. Only records marked `training_eligible: true` and `review_status: approved` are accepted.
 - `TRAINING/train_runner.py` wraps the existing LoRA trainer and provides an experimental, parameter-capped two-point MeZO runner.
 - See `TRAINING/PIPELINE.md`. The manual `.github/workflows/train.yml` workflow separates public-data curation from training on a self-hosted GPU runner.
+
+
+## Sprint 6 — resilience and verification
+- Durable Object room metadata is persisted through storage transactions and restored when the class is reconstructed after hibernation.
+- Run all JavaScript tests with Node.js 20+: `node --experimental-default-type=module --test ENGINE/*.test.mjs WORKER/*.test.mjs scripts/*.test.mjs tests/*.test.js`.
+- Run Python policy tests with Python 3.11+: `python -m unittest tests.test_training_pipeline`.
+- Validate the signaling Durable Object bundle without deploying: `npx wrangler@4.36.0 deploy --dry-run --config CLOUD/VIRTUAL-GPU/phase-2/wrangler.toml`.
+- Staging assistant Worker deployment is a separate manual workflow. Add repository Actions secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then run `.github/workflows/deploy-staging-worker.yml` with confirmation `STAGING`. This Sprint does not deploy any Worker.
