@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_id": "qubira-huggingface-streaming-candidates",
+  "policy": {
+    "streaming_only": true,
+    "never_download_full_corpus": true,
+    "candidate_export_only": true,
+    "training_eligible_by_default": false,
+    "runtime_facts_trusted_by_default": false,
+    "requires_human_license_privacy_quality_review": true,
+    "preserve_source_revision_and_record_hash": true,
+    "exclude_benchmark_test_splits_from_training": true
+  },
+  "sources": [
+    {
+      "id": "openorca",
+      "repo": "Open-Orca/OpenOrca",
+      "revision": "e9c87b4abb2609913751f9b26553fdb9c061796c",
+      "license": "MIT",
+      "license_status": "hub_metadata_verified_dataset_card_review_still_required",
+      "url": "https://huggingface.co/datasets/Open-Orca/OpenOrca",
+      "configs": [
+        { "name": "default", "split": "train", "rows_reported": 4233923, "columns": ["id", "system_prompt", "question", "response"], "purpose": "instruction_supervision_candidate" }
+      ]
+    },
+    {
+      "id": "smollm-corpus",
+      "repo": "HuggingFaceTB/smollm-corpus",
+      "revision": "3ba9d605774198c5868892d7a8deda78031a781f",
+      "license": "ODC-BY",
+      "license_status": "hub_metadata_verified_component_terms_review_required",
+      "url": "https://huggingface.co/datasets/HuggingFaceTB/smollm-corpus",
+      "configs": [
+        { "name": "cosmopedia-v2", "split": "train", "rows_reported": 39134000, "columns": ["prompt", "text", "token_length", "audience", "format", "seed_data"], "purpose": "educational_text_candidate" },
+        { "name": "fineweb-edu-dedup", "split": "train", "rows_reported": 190168005, "columns": ["text", "id", "metadata"], "purpose": "educational_text_candidate" }
+      ],
+      "excluded_configs": [
+        { "name": "python-edu", "reason": "viewer schema exposes repository/path metadata rather than source code text; not ingested as training content" }
+      ]
+    },
+    {
+      "id": "hermes-function-calling-v1",
+      "repo": "NousResearch/hermes-function-calling-v1",
+      "revision": "dae3e1d28cfbcf4b915c04ea1e072030529b4bda",
+      "license": "Apache-2.0",
+      "license_status": "hub_metadata_verified_dataset_card_review_still_required",
+      "url": "https://huggingface.co/datasets/NousResearch/hermes-function-calling-v1",
+      "configs": [
+        { "name": "func_calling_singleturn", "split": "train", "rows_reported": 1893, "columns": ["id", "conversations", "tools", "category", "subcategory", "task"], "purpose": "tool_use_candidate" },
+        { "name": "func_calling", "split": "train", "rows_reported": 1893, "columns": ["id", "conversations", "tools", "category", "subcategory", "task"], "purpose": "tool_use_candidate" },
+        { "name": "glaive_func_calling", "split": "train", "rows_reported": 5209, "columns": ["id", "conversations", "tools", "category", "subcategory", "task", "source"], "purpose": "tool_use_candidate" },
+        { "name": "json_mode_agentic", "split": "train", "rows_reported": 1342, "columns": ["id", "conversations", "category", "subcategory", "schema"], "purpose": "structured_output_candidate" },
+        { "name": "json_mode_singleturn", "split": "train", "rows_reported": 1241, "columns": ["id", "conversations", "category", "subcategory", "schema", "__index_level_0__"], "purpose": "structured_output_candidate" }
+      ]
+    }
+  ]
+}
