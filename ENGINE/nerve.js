@@ -2,6 +2,7 @@ import { searchKnowledge } from "./retrieval.js";
 import { resolveCapabilityRefs } from "./capability-registry.js";
 import { reasonWithNerve } from "./reasoning-engine.js";
 import { spreadNerveActivation } from "./associative-memory.js";
+import { buildCausalContext } from "./causal-core.js";
 
 /**
  * QUBIRA Nerve: lightweight knowledge activation, not neural-weight training.
@@ -33,7 +34,8 @@ export function activateNerve(records, query, context = "/", options = {}) {
       answer: String(record.answer ?? record.summary ?? ""),
       library_refs: Array.isArray(record.library_refs) ? record.library_refs.slice(0, 8) : [],
       capability_resolution: resolveCapabilityRefs(record.library_refs ?? []),
-      sources: Array.isArray(record.sources) ? record.sources.slice(0, 5) : []
+      sources: Array.isArray(record.sources) ? record.sources.slice(0, 5) : [],
+      causal_relations: Array.isArray(record.causal_relations) ? record.causal_relations.slice(0, 24) : (Array.isArray(record.relations) ? record.relations.slice(0, 24) : [])
     }));
   const activation = {
     engine: "QUBIRA_NERVE",
@@ -45,6 +47,7 @@ export function activateNerve(records, query, context = "/", options = {}) {
     activated,
     evidence_state: activated.length ? "matched" : "no_match"
   };
+  activation.causal = buildCausalContext(activated);
   activation.reasoning = reasonWithNerve({ query, activation });
   return activation;
 }
@@ -55,7 +58,8 @@ export function buildNervePromptContext(activation) {
     engine: activation.engine,
     evidence_state: activation.evidence_state,
     reasoning: activation.reasoning ?? null,
-    records: activation.activated.map(({ id, title, status, confidence, explanation, answer, library_refs, capability_resolution, sources }) => ({
+    causal_graph: activation.causal ?? null,
+    records: activation.activated.map(({ id, title, status, confidence, explanation, answer, library_refs, capability_resolution, sources, causal_relations, causal_relations }) => ({
       id, title, status, confidence, explanation, answer, library_refs, capability_resolution, sources
     }))
   });
