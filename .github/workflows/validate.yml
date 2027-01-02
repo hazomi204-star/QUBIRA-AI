@@ -39,6 +39,7 @@ jobs:
           node --check ENGINE/web-search.js
           node --check ENGINE/assistant-tools.js
           node --check ENGINE/review-gate.js
+          node --check ENGINE/causal-core.js
           node --check ENGINE/nerve.js
           node --check ENGINE/agent-orchestrator.js
           node --check ENGINE/agent-runner.js
@@ -47,8 +48,9 @@ jobs:
           node --check ENGINE/model-router.js
           node --check scripts/prepare-sft-dataset.mjs
           node --check scripts/audit-corpus.mjs
+          node -e "JSON.parse(require('fs').readFileSync('TRAINING/huggingface-stream-sources.json', 'utf8'))"
           node scripts/audit-corpus.mjs DATASETS/seeds/qubira-arabic-seed.jsonl
-          python -m py_compile training/train_lora.py training/evaluate_lora.py
+          python -m py_compile training/train_lora.py training/evaluate_lora.py scripts/stream-huggingface.py
           node --check WORKER/index.js
           node --check WORKER/http.js
       - name: Build Worker without deploying
