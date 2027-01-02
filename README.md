@@ -99,5 +99,5 @@ The NERVE runtime now combines direct retrieval, bounded one-hop associative act
 - `TRAINING/review-only/` and `TRAINING/sft-seed.jsonl` contain candidates only; they are not approved ground truth.
 - The LoRA workflow now requires human-reviewed `TRAINING/approved/train.jsonl`, `validation.jsonl`, and `test.jsonl` splits, each with explicit approval and source/license provenance.
 - Training is pinned to `mistralai/Mistral-7B-Instruct-v0.2` for compatibility with the catalogued Cloudflare LoRA target. The current default GLM-4.7-Flash model cannot consume that Mistral adapter; runtime model selection and adapter attachment must be switched together after training and validation.
-- The training workflow requires a self-hosted Linux x64 GPU runner. No GPU runner or approved splits are currently present in this repository, so no training run has started.
+- The training workflow requires a self-hosted Linux x64 GPU runner. No approved splits are currently present in the repository, and availability of a registered self-hosted GPU runner has not been verified; therefore no training run has started.
 - Never promote an adapter to staging or production until held-out evaluation, license review, secret/PII checks, and a separate deployment approval pass.
