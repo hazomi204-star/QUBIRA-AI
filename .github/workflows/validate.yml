@@ -56,4 +56,4 @@ jobs:
       - name: Build Worker without deploying
         run: npx --yes wrangler@4.36.0 deploy --dry-run --outdir=/tmp/qubira-worker-dry-run
       - name: Run all engine and Worker tests
-        run: node --test ENGINE/*.test.mjs WORKER/*.test.mjs scripts/*.test.mjs tests/*.test.js
+        run: node --experimental-default-type=module --test ENGINE/*.test.mjs WORKER/*.test.mjs scripts/*.test.mjs tests/*.test.js
